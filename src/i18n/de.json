@@ -29,7 +29,7 @@
   "footer.language": "Sprache",
   "home.newIn": "Neu in {version}",
   "help.title": "Hilfe & Anleitung",
-  "help.intro": "Alles, was MuscleQuest kann, und wie du es nutzt. Dieselbe Anleitung findest du in der App: Öffne Mehr, dann Hilfe & Info.",
+  "help.intro": "Alles, was MuscleQuest kann, und wie du es nutzt. Dieselbe Anleitung findest du in der App: Öffne den Tab Du, dann Hilfe & Info.",
   "help.filterLabel": "Themen filtern",
   "help.filterPlaceholder": "Suchen, z. B. Pausentimer",
   "help.noResults": "Kein Thema passt. Versuch ein anderes Wort oder schreib an support@musclequest.app.",

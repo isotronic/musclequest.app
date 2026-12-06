@@ -10,6 +10,7 @@ export type ScreenshotId =
   | "measurements"
   | "friends"
   | "workoutOverview"
+  | "coachPlan"
   | "coachBuilder"
   | "coachBlockWeeks"
   | "coachClientView"
@@ -28,7 +29,8 @@ const FILES: Record<ScreenshotId, string> = {
   measurements: "measurements",
   friends: "friend-profile",
   workoutOverview: "workout-overview",
-  // Coach page (spec 09): placeholders until the owner captures them from the coach app with demo data.
+  coachPlan: "coach-plan",
+  // Coach page (spec 09): captures from the coach app with the demo organisation.
   coachBuilder: "coach-builder",
   coachBlockWeeks: "coach-block-weeks",
   coachClientView: "coach-client-view",

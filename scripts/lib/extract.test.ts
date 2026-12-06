@@ -44,3 +44,38 @@ test("throws when a field has an unexpected shape", () => {
   const src = "export const HELP_DATA = [{ id: 1, group: msg`G`, sections: [] }];";
   expect(() => extractHelp(src, "HelpData.ts")).toThrow(/HelpData\.ts.*id/);
 });
+
+test("resolves a step that names a module-level msg constant, and keeps the Android steps", () => {
+  const src = [
+    "const SHARED = msg`Shared step.`;",
+    "export const HELP_DATA = [{ id: 'g', group: msg`G`, sections: [{ id: 's', title: msg`S`,",
+    "  body: { lead: msg`Lead`, steps: [msg`One`, SHARED], iosSteps: [SHARED] } }] }];",
+  ].join("\n");
+  expect(extractHelp(src, "HelpData.ts")[0]!.sections[0]!.body).toEqual({
+    type: "steps",
+    lead: "Lead",
+    steps: ["One", "Shared step."],
+    ordered: true,
+  });
+});
+
+test("throws when a step names something that is not a msg template", () => {
+  const src = "const X = 1; export const HELP_DATA = [{ id: 'g', group: X, sections: [] }];";
+  expect(() => extractHelp(src, "HelpData.ts")).toThrow(/msg/);
+});
+
+test("leaves out entries held back behind a feature flag", () => {
+  const src = [
+    "export const RELEASES = [{ version: '2.2', date: '2026-12' }];",
+    "export const WHATS_NEW_ENTRIES = [",
+    "  { version: 1, release: '2.2', message: msg`Shipped` },",
+    "  ...(FLAG ? [{ version: 2, release: '2.2', message: msg`Held` }] : []),",
+    "];",
+  ].join("\n");
+  expect(extractWhatsNew(src, "WhatsNew.ts").entries.map((e) => e.message)).toEqual(["Shipped"]);
+});
+
+test("throws on any other spread in the entries", () => {
+  const src = "export const RELEASES = []; export const WHATS_NEW_ENTRIES = [...OTHER];";
+  expect(() => extractWhatsNew(src, "WhatsNew.ts")).toThrow(/not an object/);
+});
