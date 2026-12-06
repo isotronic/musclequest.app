@@ -22,8 +22,11 @@ import { breadcrumbJsonLd } from "../lib/seo";
     <ul>
       <li>
         <strong>Account Information</strong>: Account creation in <strong>MuscleQuest</strong> is optional. You can
-        sign in with Google or with your email address and a password. With Google, we collect your name, email
-        address and profile photo from your Google account. With email, we collect your email address, the display
+        sign in with Google, with Apple (on iPhone) or with your email address and a password. With Google, we
+        collect your name, email address and profile photo from your Google account. With Apple, we receive the name
+        and email address you choose to share: Apple sends the name only the first time you sign in, and if you
+        choose Hide My Email, we receive a relay address from Apple (ending in @privaterelay.appleid.com) instead of
+        your real one. Friends can then find you only by that relay address. With email, we collect your email address, the display
         name you enter and your password, which is stored only as a secure hash, never in readable form. To confirm a
         new account or reset a password, we send a 6-digit code to your email address.
       </li>
@@ -31,7 +34,8 @@ import { breadcrumbJsonLd } from "../lib/seo";
         <strong>Workout Data</strong>: Your workout data is stored locally on your device and will only leave your
         device if you choose to create a backup, share it with friends or connect to a trainer. While you train, the
         app can show your current exercise, set and rest countdown in a notification that is visible on your lock
-        screen; you can turn this off in Settings, under Workout and rest timer.
+        screen. On Android you can turn this off in Settings, under Workout and rest timer; on iPhone, the lock screen
+        shows the rest alert, and you control notification previews in the iPhone's Settings.
       </li>
       <li>
         <strong>Social Features</strong>: Friends and sharing are optional and require an account. Your display
@@ -48,13 +52,14 @@ import { breadcrumbJsonLd } from "../lib/seo";
     <ul>
       <li>
         <strong>Email</strong>: If you email us, for example with "Email the developer" in the app, we receive your
-        email address and your message. The app adds a line with the app version and the Android version to help us
-        answer; it does not add your account or any training data. We use your email only to reply and keep it only
+        email address and your message. The app adds a line with the app version and your phone's system version (Android or
+        iOS) to help us answer; it does not add your account or any training data. We use your email only to reply and keep it only
         as long as needed for that.
       </li>
       <li>
         <strong>Ratings</strong>: If you rate <strong>MuscleQuest</strong> from the app, the rating and any review go
-        to Google Play under Google's terms. We see them as Google Play shows them to developers.
+        to Google Play or the App Store under Google's or Apple's terms. We see them as the store shows them to
+        developers.
       </li>
     </ul>
 
@@ -84,7 +89,7 @@ import { breadcrumbJsonLd } from "../lib/seo";
       <li>
         <strong>Service Providers</strong>: We may share limited data with trusted service providers that assist
         us in operating the app: Supabase Inc. for accounts, backup storage and social features (hosted in
-        Ireland, EU), Google for sign-in, Resend for sending sign-in and password reset codes by email, Cloudflare for delivering exercise animations and app configuration and, on the website, for the
+        Ireland, EU), Google and Apple for sign-in, Resend for sending sign-in and password reset codes by email, Cloudflare for delivering exercise animations and app configuration and, on the website, for the
         coach access form (Turnstile bot protection) and Web Analytics,
         Bugsnag (SmartBear) for error reports and performance data, and Expo for app updates, crash reports and
         performance data.
@@ -97,6 +102,12 @@ import { breadcrumbJsonLd } from "../lib/seo";
         can't be sent again for 30 days. Plans, workouts, custom exercises, workout history, body
         measurements and strength progress are shared with your friends only for the categories, or the single
         plans and workouts, where you turn sharing on in the app.
+      </li>
+      <li>
+        <strong>App Stores</strong>: <strong>MuscleQuest</strong> is distributed through Google Play and the
+        App Store. Google and Apple handle downloads, updates from the store and store reviews under their own
+        privacy policies, and give us statistics about installs. If you have agreed on your phone to share
+        diagnostics with app developers, they may also give us crash reports, without your name or contact details.
       </li>
       <li>
         <strong>Legal Requirements</strong>: We may disclose your information if required by law or in response to
@@ -134,7 +145,9 @@ import { breadcrumbJsonLd } from "../lib/seo";
         keep the training data on your device. Copies that friends have already added to their own library stay on
         their devices. If you can't use the app, the form on that page takes up to 30 days. If you were connected
         to a trainer, deleting your account also asks for the data your trainer's organisation holds to be erased
-        (see <a href="#coaching">Training with a trainer</a>).
+        (see <a href="#coaching">Training with a trainer</a>). If you signed in with Apple, the app asks you to
+        confirm with Apple once more and then asks Apple to revoke MuscleQuest's access to your Apple ID; you can also
+        stop using Sign in with Apple for MuscleQuest at any time in your iPhone's Apple ID settings.
       </li>
       <li>
         <strong>Diagnostics</strong>: Error reports and diagnostics already sent to Bugsnag and Expo are kept for
@@ -234,7 +247,7 @@ import { breadcrumbJsonLd } from "../lib/seo";
     </ul>
     <p>This data is collected and used for the following purposes:</p>
     <ul>
-      <li>Authentication and account security (via Supabase Auth with Google sign-in or email and password, and Resend for the codes sent by email)</li>
+      <li>Authentication and account security (via Supabase Auth with Google sign-in, Sign in with Apple, or email and password, and Resend for the codes sent by email)</li>
       <li>
         Crash reporting, performance monitoring and diagnostics to identify and fix technical issues (via Bugsnag
         and EAS Observe from Expo)
@@ -251,10 +264,13 @@ import { breadcrumbJsonLd } from "../lib/seo";
     </ul>
     <p>
       Data collected by these services may be associated with your user account or device to help investigate
-      issues and improve the app. MuscleQuest does <strong>not</strong> use this data for targeted advertising and
+      issues and improve the app. MuscleQuest does <strong>not</strong> use the advertising ID (Android) or the
+      advertising identifier (IDFA, iPhone), does <strong>not</strong> track you across other companies' apps or
+      websites, does <strong>not</strong> use this data for targeted advertising and
       does <strong>not</strong> sell your personal data. For more information, please review the privacy policies of
       <a href="https://supabase.com/privacy" target="_blank" rel="noopener noreferrer">Supabase</a>,
       <a href="https://policies.google.com/privacy" target="_blank" rel="noopener noreferrer">Google</a>,
+      <a href="https://www.apple.com/legal/privacy/" target="_blank" rel="noopener noreferrer">Apple</a>,
       <a href="https://www.cloudflare.com/privacypolicy/" target="_blank" rel="noopener noreferrer">Cloudflare</a>,
       <a href="https://expo.dev/privacy" target="_blank" rel="noopener noreferrer">Expo</a>,
       <a href="https://resend.com/legal/privacy-policy" target="_blank" rel="noopener noreferrer">Resend</a> and
