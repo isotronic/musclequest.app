@@ -38,7 +38,9 @@ export function buildContent(appDir: string): { help: HelpJson; changelog: Chang
   const helpFile = join(appDir, "constants", "HelpData.ts");
   const help: HelpJson = {
     groups: extractHelp(read(helpFile), "constants/HelpData.ts").map((g) => ({
-      id: g.id,
+      // Groups and topics share one anchor namespace on the help page. A group whose only topic has its id
+      // (the app's "blocks") gives the plain anchor to the topic, so /help/#blocks opens the topic itself.
+      id: g.sections.some((s) => s.id === g.id) ? `${g.id}-group` : g.id,
       title: localize(g.title),
       sections: g.sections.map((s) => ({ id: s.id, title: localize(s.title), body: localizeBody(s.body, localize) })),
     })),

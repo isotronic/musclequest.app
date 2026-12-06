@@ -65,3 +65,13 @@ test("writes pretty, deterministic JSON and leaves no temp files", () => {
   expect(a.endsWith("\n")).toBe(true);
   expect(existsSync(join(out, "help.json.tmp"))).toBe(false);
 });
+
+test("gives the anchor to the topic when a group's topic shares its id", () => {
+  const dir = tempDir();
+  cpSync(FIXTURE, dir, { recursive: true });
+  const f = join(dir, "constants/HelpData.ts");
+  writeFileSync(f, readFileSync(f, "utf8").replace('id: "plate-calculator"', 'id: "training"'));
+  const group = buildContent(dir).help.groups[0]!;
+  expect(group.id).toBe("training-group");
+  expect(group.sections[0]!.id).toBe("training");
+});
