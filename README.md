@@ -40,12 +40,13 @@ Screenshots live in `src/assets/screenshots/` and are wired up by file name in `
 
 | File | Screen | Should show | Used in |
 |---|---|---|---|
-| `home.jpg` | Home | Weekly goal strip with some days done, the active plan's workouts | Hero, social preview image |
+| `home.jpg` | Home | Week band with some days done, today's workout, Your lifts | Hero, social preview image |
 | `plan.jpg` | Plan editor | Workouts with sets and reps, ideally a superset | Plans |
-| `workout.jpg` | Active workout | Mid-workout, pre-filled set, rest timer running | Logging |
-| `workout-overview.jpg` | Workout overview | Exercise list with a PR badge and suggested reps | Download card |
+| `workout.jpg` | Set screen | Mid-workout, pre-filled set, rest strip running | Logging |
+| `workout-overview.jpg` | Workout overview | Warm-up section and the exercise list, Start button | Download card |
+| `coach-plan.jpg` | Plan overview of a trainer's plan | A trainer block (From your trainer, Week 1 of 4, Managed by your trainer), ideally an open slot | Train with your trainer |
 | `progression.jpg` | Exercise details | Performance chart, all-time PR | Progression |
-| `stats.jpg` | Stats | Insights, totals, workout history, PRs (or the Consistency and Training Split widgets) | Stats |
+| `stats.jpg` | Stats | Weekly recap row, Your lifts, recent PRs | Stats |
 | `measurements.jpg` | Body measurements | Latest values and a chart over time | Measurements |
 | `friend-profile.jpg` | Friend profile | A friend's shared PRs and activity | Friends |
 | `coach-builder.png` | Coach app: plan builder, a client plan with a block | Three panes: exercise picker, workout strip with 3 to 4 workouts, open workout with a superset and set targets; the workout tabs visible | Coach hero, coach social preview image |
@@ -57,7 +58,9 @@ Screenshots live in `src/assets/screenshots/` and are wired up by file name in `
 
 The coach page also reuses `workout.jpg` and `stats.jpg` (for your clients 1 and 3). The six coach files are real captures from the demo organisation (spec 09, "Screenshots"): web shots at 1440 by 900 without browser chrome, the phone shot portrait at 1080 by 2400, English UI.
 
-Optional extra for later: plate calculator.
+The 2.2 captures (December 2026) come from the app repo's store screenshot captures (`docs/store-screenshots/src/<lang>/`): `home`, `editor` (plan), `set` (workout), `warmup` (workout-overview), `chart` (progression), `stats`, `friend` (friend-profile) and `coach` (coach-plan); `measurements.jpg` was captured the same way on the same demo data.
+
+Optional extra for later: plate calculator, the lock-screen workout.
 
 After replacing `home.jpg`, regenerate the social preview image:
 

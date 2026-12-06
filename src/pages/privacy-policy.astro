@@ -8,7 +8,7 @@ import { breadcrumbJsonLd } from "../lib/seo";
   jsonLd={[breadcrumbJsonLd([{ name: "Home", path: "/" }, { name: "Privacy policy", path: "/privacy-policy/" }])]}>
   <Prose>
     <h1>Privacy policy</h1>
-    <p><strong>Last updated: 25 November 2026</strong></p>
+    <p><strong>Last updated: 6 December 2026</strong></p>
     <p>
       Thank you for using <strong>MuscleQuest</strong>. We value your privacy and are committed to protecting your
       personal data. This privacy policy outlines how we collect, use, and safeguard your information when you use
@@ -21,13 +21,17 @@ import { breadcrumbJsonLd } from "../lib/seo";
     <h3>a. Personal Information</h3>
     <ul>
       <li>
-        <strong>Account Information</strong>: Account creation in <strong>MuscleQuest</strong> is optional. If you
-        choose to create an account using Google OAuth, we collect your name, email address and profile photo from
-        your Google account.
+        <strong>Account Information</strong>: Account creation in <strong>MuscleQuest</strong> is optional. You can
+        sign in with Google or with your email address and a password. With Google, we collect your name, email
+        address and profile photo from your Google account. With email, we collect your email address, the display
+        name you enter and your password, which is stored only as a secure hash, never in readable form. To confirm a
+        new account or reset a password, we send a 6-digit code to your email address.
       </li>
       <li>
         <strong>Workout Data</strong>: Your workout data is stored locally on your device and will only leave your
-        device if you choose to create a backup or share it with friends.
+        device if you choose to create a backup, share it with friends or connect to a trainer. While you train, the
+        app can show your current exercise, set and rest countdown in a notification that is visible on your lock
+        screen; you can turn this off in Settings, under Workout and rest timer.
       </li>
       <li>
         <strong>Social Features</strong>: Friends and sharing are optional and require an account. Your display
@@ -40,7 +44,21 @@ import { breadcrumbJsonLd } from "../lib/seo";
       </li>
     </ul>
 
-    <h3>b. Device and Diagnostic Information</h3>
+    <h3>b. Messages to Us</h3>
+    <ul>
+      <li>
+        <strong>Email</strong>: If you email us, for example with "Email the developer" in the app, we receive your
+        email address and your message. The app adds a line with the app version and the Android version to help us
+        answer; it does not add your account or any training data. We use your email only to reply and keep it only
+        as long as needed for that.
+      </li>
+      <li>
+        <strong>Ratings</strong>: If you rate <strong>MuscleQuest</strong> from the app, the rating and any review go
+        to Google Play under Google's terms. We see them as Google Play shows them to developers.
+      </li>
+    </ul>
+
+    <h3>c. Device and Diagnostic Information</h3>
     <ul>
       <li>
         <strong>Device Information</strong>: General data related to your device model, operating system version,
@@ -66,7 +84,7 @@ import { breadcrumbJsonLd } from "../lib/seo";
       <li>
         <strong>Service Providers</strong>: We may share limited data with trusted service providers that assist
         us in operating the app: Supabase Inc. for accounts, backup storage and social features (hosted in
-        Ireland, EU), Google for sign-in, Cloudflare for delivering exercise animations and app configuration and, on the website, for the
+        Ireland, EU), Google for sign-in, Resend for sending sign-in and password reset codes by email, Cloudflare for delivering exercise animations and app configuration and, on the website, for the
         coach access form (Turnstile bot protection) and Web Analytics,
         Bugsnag (SmartBear) for error reports and performance data, and Expo for app updates, crash reports and
         performance data.
@@ -151,14 +169,16 @@ import { breadcrumbJsonLd } from "../lib/seo";
     </p>
     <p>
       The trainer's organisation is the controller of its copy of this data. Its trainers can correct records in
-      your history, and every correction is recorded. After you disconnect, the organisation keeps its copy under
+      your history, and every correction is recorded. They can keep private notes about you, which you don't see,
+      and when they approve a suggestion (for example more or fewer sets), the plan they gave you changes to match.
+      After you disconnect, the organisation keeps its copy under
       its own rules until you ask for it to be erased.
     </p>
     <p>You stay in control:</p>
     <ul>
       <li>
-        <strong>Pause sharing</strong>: in Settings, open "Your trainer" (the "Sharing with your trainer" screen) and
-        turn on "Pause sharing". Nothing is sent while paused. Your workouts are kept on your phone and sent when you
+        <strong>Pause sharing</strong>: open "Your trainer" on the home screen or the You tab (the "Sharing with
+        your trainer" screen) and turn on "Pause sharing". Nothing is sent while paused. Your workouts are kept on your phone and sent when you
         resume.
       </li>
       <li>
@@ -170,6 +190,11 @@ import { breadcrumbJsonLd } from "../lib/seo";
       <li>
         <strong>Disconnect</strong>: on the same screen, choose "Disconnect from your trainer". This stops all
         sharing. Data your trainer's organisation already holds stays with it until you ask for it to be erased.
+      </li>
+      <li>
+        <strong>Trainers you were connected to before</strong>: in Settings, open "Profile and account", then
+        "Former trainers". It lists the trainers you were connected to and lets you choose "Ask to delete" for any
+        of them. This files the same erasure request, and we erase the data within 30 days.
       </li>
       <li>
         <strong>Delete your account</strong>: deleting your <strong>MuscleQuest</strong> account ends every
@@ -209,7 +234,7 @@ import { breadcrumbJsonLd } from "../lib/seo";
     </ul>
     <p>This data is collected and used for the following purposes:</p>
     <ul>
-      <li>Authentication and account security (via Supabase Auth with Google sign-in)</li>
+      <li>Authentication and account security (via Supabase Auth with Google sign-in or email and password, and Resend for the codes sent by email)</li>
       <li>
         Crash reporting, performance monitoring and diagnostics to identify and fix technical issues (via Bugsnag
         and EAS Observe from Expo)
@@ -231,7 +256,8 @@ import { breadcrumbJsonLd } from "../lib/seo";
       <a href="https://supabase.com/privacy" target="_blank" rel="noopener noreferrer">Supabase</a>,
       <a href="https://policies.google.com/privacy" target="_blank" rel="noopener noreferrer">Google</a>,
       <a href="https://www.cloudflare.com/privacypolicy/" target="_blank" rel="noopener noreferrer">Cloudflare</a>,
-      <a href="https://expo.dev/privacy" target="_blank" rel="noopener noreferrer">Expo</a> and
+      <a href="https://expo.dev/privacy" target="_blank" rel="noopener noreferrer">Expo</a>,
+      <a href="https://resend.com/legal/privacy-policy" target="_blank" rel="noopener noreferrer">Resend</a> and
       <a href="https://docs.bugsnag.com/platforms/android/playstore-privacy/" target="_blank" rel="noopener noreferrer">Bugsnag</a>.
     </p>
 
