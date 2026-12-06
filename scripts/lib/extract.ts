@@ -9,7 +9,19 @@ export type RawRelease = { version: string; date: string };
 export type RawEntry = { version: number; release: string; message: string };
 
 class Reader {
+  // Module-level `const NAME = msg\`...\`` declarations, so a shared message can be referenced by name.
+  private consts = new Map<string, ts.Expression>();
+
   constructor(private file: string) {}
+
+  collectConsts(source: ts.SourceFile): void {
+    for (const stmt of source.statements) {
+      if (!ts.isVariableStatement(stmt)) continue;
+      for (const decl of stmt.declarationList.declarations) {
+        if (ts.isIdentifier(decl.name) && decl.initializer) this.consts.set(decl.name.text, decl.initializer);
+      }
+    }
+  }
 
   fail(what: string, node?: ts.Node): never {
     const where = node ? ` (near "${node.getText().slice(0, 60)}")` : "";
@@ -32,7 +44,24 @@ class Reader {
   }
 
   objects(arr: ts.ArrayLiteralExpression, what: string): ts.ObjectLiteralExpression[] {
-    return arr.elements.map((el) => (ts.isObjectLiteralExpression(el) ? el : this.fail(`${what} item is not an object`, el)));
+    return arr.elements.flatMap((el) => {
+      if (ts.isObjectLiteralExpression(el)) return [el];
+      // `...(FLAG ? [...] : [])`: items held back behind a feature flag in the app. The flag is false while they
+      // are held back, and the site never shows an item before the app does, so they are left out.
+      if (ts.isSpreadElement(el) && this.isFlaggedItems(el.expression)) return [];
+      return this.fail(`${what} item is not an object`, el);
+    });
+  }
+
+  private isFlaggedItems(node: ts.Expression): boolean {
+    while (ts.isParenthesizedExpression(node)) node = node.expression;
+    return (
+      ts.isConditionalExpression(node) &&
+      ts.isIdentifier(node.condition) &&
+      ts.isArrayLiteralExpression(node.whenTrue) &&
+      ts.isArrayLiteralExpression(node.whenFalse) &&
+      node.whenFalse.elements.length === 0
+    );
   }
 
   prop(obj: ts.ObjectLiteralExpression, name: string): ts.Expression | undefined {
@@ -57,6 +86,7 @@ class Reader {
   }
 
   msg(node: ts.Expression, what: string): string {
+    if (ts.isIdentifier(node) && this.consts.has(node.text)) node = this.consts.get(node.text)!;
     if (!ts.isTaggedTemplateExpression(node) || !ts.isIdentifier(node.tag) || node.tag.text !== "msg") {
       return this.fail(`${what} is not a msg\`\` template`, node);
     }
@@ -74,6 +104,7 @@ const parse = (source: string, file: string) => ts.createSourceFile(file, source
 export function extractHelp(source: string, file: string): RawHelpGroup[] {
   const r = new Reader(file);
   const sf = parse(source, file);
+  r.collectConsts(sf);
   return r.objects(r.exported(sf, "HELP_DATA"), "HELP_DATA").map((g) => ({
     id: r.string(g, "id"),
     title: r.msg(r.required(g, "group"), "group"),
