@@ -2,12 +2,14 @@
 import BaseLayout from "../layouts/BaseLayout.astro";
 import SectionHeading from "../components/SectionHeading.astro";
 import Toc from "../components/Toc.astro";
+import MobileContents from "../components/MobileContents.astro";
 import { getHelp } from "../lib/content";
 import { localePath, t, type SiteLocale } from "../i18n/ui";
 import { breadcrumbJsonLd } from "../lib/seo";
 interface Props { locale: SiteLocale }
 const { locale } = Astro.props;
 const groups = getHelp(locale);
+const tocGroups = groups.map((g) => ({ id: g.id, title: g.title, items: g.sections }));
 ---
 
 <BaseLayout
@@ -24,11 +26,16 @@ const groups = getHelp(locale);
 >
   <div class="mx-auto max-w-6xl px-4 py-14 sm:px-6 md:py-20">
     <SectionHeading as="h1" align="left" title={t(locale, "help.title")} intro={t(locale, "help.intro")} />
+    <noscript>
+      <div class="mb-8 lg:hidden">
+        <Toc label={t(locale, "help.contents")} groups={tocGroups} />
+      </div>
+    </noscript>
     <div class="grid gap-10 lg:grid-cols-[15rem_1fr]">
       <aside class="hidden lg:block">
         <Toc
           label={t(locale, "help.contents")}
-          groups={groups.map((g) => ({ id: g.id, title: g.title, items: g.sections }))}
+          groups={tocGroups}
         />
       </aside>
       <div>
@@ -100,6 +107,12 @@ const groups = getHelp(locale);
         ))}
       </div>
     </div>
+    <MobileContents
+      label={t(locale, "toc.open")}
+      closeLabel={t(locale, "toc.close")}
+      topLabel={t(locale, "toc.backToTop")}
+      groups={tocGroups}
+    />
   </div>
 </BaseLayout>
 

@@ -49,8 +49,8 @@ const itemClass =
 <script>
   import { activeId } from "../lib/scrollspy";
 
-  const nav = document.querySelector<HTMLElement>("[data-toc]");
-  if (nav) {
+  // The desktop menu and the phone dialog's copy each get their own highlight and visibility sync.
+  document.querySelectorAll<HTMLElement>("[data-toc]").forEach((nav) => {
     const byHash = (a: HTMLAnchorElement) => document.getElementById(decodeURIComponent(a.hash.slice(1)));
     const links = [...nav.querySelectorAll<HTMLAnchorElement>("a[data-toc-item]")];
     // Spy targets in document order. A group heading counts as its first topic, so jumping to a group
@@ -120,5 +120,5 @@ const itemClass =
     addEventListener("resize", schedule);
     document.addEventListener("input", schedule); // the help filter changes which sections exist
     update();
-  }
+  });
 </script>

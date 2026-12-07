@@ -1,0 +1,73 @@
+---
+// Phones: a floating "Contents" button that opens the table of contents in a native dialog, and a
+// back-to-top button after one screen of scrolling. The bar is sticky at the end of the page content, so it
+// never covers the footer or the last lines. Without JavaScript the buttons stay hidden; the page itself
+// shows an inline contents list in a noscript block.
+import Toc from "./Toc.astro";
+type Item = { id: string; title: string };
+interface Props {
+  label: string;
+  groups?: (Item & { items: Item[] })[];
+  items?: Item[];
+  closeLabel: string;
+  topLabel: string;
+}
+const { label, groups, items, closeLabel, topLabel } = Astro.props;
+---
+
+<dialog
+  data-contents-dialog
+  aria-label={label}
+  class="m-auto max-h-[80dvh] w-[calc(100%-2rem)] max-w-sm overflow-y-auto overscroll-contain rounded-xl border border-surface-2 bg-surface p-5 text-text backdrop:bg-black/60 md:hidden"
+>
+  <div class="mb-3 flex items-center justify-between">
+    <span class="font-semibold">{label}</span>
+    <button
+      type="button"
+      data-contents-close
+      class="rounded-lg px-3 py-2 text-sm text-muted hover:text-accent-text"
+    >{closeLabel}</button>
+  </div>
+  <Toc label={label} groups={groups} items={items} />
+</dialog>
+
+<div class="pointer-events-none sticky bottom-4 z-30 mt-8 flex items-center justify-between md:hidden">
+  <button
+    type="button"
+    hidden
+    data-contents-open
+    class="pointer-events-auto rounded-full bg-accent px-5 py-3 text-sm font-semibold text-on-accent shadow-lg hover:bg-accent-hover"
+  >{label}</button>
+  <button
+    type="button"
+    hidden
+    data-back-to-top
+    class="pointer-events-auto ml-auto rounded-full border border-surface-2 bg-surface px-4 py-3 text-sm font-medium text-text shadow-lg hover:text-accent-text"
+  >{topLabel}</button>
+</div>
+
+<script>
+  const dialog = document.querySelector<HTMLDialogElement>("[data-contents-dialog]");
+  const openBtn = document.querySelector<HTMLButtonElement>("[data-contents-open]");
+  const topBtn = document.querySelector<HTMLButtonElement>("[data-back-to-top]");
+  if (dialog && openBtn && topBtn) {
+    openBtn.hidden = false;
+    openBtn.addEventListener("click", () => dialog.showModal());
+    dialog.querySelector("[data-contents-close]")!.addEventListener("click", () => dialog.close());
+    dialog.addEventListener("click", (e) => {
+      const target = e.target as HTMLElement;
+      // A click on the backdrop lands on the dialog itself; a chosen link closes it and the hash scrolls.
+      if (target === dialog || target.closest("a[href^='#']")) dialog.close();
+    });
+    // The native dialog returns focus to the button on close; a link choice moves focus to the target instead.
+    const sync = () => (topBtn.hidden = scrollY < innerHeight);
+    addEventListener("scroll", sync, { passive: true });
+    addEventListener("resize", sync);
+    sync();
+    topBtn.addEventListener("click", () => {
+      const smooth = !matchMedia("(prefers-reduced-motion: reduce)").matches;
+      scrollTo({ top: 0, behavior: smooth ? "smooth" : "auto" });
+      openBtn.focus({ preventScroll: true });
+    });
+  }
+</script>
