@@ -5,7 +5,7 @@ import type { CoachContent } from "./types";
 // main of the coach repo (spec 09, anti-goal 1): remove a claim whose feature is missing, do not soften it.
 export const coach: CoachContent = {
   meta: {
-    title: "MuscleQuest Coach: coach your clients in the app they train with",
+    title: "MuscleQuest Coach: plan, track and progress your clients",
     description: "A web app for personal trainers and online coaches. Build plans in the browser, your clients train in the free MuscleQuest app, and you see every set they log.",
   },
   hero: {

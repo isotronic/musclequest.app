@@ -37,7 +37,7 @@ test("softwareApplicationJsonLd describes the coach web app", () => {
   const ld = softwareApplicationJsonLd() as Record<string, any>;
   expect(ld["@type"]).toBe("SoftwareApplication");
   expect(ld.name).toBe("MuscleQuest Coach");
-  expect(ld.applicationCategory).toBe("HealthApplication");
+  expect(ld.applicationCategory).toBe("BusinessApplication");
   expect(ld.operatingSystem).toBe("Web");
   expect(ld.url).toBe("https://musclequest.app/coach/");
   expect(ld.author).toEqual((mobileAppJsonLd() as Record<string, any>).author);

@@ -14,7 +14,7 @@ const cols = [
           { href: "#features", label: t(locale, "nav.features") },
           { href: "#faq", label: t(locale, "nav.faq") },
           { href: `${coachConfig.coachAppUrl}/login`, label: t(locale, "nav.signIn") },
-          { href: localePath(locale, "/coach/"), label: t(locale, "nav.forCoaches") },
+          { href: localePath(locale, "/"), label: t(locale, "footer.app") },
         ]
       : [
           { href: localePath(locale, "/#features"), label: t(locale, "nav.features") },
@@ -31,7 +31,9 @@ const cols = [
     { href: localePath(locale, "/delete-account/"), label: t(locale, "footer.deleteAccount") },
   ]},
   { title: t(locale, "footer.contact"), links: [
-    { href: `mailto:${SUPPORT_EMAIL}`, label: SUPPORT_EMAIL },
+    ...(variant === "coach"
+      ? [{ href: `mailto:${coachConfig.contactEmail}`, label: coachConfig.contactEmail }]
+      : [{ href: `mailto:${SUPPORT_EMAIL}`, label: SUPPORT_EMAIL }]),
     { href: INSTAGRAM_URL, label: t(locale, "footer.instagram") },
   ]},
 ];

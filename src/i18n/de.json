@@ -14,6 +14,8 @@
   "nav.closeMenu": "Menü schließen",
   "nav.skip": "Zum Inhalt springen",
   "nav.home": "MuscleQuest Startseite",
+  "nav.coachHome": "MuscleQuest Coach Startseite",
+  "footer.app": "MuscleQuest App",
   "breadcrumb.home": "Startseite",
   "play.badgeAlt": "Jetzt bei Google Play",
   "screenshot.enlarge": "Größer anzeigen: {alt}",

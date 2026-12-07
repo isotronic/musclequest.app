@@ -77,6 +77,12 @@ describe("coach content", () => {
     expect([de.hero.titleLead, de.hero.titleAccent]).toEqual(["Einmal den Plan bauen.", "Jeden Satz sehen, den sie loggen."]);
   });
 
+  test("meta titles fit 60 characters", () => {
+    expect(en.meta.title).toBe("MuscleQuest Coach: plan, track and progress your clients");
+    expect(de.meta.title).toBe("MuscleQuest Coach: Klienten planen, begleiten, steigern");
+    for (const content of [en, de]) expect(content.meta.title.length).toBeLessThanOrEqual(60);
+  });
+
   test("config", () => {
     for (const content of [en, de]) {
       expect(content.config.apiUrl).toMatch(/\/api\/access-requests$/);
