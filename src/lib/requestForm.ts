@@ -367,7 +367,7 @@ export function attachRequestForm(form: HTMLFormElement, messages: Messages): vo
       const link = document.createElement("a");
       link.href = `mailto:${address}`;
       link.textContent = address;
-      link.className = "underline hover:text-accent";
+      link.className = "underline hover:text-accent-text";
       formError.append(link, after);
     }
   };
@@ -485,7 +485,7 @@ export function attachRequestForm(form: HTMLFormElement, messages: Messages): vo
       widgetId = turnstile.render(container, {
         sitekey: container.dataset.sitekey,
         action: container.dataset.action ?? "access-request",
-        theme: container.dataset.theme ?? "dark",
+        theme: container.dataset.theme ?? (document.documentElement.dataset.theme === "dark" ? "dark" : "light"),
         language: form.dataset.locale ?? "auto",
         size: turnstileSize(container.getBoundingClientRect().width),
         callback: (value: string) => {

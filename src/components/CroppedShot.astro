@@ -1,0 +1,80 @@
+---
+import { Image, getImage } from "astro:assets";
+import type { ImageMetadata } from "astro";
+import { t, type Locale } from "../i18n/ui";
+// A coach app element crop (plan 157, decision 3): captured at 2x DPR, shown at about 1:1 CSS
+// size (half the file's pixel width, never wider than its column), with up to 3 numbered
+// callouts as real text over the image, so they translate and stay sharp. A press opens the
+// full-window shot in the page's Lightbox (the page must render <Lightbox />).
+// Each image has a light and an optional dark capture; the one that shows follows the coach
+// page's theme (html[data-theme="dark"]), and the hidden one is never downloaded (lazy +
+// display: none). Without a dark capture the light one shows in both themes.
+export type Callout = {
+  /** Where the marker sits, in percent of the image's width and height (0 to 100). */
+  x: number;
+  y: number;
+  /** The callout text, one short sentence. */
+  label: string;
+  /** Which side of the marker the label opens to on wider screens (default "right"). */
+  side?: "left" | "right";
+};
+interface Props {
+  /** The crop, light theme, at 2x. */
+  light: ImageMetadata;
+  /** The crop, dark theme, same size as `light`. */
+  dark?: ImageMetadata;
+  /** The full-window shot for the lightbox; defaults to the crop itself. */
+  full?: { light: ImageMetadata; dark?: ImageMetadata };
+  /** Says what the crop shows (and that the coach app is English, on the German page). */
+  alt: string;
+  callouts?: Callout[];
+  locale?: Locale;
+  /** The LCP element: load the light crop eagerly with fetchpriority high. */
+  eager?: boolean;
+  class?: string;
+}
+const { light, dark, full, alt, callouts = [], locale = "en", eager = false, class: cls = "" } = Astro.props;
+if (callouts.length > 3) throw new Error(`CroppedShot: at most 3 callouts, got ${callouts.length}`);
+if (dark && (dark.width !== light.width || dark.height !== light.height)) {
+  throw new Error("CroppedShot: the light and dark crops must be the same size");
+}
+for (const c of callouts) {
+  if (c.x < 0 || c.x > 100 || c.y < 0 || c.y > 100) throw new Error(`CroppedShot: callout "${c.label}" is off the image`);
+}
+const cssWidth = Math.round(light.width / 2);
+const fullLight = await getImage({ src: full?.light ?? light, format: "webp" });
+const fullDarkSrc = full ? full.dark : dark;
+const fullDark = fullDarkSrc ? await getImage({ src: fullDarkSrc, format: "webp" }) : undefined;
+const widths = [cssWidth, light.width];
+const sizes = `(min-width: ${cssWidth + 48}px) ${cssWidth}px, calc(100vw - 2rem)`;
+---
+<figure class:list={["m-0 w-full", cls]} style={`max-width: ${cssWidth}px`}>
+  <div class="relative">
+    <button type="button" data-lightbox-src={fullLight.src} data-lightbox-src-dark={fullDark?.src} data-lightbox-alt={alt}
+      aria-label={t(locale, "screenshot.enlarge").replace("{alt}", alt)}
+      class="block w-full cursor-zoom-in overflow-hidden rounded-xl border border-surface-2 bg-surface shadow-xl shadow-black/10">
+      <Image src={light} alt="" widths={widths} sizes={sizes} data-theme-shot={dark ? "light" : undefined}
+        loading={eager ? "eager" : "lazy"} fetchpriority={eager ? "high" : "auto"} class="block h-auto w-full" />
+      {dark && <Image src={dark} alt="" widths={widths} sizes={sizes} data-theme-shot="dark" loading="lazy" class="h-auto w-full" />}
+    </button>
+    {callouts.map((c, i) => (
+      <div aria-hidden="true" class="pointer-events-none absolute flex -translate-x-1/2 -translate-y-1/2 items-center gap-2"
+        style={`left: ${c.x}%; top: ${c.y}%`}>
+        <span class="grid size-7 shrink-0 place-items-center rounded-full bg-accent text-sm font-bold text-on-accent shadow-md ring-2 ring-bg">{i + 1}</span>
+        <span class:list={["absolute hidden w-max max-w-56 rounded-lg bg-text px-2.5 py-1.5 text-sm font-medium text-bg shadow-md md:block", c.side === "left" ? "right-9" : "left-9"]}>{c.label}</span>
+      </div>
+    ))}
+  </div>
+  {callouts.length > 0 && (
+    <figcaption>
+      <ol class="mt-4 space-y-2 text-sm text-muted md:sr-only">
+        {callouts.map((c, i) => (
+          <li class="flex gap-3">
+            <span aria-hidden="true" class="grid size-6 shrink-0 place-items-center rounded-full bg-accent text-xs font-bold text-on-accent">{i + 1}</span>
+            <span class="text-text">{c.label}</span>
+          </li>
+        ))}
+      </ol>
+    </figcaption>
+  )}
+</figure>

@@ -12,6 +12,51 @@ npm run build        # type check + static build to dist/
 npm run check-links  # verify internal links and anchors in dist/
 ```
 
+## Design
+
+Plan 157's direction: keep the brand (the gold logo, gold `#ebaa39`, Inter, the plain "you" voice) and spend the boldness in one place per page, the hero headline at full size. Everything else stays quiet: a few full-bleed bands set the rhythm, features of different weight sit in one bento grid, and the product itself (short silent loops, coach crops at 1:1) does the showing. No gradients as decoration, no all-caps labels, no numbering unless the content is a sequence (the coach page's three steps and a crop's callouts are).
+
+### Tokens
+
+All in `src/styles/global.css`; `src/styles/contrast.test.ts` reads them from there and checks every text pair at 4.5:1 in each palette.
+
+| Token (Tailwind name) | Role |
+|---|---|
+| `bg`, `surface`, `surface-2` | Page canvas, raised cards, borders and chrome |
+| `text`, `muted` | Body text, secondary text (fine on `bg` and `surface`, not on `surface-2`) |
+| `accent`, `accent-hover` | The gold fill: the one primary button per view, rails, markers |
+| `on-accent` | Text on a gold fill (never `text-bg`) |
+| `accent-text` | Gold as text or an icon: the same gold on dark, `#8a5a00` amber on the light coach canvas (plain gold on light fails contrast) |
+| `band`, `band-text`, `band-muted` | The warm umber band, the same in every theme |
+| `on-accent-muted` | Secondary text on a gold band |
+| `scrim` (at `--band-scrim-alpha`) | Darkens a photo band so its text passes over any photo |
+| `danger` | Borders of invalid fields only; never a decoration (the "New in" dot is `accent`) |
+| `text-hero` | The hero headline, a clamp from `text-5xl` (phone) to `text-7xl` (desktop), tight leading and tracking |
+| `py-section` | Vertical space of a section or band, 4rem on a phone to 7rem |
+| `max-w-prose` | Any paragraph longer than two lines (about 65 characters a line) |
+
+Palettes: the app pages are dark (the `@theme` values). The coach page (`<body data-variant="coach">`) is a light neutral canvas (`#f4f4f6`, white cards, ink `#1f1f29`) with gold accents, and dark when the visitor presses the moon button in the Coach header: the choice is stored in localStorage (`mq-coach-theme`), an inline script in `<head>` (`BaseLayout.astro`) applies it as `<html data-theme="dark">` before paint, and without JavaScript the page stays light and the button stays hidden. The coach dark palette is the app pages' palette (a test keeps them equal). The Turnstile widget and the browser's theme colour follow the page theme.
+
+### Section types
+
+1. **Hero:** `text-hero` headline, one lede in `max-w-prose`, the primary button, and the product (a phone screenshot, a loop or a crop). The proof line (`ProofStrip show="numbers"`) sits under the buttons when there is proof.
+2. **Section:** the existing `Section.astro` on `bg` or `surface`, a `SectionHeading`, then content.
+3. **Band:** a full-bleed statement that breaks the rhythm. At most two per page, never two in a row.
+4. **Bento:** several features of different weight in one grid, instead of a long run of alternating feature blocks.
+5. **Feature with media:** the existing `FeatureBlock` / `CoachFeatureBlock`, with a `VideoLoop` or a `CroppedShot` as the media, for the three to four features that deserve a whole row.
+
+### Components
+
+| Component | Use it for | Props |
+|---|---|---|
+| `Band.astro` | One idea said big on its own colour ("Your data stays yours", the photo band) | `tone` `"warm"` (default), `"gold"` (once per page at most), `"surface"`, `"photo"` (needs `image`, optional `imageAlt`, `imagePosition`); `width` `"wide"` or `"prose"`; `id`, `labelledby`, `class`. Inside a band `text-text`, `text-muted`, `text-accent-text` and `bg-bg` follow the tone; don't put `bg-surface` cards in warm, gold or photo bands. |
+| `BentoGrid.astro` + `BentoTile.astro` | Several features of different weight ("And everything else") | Grid: `label`, `class` (a `<ul>`, 1, 2, then 4 columns). Tile: `title`, `size` `"small"`, `"wide"` (2 columns), `"tall"` (2 rows from lg), `"large"` (2 by 2); `tone` `"surface"` (default), `"bg"`, `"warm"` (one standout tile); `headingLevel` 2 to 4 (default 3); `href` (the whole tile links); default slot = the text, slot `media` = an optional picture that bleeds off the bottom. Tiles are headings plus text, never images of text. |
+| `VideoLoop.astro` | A 6 to 10 s silent loop instead of a GIF (logging, progress) | `poster` (ImageMetadata at 2x), `webm`, `mp4` (paths under `public/`, each at most 800 KB), `alt` (poster alt, default empty), `locale`, `eager` (LCP: poster eager with `fetchpriority=high`), `sizes`, `frame` `"phone"` or `"plain"`, `caption` `"below"` or `"side"`, `class`. Default slot = the text equivalent (required in practice). Sources are attached only when the loop nears the viewport (`preload="none"`), it pauses out of view, has a pause button (WCAG 2.2.2), and under `prefers-reduced-motion` or without JavaScript only the poster shows. |
+| `CroppedShot.astro` | A coach app element crop with up to 3 numbered callouts | `light` (2x crop), `dark` (same size, optional), `full` `{ light, dark? }` (the full-window shot for the lightbox, defaults to the crop), `alt` (on German pages say the coach app is in English), `callouts` (up to 3 of `{ x, y, label, side? }`, x and y in percent), `locale`, `eager`, `class`. Shows at half the file's pixel width. The callout labels are real text over the image from md and a numbered list under it on a phone. The page must render `<Lightbox />`. |
+| `ProofStrip.astro` | The proof line in the hero and the quotes section | `locale`, `show` `"numbers"`, `"quotes"` or `"all"`, `class` (`proof` only for previews). Reads `src/data/proof.ts`; renders nothing while it is empty. |
+
+Social proof lives in `src/data/proof.ts`: the Play rating, the install count, the quotes and the date the numbers were read. The rating and install count show (and may feed `aggregateRating`) only when `showsRatingAndInstalls()` holds: rating at least 4.3 and at least 1,000 installs. Today both are `null` and there are no quotes, so nothing renders. To add proof, edit the constant and its `asOf` date.
+
 ## Languages
 
 The site is in English (at `/`) and German (at `/de/`). Page bodies live in `src/views/`; `src/pages/` and `src/pages/de/` are one-line wrappers that pass the locale. Copy comes from:

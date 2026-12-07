@@ -68,7 +68,7 @@ const groups = getHelp(locale);
             {g.sections.map((s) => (
               <article id={s.id} data-help-topic class="mb-10">
                 <h3 class="text-xl font-semibold">
-                  <a href={`#${s.id}`} class="hover:text-accent">
+                  <a href={`#${s.id}`} class="hover:text-accent-text">
                     {s.title}
                   </a>
                 </h3>
@@ -79,13 +79,13 @@ const groups = getHelp(locale);
                     <>
                       <p>{s.body.lead}</p>
                       {s.body.ordered ? (
-                        <ol class="list-decimal space-y-2 pl-6 marker:text-accent">
+                        <ol class="list-decimal space-y-2 pl-6 marker:text-accent-text">
                           {s.body.steps.map((x) => (
                             <li>{x}</li>
                           ))}
                         </ol>
                       ) : (
-                        <ul class="list-disc space-y-2 pl-6 marker:text-accent">
+                        <ul class="list-disc space-y-2 pl-6 marker:text-accent-text">
                           {s.body.steps.map((x) => (
                             <li>{x}</li>
                           ))}

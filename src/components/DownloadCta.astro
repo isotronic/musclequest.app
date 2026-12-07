@@ -12,7 +12,7 @@ const { content, locale } = Astro.props as { content: HomeContent["download"]; l
     <div aria-hidden="true" class="absolute inset-x-0 top-0 h-1 bg-accent"></div>
     <div class="px-6 pt-12 text-center sm:px-10 md:py-16 md:pl-14 md:text-left">
       <Image src={icon} alt="" width={64} height={64} densities={[1, 2]} class="mx-auto size-16 rounded-2xl shadow-lg shadow-black/40 md:mx-0" />
-      <p class="mt-6 text-sm font-semibold tracking-wide text-accent uppercase">{content.eyebrow}</p>
+      <p class="mt-6 text-sm font-semibold tracking-wide text-accent-text uppercase">{content.eyebrow}</p>
       <h2 class="mt-2 text-3xl font-bold tracking-tight text-balance md:text-4xl">{content.title}</h2>
       <p class="mt-4 max-w-md text-lg text-muted text-pretty max-md:mx-auto">{content.text}</p>
       <div class="mt-8 flex justify-center md:justify-start"><PlayBadge placement="cta" locale={locale} /></div>

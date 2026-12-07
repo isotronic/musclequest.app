@@ -11,11 +11,11 @@ const version = latestRelease();
 <section class="overflow-hidden px-4 pt-10 sm:px-6 md:pt-16">
   <div class="mx-auto grid max-w-6xl items-end gap-10 md:grid-cols-[1.15fr_0.85fr]">
     <div class="pb-6 md:pb-24">
-      <a href={localePath(locale, `/changelog/#${version}`)} class="inline-flex items-center gap-2 rounded-full border border-surface-2 px-3 py-1 text-sm text-muted hover:text-accent">
-        <span class="size-1.5 rounded-full bg-danger" aria-hidden="true"></span>{t(locale, "home.newIn").replace("{version}", version)} →
+      <a href={localePath(locale, `/changelog/#${version}`)} class="inline-flex items-center gap-2 rounded-full border border-surface-2 px-3 py-1 text-sm text-muted hover:text-accent-text">
+        <span class="size-1.5 rounded-full bg-accent" aria-hidden="true"></span>{t(locale, "home.newIn").replace("{version}", version)} →
       </a>
       <h1 class="mt-5 text-4xl font-extrabold tracking-tight text-balance sm:text-5xl lg:text-6xl">
-        {content.titleLead}<br /><span class="text-accent">{content.titleAccent}</span>
+        {content.titleLead}<br /><span class="text-accent-text">{content.titleAccent}</span>
       </h1>
       <p class="mt-5 max-w-md text-lg text-muted text-pretty">{content.lede}</p>
       <ul class="mt-6 flex flex-wrap gap-2">

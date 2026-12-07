@@ -47,7 +47,7 @@ const tocItems = releases.map((r) => ({ id: r.version, title: `${r.version} · $
             <li>
               <section id={r.version} aria-labelledby={`v-${r.version}`}>
                 <h2 id={`v-${r.version}`} class="flex items-baseline gap-3 border-b border-surface-2 pb-2">
-                  <a href={`#${r.version}`} class="text-2xl font-bold hover:text-accent">
+                  <a href={`#${r.version}`} class="text-2xl font-bold hover:text-accent-text">
                     {r.version}
                   </a>
                   <span class="text-sm text-muted">{r.label}</span>
@@ -61,7 +61,7 @@ const tocItems = releases.map((r) => ({ id: r.version, title: `${r.version} · $
                           b.type === "p" ? (
                             <p>{b.text}</p>
                           ) : (
-                            <ul class="list-disc space-y-1.5 pl-6 marker:text-accent">
+                            <ul class="list-disc space-y-1.5 pl-6 marker:text-accent-text">
                               {b.items.map((i) => (
                                 <li>{i}</li>
                               ))}

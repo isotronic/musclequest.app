@@ -37,19 +37,28 @@ const linkAttrs = (l: (typeof links)[number]) => ({
 ---
 <header class="sticky top-0 z-40 border-b border-surface-2/60 bg-bg">
   <nav aria-label={t(locale, "nav.label")} class="mx-auto flex h-16 max-w-6xl items-center justify-between px-4 sm:px-6">
-    <a href={localePath(locale, variant === "coach" ? "/coach/" : "/")} class="flex items-center gap-2 font-bold text-accent" aria-label={t(locale, variant === "coach" ? "nav.coachHome" : "nav.home")}>
+    <a href={localePath(locale, variant === "coach" ? "/coach/" : "/")} class="flex items-center gap-2 font-bold text-accent-text" aria-label={t(locale, variant === "coach" ? "nav.coachHome" : "nav.home")}>
       <Image src={logo} alt="" width={36} height={36} densities={[1, 2]} loading="eager" />
       <span class="text-lg">MuscleQuest{variant === "coach" && <span class="text-text"> Coach</span>}</span>
     </a>
-    <ul class:list={["hidden items-center gap-8", variant === "coach" ? "lg:flex" : "md:flex"]}>
-      {links.map((l) => <li><a href={l.href} {...linkAttrs(l)} class={l.pill ? "rounded-full border border-accent/60 px-3 py-1 text-sm font-medium text-text hover:border-accent hover:text-accent" : "relative py-1 text-sm font-medium text-text/90 hover:text-accent data-[active]:text-accent data-[active]:after:scale-x-100 after:absolute after:inset-x-0 after:bottom-0 after:h-0.5 after:origin-left after:scale-x-0 after:rounded-full after:bg-accent after:transition-transform after:duration-300 after:ease-out hover:after:scale-x-100 focus-visible:after:scale-x-100 motion-reduce:after:transition-none"}>{l.label}</a></li>)}
-      <li><a href={cta.href} rel={cta.rel} class="rounded-full bg-accent px-4 py-2 text-sm font-semibold text-bg hover:bg-accent-hover">{cta.label}</a></li>
-    </ul>
-    <button type="button" id="menu-open" class:list={["grid size-11 place-items-center rounded-lg hover:bg-surface", variant === "coach" ? "lg:hidden" : "md:hidden"]}
-      aria-haspopup="dialog" aria-controls="mobile-menu" aria-expanded="false">
-      <span class="sr-only">{t(locale, "nav.openMenu")}</span>
-      <svg aria-hidden="true" viewBox="0 0 24 24" class="size-6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16" /></svg>
-    </button>
+    <div class="flex items-center gap-1 lg:gap-6">
+      <ul class:list={["hidden items-center gap-8", variant === "coach" ? "lg:flex" : "md:flex"]}>
+        {links.map((l) => <li><a href={l.href} {...linkAttrs(l)} class={l.pill ? "rounded-full border border-accent/60 px-3 py-1 text-sm font-medium text-text hover:border-accent hover:text-accent-text" : "relative py-1 text-sm font-medium text-text/90 hover:text-accent-text data-[active]:text-accent-text data-[active]:after:scale-x-100 after:absolute after:inset-x-0 after:bottom-0 after:h-0.5 after:origin-left after:scale-x-0 after:rounded-full after:bg-accent after:transition-transform after:duration-300 after:ease-out hover:after:scale-x-100 focus-visible:after:scale-x-100 motion-reduce:after:transition-none"}>{l.label}</a></li>)}
+        <li><a href={cta.href} rel={cta.rel} class="rounded-full bg-accent px-4 py-2 text-sm font-semibold text-on-accent hover:bg-accent-hover">{cta.label}</a></li>
+      </ul>
+      {variant === "coach" && (
+        <button type="button" id="theme-toggle" hidden aria-pressed="false" title={t(locale, "nav.darkMode")}
+          class="group grid size-11 place-items-center rounded-lg text-text hover:bg-surface hover:text-accent-text">
+          <span class="sr-only">{t(locale, "nav.darkMode")}</span>
+          <svg aria-hidden="true" viewBox="0 0 24 24" class="size-5 group-aria-pressed:fill-current" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5Z" /></svg>
+        </button>
+      )}
+      <button type="button" id="menu-open" class:list={["grid size-11 place-items-center rounded-lg hover:bg-surface", variant === "coach" ? "lg:hidden" : "md:hidden"]}
+        aria-haspopup="dialog" aria-controls="mobile-menu" aria-expanded="false">
+        <span class="sr-only">{t(locale, "nav.openMenu")}</span>
+        <svg aria-hidden="true" viewBox="0 0 24 24" class="size-6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16" /></svg>
+      </button>
+    </div>
   </nav>
   <dialog id="mobile-menu" class="m-0 h-dvh max-h-none w-full max-w-none bg-bg p-0 text-text backdrop:bg-black/60">
     <div class="flex h-16 items-center justify-end px-4">
@@ -59,8 +68,8 @@ const linkAttrs = (l: (typeof links)[number]) => ({
       </button>
     </div>
     <ul class="flex flex-col gap-1 px-4 text-xl font-semibold">
-      {links.map((l) => <li><a href={l.href} {...linkAttrs(l)} data-close class="block rounded-lg px-4 py-4 hover:bg-surface hover:text-accent data-[active]:text-accent">{l.label}</a></li>)}
-      <li class="mt-4"><a href={cta.href} rel={cta.rel} data-close={cta["data-close"]} class="block rounded-full bg-accent px-6 py-4 text-center text-bg">{cta.label}</a></li>
+      {links.map((l) => <li><a href={l.href} {...linkAttrs(l)} data-close class="block rounded-lg px-4 py-4 hover:bg-surface hover:text-accent-text data-[active]:text-accent-text">{l.label}</a></li>)}
+      <li class="mt-4"><a href={cta.href} rel={cta.rel} data-close={cta["data-close"]} class="block rounded-full bg-accent px-6 py-4 text-center text-on-accent">{cta.label}</a></li>
     </ul>
   </dialog>
 </header>
@@ -75,6 +84,31 @@ const linkAttrs = (l: (typeof links)[number]) => ({
   document.getElementById("menu-close")!.addEventListener("click", () => dialog.close());
   dialog.querySelectorAll("[data-close]").forEach((a) => a.addEventListener("click", () => dialog.close()));
   dialog.addEventListener("close", () => open.setAttribute("aria-expanded", "false"));
+
+  // The coach page's theme switch. The inline script in BaseLayout already applied the stored
+  // theme; this shows the switch (hidden without JavaScript) and keeps it in step.
+  import { COACH_THEME_COLOURS, COACH_THEME_KEY, storedCoachTheme, type CoachTheme } from "../lib/coachTheme";
+  const themeToggle = document.getElementById("theme-toggle");
+  if (themeToggle) {
+    const root = document.documentElement;
+    const apply = (theme: CoachTheme) => {
+      if (theme === "dark") root.dataset.theme = "dark";
+      else delete root.dataset.theme;
+      themeToggle.setAttribute("aria-pressed", String(theme === "dark"));
+      document.querySelector('meta[name="theme-color"]')?.setAttribute("content", COACH_THEME_COLOURS[theme]);
+    };
+    apply(storedCoachTheme(root.dataset.theme));
+    themeToggle.hidden = false;
+    themeToggle.addEventListener("click", () => {
+      const next: CoachTheme = root.dataset.theme === "dark" ? "light" : "dark";
+      apply(next);
+      try {
+        localStorage.setItem(COACH_THEME_KEY, next);
+      } catch {
+        // Private mode or storage off: the switch still works for this page view.
+      }
+    });
+  }
 
   // On the home and coach pages, highlight the section link while its section is being read.
   import { activeId, navSection } from "../lib/scrollspy";

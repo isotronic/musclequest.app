@@ -70,7 +70,7 @@ const copy = {
       <!-- The subject stays English for the inbox; the language field says which page sent it. -->
       <input type="hidden" name="_subject" value="Account deletion request" />
       <input type="hidden" name="language" value={locale} />
-      <button type="submit" class="w-full rounded-full bg-accent px-6 py-3 font-semibold text-bg hover:bg-accent-hover disabled:opacity-60">{copy.submit}</button>
+      <button type="submit" class="w-full rounded-full bg-accent px-6 py-3 font-semibold text-on-accent hover:bg-accent-hover disabled:opacity-60">{copy.submit}</button>
       <p id="form-status" role="status" aria-live="polite" class="min-h-6"></p>
     </form>
     <p>{copy.questions} <a href={`mailto:${SUPPORT_EMAIL}`}>{SUPPORT_EMAIL}</a>.</p>

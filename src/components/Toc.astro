@@ -8,7 +8,7 @@ interface Props {
 }
 const { label, groups, items } = Astro.props;
 const itemClass =
-  "-ml-px block border-l-2 border-transparent py-1 pl-3 text-muted hover:text-accent data-[active]:border-accent data-[active]:font-medium data-[active]:text-accent";
+  "-ml-px block border-l-2 border-transparent py-1 pl-3 text-muted hover:text-accent-text data-[active]:border-accent data-[active]:font-medium data-[active]:text-accent-text";
 ---
 
 <nav aria-label={label} data-toc class="sticky top-24 max-h-[calc(100dvh-7rem)] overflow-y-auto pr-2 text-sm">
@@ -18,7 +18,7 @@ const itemClass =
         <a
           href={`#${g.id}`}
           data-toc-group-link
-          class="font-semibold text-text hover:text-accent data-[active]:text-accent"
+          class="font-semibold text-text hover:text-accent-text data-[active]:text-accent-text"
         >
           {g.title}
         </a>

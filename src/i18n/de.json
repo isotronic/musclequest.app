@@ -53,5 +53,12 @@
   "notFound.home": "Startseite",
   "notFound.help": "Hilfe & Anleitung",
   "notFound.metaTitle": "Seite nicht gefunden | MuscleQuest",
-  "notFound.metaDescription": "Diese Seite gibt es nicht."
+  "notFound.metaDescription": "Diese Seite gibt es nicht.",
+  "nav.darkMode": "Dunkler Modus",
+  "video.pause": "Video anhalten",
+  "video.play": "Video abspielen",
+  "proof.rating": "{rating} Sterne bei Google Play",
+  "proof.installs": "Über {installs} Installationen",
+  "proof.asOf": "Stand: {date}",
+  "proof.quotes": "Das sagen Nutzer"
 }

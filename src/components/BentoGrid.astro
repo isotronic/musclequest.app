@@ -1,0 +1,11 @@
+---
+// A bento grid: features of different weight side by side. One column on a phone, two from sm,
+// four from lg. Children are BentoTile; their `size` sets how many cells they take.
+// The grid is a <ul> and each tile an <li>. `label` names the list for screen readers when no
+// heading right above it does.
+interface Props { class?: string; label?: string }
+const { class: cls = "", label } = Astro.props;
+---
+<ul aria-label={label} class:list={["grid grid-flow-dense auto-rows-[minmax(11rem,auto)] gap-4 sm:grid-cols-2 lg:grid-cols-4", cls]}>
+  <slot />
+</ul>

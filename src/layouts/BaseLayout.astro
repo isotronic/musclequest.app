@@ -6,10 +6,14 @@ import NavBar from "../components/NavBar.astro";
 import Footer from "../components/Footer.astro";
 import { SITE_LOCALES, htmlLang, localePath, ogLocale, t, type Locale } from "../i18n/ui";
 import { organizationJsonLd } from "../lib/seo";
+import { COACH_THEME_COLOURS, COACH_THEME_KEY } from "../lib/coachTheme";
 // `path` is the page's English path ("/help/"); the layout prefixes it for other locales.
 // `translated` is false for pages that exist in English only.
 // `pagePaths` overrides the per-language path where the slug differs.
 // `variant` switches the nav and footer links between the app pages and the coach page.
+// On the coach page an inline script in <head> applies the stored theme (light by default, dark
+// when picked in the header) before the body paints, so a dark visitor never sees a light flash.
+// Without JavaScript the page stays light and the switch in the header stays hidden.
 // `footerAnchor` false drops the footer's id="contact" on a page with its own #contact section (privacy policy).
 interface Props { locale?: Locale; title: string; description: string; path: string; translated?: boolean; jsonLd?: object[]; noindex?: boolean; ogImage?: string; variant?: "app" | "coach"; pagePaths?: Partial<Record<Locale, string>>; footerAnchor?: boolean }
 const { locale = "en", title, description, path, translated = true, jsonLd = [], noindex, ogImage, variant = "app", pagePaths, footerAnchor = true } = Astro.props;
@@ -28,10 +32,21 @@ const alternates = translated
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <Seo title={title} description={description} path={pathFor(locale)} locale={locale} alternates={alternates}
-      jsonLd={[organizationJsonLd(), ...jsonLd]} noindex={noindex} ogImage={ogImage} />
+      jsonLd={[organizationJsonLd(), ...jsonLd]} noindex={noindex} ogImage={ogImage}
+      themeColor={variant === "coach" ? COACH_THEME_COLOURS.light : undefined} />
+    {variant === "coach" && (
+      <script is:inline define:vars={{ key: COACH_THEME_KEY, dark: COACH_THEME_COLOURS.dark }}>
+        try {
+          if (localStorage.getItem(key) === "dark") {
+            document.documentElement.dataset.theme = "dark";
+            document.querySelector('meta[name="theme-color"]')?.setAttribute("content", dark);
+          }
+        } catch {}
+      </script>
+    )}
   </head>
-  <body class="flex min-h-dvh flex-col">
-    <a href="#main" class="sr-only z-50 rounded bg-accent px-4 py-2 font-semibold text-bg focus:not-sr-only focus:fixed focus:left-4 focus:top-4">{t(locale, "nav.skip")}</a>
+  <body class="flex min-h-dvh flex-col" data-variant={variant}>
+    <a href="#main" class="sr-only z-50 rounded bg-accent px-4 py-2 font-semibold text-on-accent focus:not-sr-only focus:fixed focus:left-4 focus:top-4">{t(locale, "nav.skip")}</a>
     <NavBar locale={locale} variant={variant} />
     <main id="main" class="flex-1"><slot /></main>
     <Footer locale={locale} path={path} translated={translated} variant={variant} pagePaths={pagePaths} anchor={footerAnchor} />
