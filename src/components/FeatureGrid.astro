@@ -1,17 +1,30 @@
 ---
 import Section from "./Section.astro";
 import SectionHeading from "./SectionHeading.astro";
+import BentoGrid from "./BentoGrid.astro";
+import BentoTile from "./BentoTile.astro";
+import Screenshot from "./Screenshot.astro";
 import type { HomeContent } from "../content/home/types";
-const { content } = Astro.props as { content: HomeContent["more"] };
+import type { Locale } from "../i18n/ui";
+// "And everything else": the features that don't get a whole row, as one bento grid (plan 157).
+// Two columns already on a phone, so the small tiles pair up; wide and large tiles take the row.
+const { content, locale } = Astro.props as { content: HomeContent["more"]; locale: Locale };
 ---
-<Section id="more" tone="surface">
+<Section id="more" class="max-md:py-12">
   <SectionHeading title={content.title} intro={content.intro} />
-  <ul class="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
-    {content.items.map((i) => (
-      <li class="reveal rounded-2xl border border-surface-2/70 bg-bg p-6 shadow-lg shadow-black/25">
-        <h3 class="font-semibold">{i.title}</h3>
-        <p class="mt-2 text-sm text-muted">{i.text}</p>
-      </li>
+  <BentoGrid class="max-sm:grid-cols-2 max-sm:gap-3 max-sm:auto-rows-auto">
+    {content.tiles.map((tile) => (
+      <BentoTile id={tile.id} title={tile.title} size={tile.size}
+        class:list={[tile.size === "small" ? "max-sm:p-4" : tile.phoneHalf ? "max-sm:col-span-1 max-sm:p-4 max-sm:[&_h3]:text-lg max-sm:[&>div]:text-sm" : "max-sm:col-span-2 max-sm:p-5"]}>
+        {tile.text}
+        {tile.screenshot && (
+          <Fragment slot="media">
+            <div class="max-h-56 w-52 overflow-hidden sm:max-h-64 sm:w-60">
+              <Screenshot id={tile.screenshot} alt={tile.screenshotAlt ?? ""} locale={locale} class="rounded-b-none border-b-0" />
+            </div>
+          </Fragment>
+        )}
+      </BentoTile>
     ))}
-  </ul>
+  </BentoGrid>
 </Section>

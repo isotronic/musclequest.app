@@ -131,15 +131,15 @@ Screenshots live in `src/assets/screenshots/` and are wired up by file name in `
 
 | File | Screen | Should show | Used in |
 |---|---|---|---|
-| `home.jpg` | Home | Week band with some days done, today's workout, Your lifts | Hero, social preview image |
-| `plan.jpg` | Plan editor | Workouts with sets and reps, ideally a superset | Plans |
-| `workout.jpg` | Set screen | Mid-workout, pre-filled set, rest strip running | Logging |
-| `workout-overview.jpg` | Workout overview | Warm-up section and the exercise list, Start button | Download card |
-| `coach-plan.jpg` | Plan overview of a trainer's plan | A trainer block (From your trainer, Week 1 of 4, Managed by your trainer), ideally an open slot | Train with your trainer |
-| `progression.jpg` | Exercise details | Performance chart, all-time PR | Progression |
-| `stats.jpg` | Stats | Weekly recap row, Your lifts, recent PRs | Stats |
-| `measurements.jpg` | Body measurements | Latest values and a chart over time | Measurements |
-| `friend-profile.jpg` | Friend profile | A friend's shared PRs and activity | Friends |
+| `home.jpg` | Home | Week band with some days done, today's workout, Your lifts | Home hero, social preview image |
+| `plan.jpg` | Plan editor | Workouts with sets and reps, ideally a superset | Home Plans tile |
+| `workout.jpg` | Set screen | Mid-workout, pre-filled set, rest strip running | Coach page (for your clients 1) |
+| `workout-overview.jpg` | Workout overview | Warm-up section and the exercise list, Start button | Unused since plan 157 (kept for later pages) |
+| `coach-plan.jpg` | Plan overview of a trainer's plan | A trainer block (From your trainer, Week 1 of 4, Managed by your trainer), ideally an open slot | Unused since plan 157 |
+| `progression.jpg` | Exercise details | Performance chart, all-time PR | Unused since plan 157 (the home page shows the PR loop) |
+| `stats.jpg` | Stats | Weekly recap row, Your lifts, recent PRs | Coach page (for your clients 3) |
+| `measurements.jpg` | Body measurements | Latest values and a chart over time | Unused since plan 157 |
+| `friend-profile.jpg` | Friend profile | A friend's shared PRs and activity | Unused since plan 157 |
 | `coach-builder.png` | Coach app: plan builder, a client plan with a block | Three panes: exercise picker, workout strip with 3 to 4 workouts, open workout with a superset and set targets; the workout tabs visible | Coach hero, coach social preview image |
 | `coach-block-weeks.png` | Coach app: plan builder, block weeks | Block grid with weeks 1 to 4 (Base, Build, Peak, Deload), week 4 marked as deload, per-week targets | Coach features 1 |
 | `coach-client-view.png` | Coach app: client page, a completed workout | A completed Lower session with the client's note and a set-by-set table (weight, reps, effort) plus a set note; no chart | Coach features 2 |
@@ -166,6 +166,12 @@ After replacing `coach-crops/builder.light.png`, regenerate the coach page's soc
 google-chrome --headless=new --hide-scrollbars --allow-file-access-from-files --window-size=1200,630 \
   --virtual-time-budget=4000 --screenshot=public/og-coach.png "file://$PWD/scripts/og/og-coach.html"
 ```
+
+### Home page media
+
+Since plan 157 the home page shows the two phone loops (Logging: `log-set`, Progress: `pr-chart`, German under `de/`), the recap share image in the closing card (`src/assets/media/recap-share.webp`), `home.jpg` in the hero and `plan.jpg` in the Plans tile.
+
+The photo band uses `src/assets/photos/deadlift-setup.jpg` (2400 by 1600, re-encoded at quality 76; Astro serves 640 to 2400 px AVIF and WebP, loaded lazily): "person about to lift the barbel" by Victor Freitas, https://unsplash.com/photos/person-about-to-lift-the-barbel-WvDYdXDzkhs, under the Unsplash License (https://unsplash.com/license: free for commercial use, no attribution required, credited here anyway). It shows legs, hands and a barbell, no face. Replace it with another photo of the same kind (no recognisable person) and record the new source here.
 
 ### Capturing the redesign media
 

@@ -39,8 +39,8 @@ const cols = [
 ];
 ---
 <footer id={anchor ? "contact" : undefined} class="border-t border-surface-2/60 bg-bg px-4 py-14 sm:px-6">
-  <div class="mx-auto grid max-w-6xl gap-10 md:grid-cols-4 md:gap-6 lg:gap-10">
-    <div>
+  <div class="mx-auto grid max-w-6xl grid-cols-2 gap-x-6 gap-y-10 md:grid-cols-4 md:gap-6 lg:gap-10">
+    <div class="col-span-2 md:col-span-1">
       <p class="text-lg font-bold text-accent-text">MuscleQuest</p>
       <p class="mt-2 text-sm text-muted">© {year} · {t(locale, "footer.madeBy")} <a href={AUTHOR_URL} class="underline hover:text-accent-text">Joseph Bouqdib</a></p>
       <p class="mt-1 text-xs text-muted">{t(locale, "footer.playTrademark")}</p>
