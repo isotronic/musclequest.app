@@ -48,3 +48,9 @@ export const PRIVACY_PATHS: Record<SiteLocale, string> = { en: "/privacy-policy/
 export function privacyPath(locale: Locale): string {
   return PRIVACY_PATHS[locale as SiteLocale] ?? PRIVACY_PATHS.en;
 }
+
+/** The terms of use too. */
+export const TERMS_PATHS: Record<SiteLocale, string> = { en: "/terms/", de: "/de/nutzungsbedingungen/" };
+export function termsPath(locale: Locale): string {
+  return TERMS_PATHS[locale as SiteLocale] ?? TERMS_PATHS.en;
+}

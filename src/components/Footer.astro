@@ -1,5 +1,5 @@
 ---
-import { LOCALE_NAMES, SITE_LOCALES, htmlLang, imprintPath, localePath, privacyPath, t, type Locale } from "../i18n/ui";
+import { LOCALE_NAMES, SITE_LOCALES, htmlLang, imprintPath, localePath, privacyPath, termsPath, t, type Locale } from "../i18n/ui";
 import { AUTHOR_URL, INSTAGRAM_URL, SUPPORT_EMAIL, playUrl } from "../lib/seo";
 import { config as coachConfig } from "../content/coach/config";
 interface Props { locale: Locale; path: string; translated: boolean; variant?: "app" | "coach"; pagePaths?: Partial<Record<Locale, string>>; anchor?: boolean }
@@ -27,6 +27,7 @@ const cols = [
   { title: t(locale, "footer.legal"), links: [
     { href: imprintPath(locale), label: t(locale, "footer.imprint") },
     { href: privacyPath(locale), label: t(locale, "footer.privacy") },
+    { href: termsPath(locale), label: t(locale, "footer.terms") },
     { href: localePath(locale, "/delete-account/"), label: t(locale, "footer.deleteAccount") },
   ]},
   { title: t(locale, "footer.contact"), links: [

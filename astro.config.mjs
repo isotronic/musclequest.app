@@ -24,6 +24,7 @@ const localized404 = {
 const PAIRED_SLUGS = [
   ["https://musclequest.app/imprint/", "https://musclequest.app/de/impressum/"],
   ["https://musclequest.app/privacy-policy/", "https://musclequest.app/de/datenschutz/"],
+  ["https://musclequest.app/terms/", "https://musclequest.app/de/nutzungsbedingungen/"],
 ];
 
 export default defineConfig({

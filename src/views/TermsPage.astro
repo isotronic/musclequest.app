@@ -1,0 +1,33 @@
+---
+import BaseLayout from "../layouts/BaseLayout.astro";
+import Prose from "../components/Prose.astro";
+import { breadcrumbJsonLd } from "../lib/seo";
+import { TERMS_PATHS, localePath, t, type SiteLocale } from "../i18n/ui";
+import { termsContent } from "../content/terms";
+interface Props { locale: SiteLocale }
+const { locale } = Astro.props;
+const c = termsContent(locale);
+// Block strings are trusted HTML from src/content/terms (links, <strong>).
+---
+<BaseLayout locale={locale} title={c.meta.title} path="/terms/" pagePaths={TERMS_PATHS} description={c.meta.description}
+  footerAnchor={false}
+  jsonLd={[breadcrumbJsonLd([{ name: t(locale, "breadcrumb.home"), path: localePath(locale, "/") }, { name: c.title, path: TERMS_PATHS[locale] }])]}>
+  <Prose>
+    <h1>{c.title}</h1>
+    <p><strong>{c.updated}</strong></p>
+    {c.intro.map((html) => <p set:html={html} />)}
+    <nav aria-labelledby="terms-contents" class="mt-8">
+      <h2 id="terms-contents" class="!mt-0 !text-lg">{c.contentsLabel}</h2>
+      <ul class="!list-none !pl-0 !space-y-1">
+        {c.sections.map((s) => <li><a href={`#${s.id}`}>{s.title}</a></li>)}
+      </ul>
+    </nav>
+    {c.sections.map((s) => (
+      <section>
+        <h2 id={s.id}>{s.title}</h2>
+        {s.blocks.map((b) =>
+          b.kind === "p" ? <p set:html={b.html} /> : <ul>{b.items.map((item) => <li set:html={item} />)}</ul>)}
+      </section>
+    ))}
+  </Prose>
+</BaseLayout>
