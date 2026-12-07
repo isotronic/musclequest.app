@@ -1,30 +1,49 @@
 ---
-import BrowserShot from "./BrowserShot.astro";
+import CroppedShot from "../CroppedShot.astro";
+import { coachCrop } from "../../data/screenshots";
+import { PILOT_SPOTS } from "../../content/coach/offer";
 import { localePath, type Locale } from "../../i18n/ui";
 import type { CoachContent } from "../../content/coach/types";
-interface Props { content: CoachContent["hero"]; locale: Locale }
-const { content, locale } = Astro.props;
+// The coach hero (plan 157): the headline across the whole column so its accent line stays on one
+// line from 1280 px, then the lede, the buttons and the founding offer beside the builder crop. The
+// crop is cut off with a fade (taller than any screen); a press opens the whole window.
+interface Props { content: CoachContent["hero"]; spots: string; locale: Locale }
+const { content, spots, locale } = Astro.props;
+const builder = coachCrop("builder");
 ---
-<section class="overflow-hidden px-4 pt-10 pb-20 sm:px-6 md:pt-16 md:pb-28">
-  <div class="mx-auto grid max-w-6xl items-center gap-12 md:grid-cols-[1.05fr_0.95fr]">
-    <div>
-      <p class="inline-flex items-center gap-2 rounded-full border border-surface-2 px-3 py-1 text-sm text-muted">
-        <span class="size-1.5 rounded-full bg-accent" aria-hidden="true"></span>{content.eyebrow}
-      </p>
-      <h1 class="mt-5 text-4xl font-extrabold tracking-tight text-balance sm:text-5xl lg:text-6xl">
-        <span class="block text-balance">{content.titleLead}</span> <span class="block text-balance text-accent-text">{content.titleAccent}</span>
-      </h1>
-      <p class="mt-5 max-w-lg text-lg text-muted text-pretty">{content.lede}</p>
-      <div class="mt-8 flex flex-wrap items-center gap-x-6 gap-y-4">
-        <a href="#request" class="rounded-full bg-accent px-6 py-3 font-semibold text-on-accent hover:bg-accent-hover">{content.primary}</a>
-        <a href="#how" class="py-3 font-semibold text-text hover:text-accent-text">{content.secondary} <span aria-hidden="true">→</span></a>
+<section class="overflow-hidden px-4 pt-10 sm:px-6 md:pt-16">
+  <div class="mx-auto max-w-6xl">
+    <p class="inline-flex items-center gap-2 rounded-full border border-surface-2 px-3 py-1 text-sm text-muted">
+      <span class="size-1.5 rounded-full bg-accent" aria-hidden="true"></span>{content.eyebrow}
+    </p>
+    <h1 class="mt-6 text-hero font-extrabold text-balance">
+      <span class="block">{content.titleLead}</span>
+      <span class="block text-accent-text">{content.titleAccent}</span>
+    </h1>
+    <div class="mt-8 grid gap-12 lg:mt-10 lg:grid-cols-[minmax(0,1fr)_minmax(0,1fr)] lg:gap-16">
+      <div class="lg:pb-20">
+        <p class="max-w-prose text-lg text-muted text-pretty md:text-xl">{content.lede}</p>
+        <div class="mt-8 flex flex-wrap items-center gap-x-6 gap-y-4">
+          <a href="#request" class="rounded-full bg-accent px-6 py-3 font-semibold text-on-accent hover:bg-accent-hover">{content.primary}</a>
+          <a href="#how" class="py-3 font-semibold text-text underline-offset-4 hover:text-accent-text hover:underline">{content.secondary}</a>
+        </div>
+        <div class="mt-10 max-w-lg border-l-2 border-accent pl-4">
+          <p class="font-semibold text-pretty">{content.offer}</p>
+          {PILOT_SPOTS !== null && <p class="mt-1 text-sm font-medium text-accent-text">{spots}</p>}
+        </div>
+        <p class="mt-8 text-sm text-muted">{content.platformNote}</p>
+        <p class="mt-1 text-sm"><a href={localePath(locale, "/")} class="text-muted underline hover:text-accent-text">{content.appLinkText}</a></p>
       </div>
-      <p class="mt-8 text-sm text-muted">{content.platformNote}</p>
-      <p class="mt-1 text-sm"><a href={localePath(locale, "/")} class="text-muted underline hover:text-accent-text">{content.appLinkText}</a></p>
-    </div>
-    <div class="relative">
-      <div aria-hidden="true" class="absolute inset-x-[-10%] bottom-[-10%] top-[20%] rounded-full bg-accent/15 blur-3xl"></div>
-      <BrowserShot id="coachBuilder" alt={content.screenshotAlt} eager locale={locale} class="relative" />
+      <div class="hero-crop relative -mx-1 max-h-[26rem] overflow-hidden px-1 pt-1 sm:max-h-[34rem] lg:max-h-[38rem]">
+        <CroppedShot light={builder.light} dark={builder.dark} full={builder.full} alt={content.screenshotAlt} eager locale={locale} class="mx-auto lg:mx-0" />
+      </div>
     </div>
   </div>
 </section>
+
+<style>
+  /* The crop runs on past the hero; fade its foot into the page instead of a hard cut. */
+  .hero-crop {
+    mask-image: linear-gradient(to bottom, black 72%, transparent);
+  }
+</style>

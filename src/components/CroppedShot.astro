@@ -36,9 +36,14 @@ interface Props {
    * at first layout, so the cost is small.
    */
   eager?: boolean;
+  /**
+   * The narrowest the crop may show (CSS px). Below it, the crop keeps this width and scrolls
+   * sideways instead of shrinking past legibility (a wide table on a phone). Default: none.
+   */
+  minWidth?: number;
   class?: string;
 }
-const { light, dark, full, alt, callouts = [], locale = "en", eager = false, class: cls = "" } = Astro.props;
+const { light, dark, full, alt, callouts = [], locale = "en", eager = false, minWidth, class: cls = "" } = Astro.props;
 if (callouts.length > 3) throw new Error(`CroppedShot: at most 3 callouts, got ${callouts.length}`);
 if (dark && (dark.width !== light.width || dark.height !== light.height)) {
   throw new Error("CroppedShot: the light and dark crops must be the same size");
@@ -51,10 +56,13 @@ const fullLight = await getImage({ src: full?.light ?? light, format: "webp" });
 const fullDarkSrc = full ? full.dark : dark;
 const fullDark = fullDarkSrc ? await getImage({ src: fullDarkSrc, format: "webp" }) : undefined;
 const widths = [cssWidth, light.width];
-const sizes = `(min-width: ${cssWidth + 48}px) ${cssWidth}px, calc(100vw - 2rem)`;
+const sizes = minWidth
+  ? `(min-width: ${cssWidth + 48}px) ${cssWidth}px, max(${minWidth}px, calc(100vw - 2rem))`
+  : `(min-width: ${cssWidth + 48}px) ${cssWidth}px, calc(100vw - 2rem)`;
 ---
 <figure class:list={["m-0 w-full", cls]} style={`max-width: ${cssWidth}px`}>
-  <div class="relative">
+  <div class:list={[minWidth && "-mx-4 overflow-x-auto overscroll-x-contain px-4 pb-2 sm:mx-0 sm:px-0"]}>
+  <div class="relative" style={minWidth ? `min-width: ${minWidth}px` : undefined}>
     <button type="button" data-lightbox-src={fullLight.src} data-lightbox-src-dark={fullDark?.src} data-lightbox-alt={alt}
       aria-label={t(locale, "screenshot.enlarge").replace("{alt}", alt)}
       class="block w-full cursor-zoom-in overflow-hidden rounded-xl border border-surface-2 bg-surface shadow-xl shadow-black/10">
@@ -66,10 +74,11 @@ const sizes = `(min-width: ${cssWidth + 48}px) ${cssWidth}px, calc(100vw - 2rem)
     {callouts.map((c, i) => (
       <div aria-hidden="true" class="pointer-events-none absolute flex -translate-x-1/2 -translate-y-1/2 items-center gap-2"
         style={`left: ${c.x}%; top: ${c.y}%`}>
-        <span class="grid size-7 shrink-0 place-items-center rounded-full bg-accent text-sm font-bold text-on-accent shadow-md ring-2 ring-bg">{i + 1}</span>
+        <span class="grid size-6 shrink-0 place-items-center rounded-full bg-accent text-xs font-bold text-on-accent shadow-md ring-2 ring-bg md:size-7 md:text-sm">{i + 1}</span>
         <span class:list={["absolute hidden w-max max-w-56 rounded-lg bg-text px-2.5 py-1.5 text-sm font-medium text-bg shadow-md md:block", c.side === "left" ? "right-9" : "left-9"]}>{c.label}</span>
       </div>
     ))}
+  </div>
   </div>
   {callouts.length > 0 && (
     <figcaption>

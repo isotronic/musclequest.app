@@ -1,6 +1,9 @@
 import { describe, expect, test } from "vitest";
 import { coachContent } from "./index";
-import { screenshot, type ScreenshotId } from "../../data/screenshots";
+import { readFileSync } from "node:fs";
+import { coachCrop, screenshot, type ScreenshotId } from "../../data/screenshots";
+import { COACH_CROP_MARKERS } from "./cropMarkers";
+import { PILOT_SPOTS } from "./offer";
 
 const en = coachContent("en");
 const de = coachContent("de");
@@ -41,15 +44,98 @@ describe("coach content", () => {
   test("section list lengths", () => {
     for (const content of [en, de]) {
       expect(content.how.steps).toHaveLength(3);
+      expect(content.why.items).toHaveLength(5);
       expect(content.features.blocks).toHaveLength(4);
       expect(content.clients.columns).toHaveLength(3);
-      expect(content.faq.items).toHaveLength(8);
+      expect(content.faq.items).toHaveLength(12);
+      expect(content.early.founder.text).toHaveLength(2);
     }
   });
 
-  test("feature blocks and columns use the same screenshots in both locales", () => {
+  test("client columns use the same screenshots in both locales", () => {
     expect(screenshotIds(de)).toEqual(screenshotIds(en));
     expect(de.features.blocks.map((b) => b.id)).toEqual(en.features.blocks.map((b) => b.id));
+  });
+
+  test("feature crops: same crops in both locales, a file for each, one label per marker, at most 3", () => {
+    expect(de.features.blocks.map((b) => b.shot)).toEqual(en.features.blocks.map((b) => b.shot));
+    for (const content of [en, de]) {
+      for (const block of content.features.blocks) {
+        expect(() => coachCrop(block.shot)).not.toThrow();
+        expect(block.callouts, block.id).toHaveLength(COACH_CROP_MARKERS[block.shot].length);
+        expect(block.callouts.length).toBeLessThanOrEqual(3);
+      }
+    }
+    expect(() => coachCrop("builder")).not.toThrow();
+  });
+
+  test("callout markers sit on the image", () => {
+    for (const markers of Object.values(COACH_CROP_MARKERS)) {
+      for (const m of markers) {
+        expect(m.x).toBeGreaterThanOrEqual(0);
+        expect(m.x).toBeLessThanOrEqual(100);
+        expect(m.y).toBeGreaterThanOrEqual(0);
+        expect(m.y).toBeLessThanOrEqual(100);
+      }
+    }
+  });
+
+  test("the English transcript is the video's caption file, line for line", () => {
+    const vtt = readFileSync(new URL("../../../public/media/coach-demo.en.vtt", import.meta.url), "utf8");
+    const cues = vtt.split(/\n\n+/).slice(1).map((cue) => cue.split("\n").slice(1).join(" ").trim()).filter(Boolean);
+    expect(en.how.video.transcript).toEqual(cues);
+  });
+
+  test("the German page says the coach app and the video are in English", () => {
+    expect(de.hero.screenshotAlt).toContain("Englisch");
+    expect(de.how.video.label).toContain("Englisch");
+    for (const block of de.features.blocks) expect(block.shotAlt, block.id).toContain("Englisch");
+  });
+
+  test("the founding offer (D4): the agreed sentences, no price, the pilot spots from one constant", () => {
+    expect(en.hero.offer).toBe("Free until launch. Pilot trainers then keep 50% off for life.");
+    expect(en.early.offer).toBe(en.hero.offer);
+    expect(de.early.offer).toBe(de.hero.offer);
+    for (const content of [en, de]) {
+      expect(content.early.spots).toContain("{n}");
+      expect(content.early.offerNote).toContain("5");
+      for (const text of [content.hero.offer, content.early.offer, content.early.offerNote, ...content.faq.items.map((i) => i.answer)]) {
+        expect(text).not.toMatch(/[£€$]/);
+      }
+    }
+    expect(PILOT_SPOTS === null || (Number.isInteger(PILOT_SPOTS) && PILOT_SPOTS > 0)).toBe(true);
+  });
+
+  test("the personal setup call replaces the two-day setup line, and the thank-you says the same", () => {
+    expect(en.early.bullets[0]).toBe("Personal setup: a 20-minute call to build your first template together");
+    for (const content of [en, de]) {
+      expect(content.form.thanks).toMatch(/20/);
+      expect(content.early.bullets.join(" ")).not.toMatch(/two days|zwei Tagen/);
+    }
+  });
+
+  test("the founder block links the DPA", () => {
+    for (const content of [en, de]) {
+      expect(content.early.assurances.dpaHref).toBe("https://coach.musclequest.app/legal");
+      expect(content.early.founder.name).toBe("Joseph Bouqdib");
+    }
+    expect(`${en.early.assurances.text} ${en.early.assurances.dpa}`).toBe("No card needed · End any time · DPA available");
+    expect(en.early.founder.promise).toBe("I set up every pilot account myself.");
+  });
+
+  test("the GDPR answer links the coach app's public legal page", () => {
+    for (const content of [en, de]) {
+      const links = content.faq.items.flatMap((i) => (i.link ? [i.link.href] : []));
+      expect(links).toEqual(["https://coach.musclequest.app/legal"]);
+    }
+  });
+
+  test("no old demo name and no competitor named", () => {
+    for (const content of [en, de]) {
+      for (const [path, text] of strings(content)) {
+        expect(text, path).not.toMatch(/Alex Morgan|Trainerize|TrueCoach|Everfit|Hevy|waitlist|Warteliste/i);
+      }
+    }
   });
 
   test("every screenshot id has a file", () => {
@@ -74,7 +160,7 @@ describe("coach content", () => {
 
   test("headline split", () => {
     expect([en.hero.titleLead, en.hero.titleAccent]).toEqual(["Build the plan once.", "See every set they log."]);
-    expect([de.hero.titleLead, de.hero.titleAccent]).toEqual(["Einmal den Plan bauen.", "Jeden Satz sehen, den sie loggen."]);
+    expect([de.hero.titleLead, de.hero.titleAccent]).toEqual(["Plan einmal erstellen.", "Jeden Satz sehen."]);
   });
 
   test("meta titles fit 60 characters", () => {
