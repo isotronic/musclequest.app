@@ -280,7 +280,7 @@ export const privacy: PrivacyContent = {
         },
         {
           kind: "p",
-          html: "After an erasure, the organisation keeps only a record that a client was connected, without your name, the link to your account or your consent; the invite code you used, without the link to you; and the erasure request itself (its dates and any note your trainer left). Erased data leaves our encrypted database backups within 30 days, as older backups are deleted.",
+          html: "After an erasure, the organisation keeps only a record that a client was connected, without your name, the link to your account or your consent; the invite code you used, without the link to you; and the erasure request itself (its dates and any note your trainer left). Erased data leaves our encrypted database backups within 30 days, as older backups are deleted; this includes any copy of a backup that we store off the backup machine, which we delete by hand on the same schedule.",
         },
       ],
     },
@@ -309,7 +309,7 @@ export const privacy: PrivacyContent = {
         },
         {
           kind: "p",
-          html: "Legal basis: Art. 6(1)(b) for the account and the service, Art. 6(1)(f) for security records and error reports (our interest in a secure, working service). Your account is kept until you or your organisation ask us to delete it; audit entries are kept as long as the record they belong to. Your clients' data is your organisation's, processed by us on its behalf under the data processing agreement and its retention statement.",
+          html: "Legal basis: Art. 6(1)(b) for the account and the service, Art. 6(1)(f) for security records and error reports (our interest in a secure, working service). Your account is kept until you or your organisation ask us to delete it. The audit trail of your corrections is part of your organisation's client records, so your organisation is its controller and we keep it on its behalf as long as the record it belongs to. Your clients' data is your organisation's, processed by us on its behalf under the data processing agreement and its retention statement.",
         },
       ],
     },
@@ -350,10 +350,10 @@ export const privacy: PrivacyContent = {
           kind: "ul",
           items: [
             "<strong>Supabase</strong> (Supabase Inc.) stores the request in our database in the EU (Ireland). We read requests there.",
-            "<strong>Cloudflare</strong> (Cloudflare, Inc.) runs the coach app that receives the form, sends us an email with the details of each request through its email service, protects the form from bots with Cloudflare Turnstile, and counts page visits with Cloudflare Web Analytics.",
+            "<strong>Cloudflare</strong> (Cloudflare, Inc.) runs the coach app that receives the form, can also send an email with the details of each request to our own mailbox through Cloudflare Email Sending, when that is set up, protects the form from bots with Cloudflare Turnstile, and counts page visits with Cloudflare Web Analytics.",
           ],
         },
-        { kind: "p", html: "No one else receives your request." },
+        { kind: "p", html: "Only we read your request." },
         {
           kind: "p",
           html: `<strong>Bot protection (Cloudflare Turnstile).</strong> The form uses Cloudflare Turnstile to check that a person, not a bot, is sending it. Turnstile loads only when you come near the form (when it is about one screen away) or start using it, and not for visitors who don't. It then runs a check in your browser and sends Cloudflare technical information about your browser and device, such as your IP address, browser type and version, and signals from how the page is used. We do not receive this information: we only get a pass or fail result. Cloudflare processes it to provide and improve the bot check, as described in ${ext("https://www.cloudflare.com/turnstile-privacy-policy/", "Cloudflare's Turnstile privacy addendum")}. We rely on our legitimate interest in keeping the form free of spam and abuse (Art. 6(1)(f)).`,
@@ -392,7 +392,7 @@ export const privacy: PrivacyContent = {
               "Cloudflare, Inc. (USA)",
               "Exercise animations and app configuration, this website and its visit counts, the MuscleQuest Coach web app, the coach form's bot check and the email we receive for each access request.",
               "Cloudflare's worldwide network.",
-              "EU-US Data Privacy Framework and standard contractual clauses.",
+              "Standard contractual clauses with the UK addendum.",
             ],
             [
               "Resend, Inc. (USA)",
@@ -466,12 +466,12 @@ export const privacy: PrivacyContent = {
             "<strong>Shared data</strong>: until you remove it in the app or delete your account. Turning off sharing for a category stops its items being shared automatically but does not remove what is already shared; use \"Delete all shared data\" in the app for that. Copies that friends have already added to their own library stay on their devices.",
             "<strong>Declined friend requests</strong>: the record that blocks a new request is deleted after the 30 days.",
             "<strong>Limits on requests</strong>: the counters behind the limits on invite codes and uploads hold only an account ID and a count, and are deleted within two days.",
-            "<strong>Data shared with a trainer</strong>: kept by the trainer's organisation under its own rules until you ask for it to be erased; we erase it within 30 days (<a href=\"#coaching\">section 5</a>).",
+            "<strong>Data shared with a trainer</strong>: kept by the trainer's organisation for the coaching relationship plus 3 years, unless it decides otherwise, or until you ask for it to be erased; we erase it within 30 days of your request, and when the organisation asks us to or closes its account (<a href=\"#coaching\">section 5</a>).",
             "<strong>Trainer accounts</strong>: until you or your organisation ask us to delete them (<a href=\"#trainers\">section 6</a>).",
             "<strong>Access requests for MuscleQuest Coach</strong>: 12 months after we have handled them (<a href=\"#coach-access\">section 7</a>).",
             "<strong>Emails and deletion requests</strong>: 2 years after the last message in the conversation, so we can answer follow-up questions and show that we handled a request.",
             "<strong>Diagnostics</strong>: error reports and diagnostics already sent to Bugsnag and Expo are kept for the retention period of our plan with each provider, then deleted by them. They are not removed when you delete your account.",
-            "<strong>Database backups</strong>: we keep encrypted backups of our database and backup storage for up to 30 days, so we can recover from a technical failure. When you delete your account, or when data a trainer held about you is erased, that data leaves these backups within 30 days, as older backups are deleted.",
+            "<strong>Database backups</strong>: we keep encrypted backups of our database and backup storage for up to 30 days, so we can recover from a technical failure. When you delete your account, or when data a trainer held about you is erased, that data leaves these backups within 30 days, as older backups are deleted. This includes any copy of a backup that we store off the backup machine, which we delete by hand on the same schedule.",
           ],
         },
         {

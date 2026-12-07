@@ -46,7 +46,9 @@ describe("terms content", () => {
 
   test("the governing law is England and Wales and the consumer keeps local protection", () => {
     expect(JSON.stringify(en.sections.find((s) => s.id === "law"))).toContain("England and Wales");
+    expect(JSON.stringify(en.sections.find((s) => s.id === "law"))).toContain("consumer");
     expect(JSON.stringify(de.sections.find((s) => s.id === "law"))).toContain("England und Wales");
+    expect(JSON.stringify(de.sections.find((s) => s.id === "law"))).toContain("Verbraucher");
   });
 });
 

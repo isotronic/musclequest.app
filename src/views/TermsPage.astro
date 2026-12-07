@@ -10,7 +10,6 @@ const c = termsContent(locale);
 // Block strings are trusted HTML from src/content/terms (links, <strong>).
 ---
 <BaseLayout locale={locale} title={c.meta.title} path="/terms/" pagePaths={TERMS_PATHS} description={c.meta.description}
-  footerAnchor={false}
   jsonLd={[breadcrumbJsonLd([{ name: t(locale, "breadcrumb.home"), path: localePath(locale, "/") }, { name: c.title, path: TERMS_PATHS[locale] }])]}>
   <Prose>
     <h1>{c.title}</h1>

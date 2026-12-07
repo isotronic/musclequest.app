@@ -21,7 +21,7 @@ The site is in English (at `/`) and German (at `/de/`). Page bodies live in `src
 - `src/views/DeleteAccountPage.astro`: its own copy for both languages
 - `src/content/help.json` and `changelog.json`: synced from the app's catalogs (below), all four languages
 
-German copy uses the app's voice and terms (du, and the button names from the app's German UI). The privacy policy, the terms and the legal notice exist in both languages (see Legal pages). The German 404 is moved to `dist/de/404.html` after the build, since Cloudflare Pages serves the nearest `404.html`. Spanish and French: add the locale to `SITE_LOCALES` in `src/i18n/ui.ts`, a dictionary, a home content file, the wrappers, the sitemap `i18n` map and the 404 hook in `astro.config.mjs`.
+German copy on the consumer pages uses the app's voice and terms (du, and the button names from the app's German UI). The privacy policy, the terms and the legal notice exist in both languages (see Legal pages); the German legal pages and the German coach page use Sie. The German 404 is moved to `dist/de/404.html` after the build, since Cloudflare Pages serves the nearest `404.html`. Spanish and French: add the locale to `SITE_LOCALES` in `src/i18n/ui.ts`, a dictionary, a home content file, the wrappers, the sitemap `i18n` map and the 404 hook in `astro.config.mjs`.
 
 ## Legal pages
 
@@ -52,13 +52,13 @@ Collected while writing the legal pages, for the owner or a lawyer to settle. No
 3. **Transfer safeguards not checked.** Whether Supabase, Resend, SmartBear (Bugsnag), 650 Industries (Expo) and Formspree are certified under the Data Privacy Framework was not looked up on dataprivacyframework.gov. They are listed as "SCCs with the UK addendum"; Cloudflare is listed as DPF plus SCCs, carried over from the old text. Confirm each provider's terms really include them.
 4. **Google and Apple.** Their safeguards are described as "their own, under their privacy policy". Confirm which Google and Apple entity is the controller for UK and EU users.
 5. **Fider.** Its location, its safeguard and what it stores (sign-in method) were not verified.
-6. **Mailbox providers.** The provider behind the support@ and coach@ mailboxes, and where Cloudflare Email Sending delivers, are not named in the policy. Name them if they are processors outside the UK and the EU.
+6. **Mailbox providers and the notification email.** The provider behind the support@ and coach@ mailboxes, and where Cloudflare Email Sending delivers, are not named in the policy. Name them if they are processors outside the UK and the EU. Whether the coach Worker has its Email Sending secrets set in production (so that each access request is also emailed to our mailbox) is not known; the policy covers both cases. If it is on, the mailbox provider receives the request details too.
 7. **Diagnostics retention.** Bugsnag, EAS Observe and Insights, Supabase Auth log and Cloudflare request log retention were not looked up; the text says "the retention period of our plan with each provider".
 8. **Email retention.** "2 years after the last message" is a choice, not a legal requirement.
 9. **Art. 9 consent.** Explicit consent is given by turning on the measurements category for friends and by the coaching consent screen. Is a sharing toggle enough for "explicit" consent?
 10. **Deletion requests, Art. 6(1)(c).** The legal duty to answer rights requests is the basis for keeping the records of requests and of our answers. Is that sound? Deleting an account in the app is on Art. 6(1)(b).
 11. **Trainer account deletion.** There is no self-serve path, so the text says "until you or your organisation ask us". The retention of the admin approval record after access was granted is not stated.
-12. **Off-machine copies of backups.** The backup README says to copy each weekly dump off the machine. Those copies hold personal data, are not in the EU database and are never pruned by the script. Decide where they live and apply the 30 day limit by hand.
+12. **Off-machine copies of backups.** The backup README says to copy each weekly dump off the machine. Those copies hold personal data, are not in the EU database and are never pruned by the script. Decide where they live. The policy says that any copy stored off the backup machine is deleted by hand on the same 30 day schedule, so this is an owner duty with no automation.
 13. **Backup pruning.** "Up to 30 days" assumes the weekly `npm run backup:supabase` run; pruning only happens after a successful manual run, so a missed week leaves older archives in place. Keep the rule or reword it. The coach repo's `retention.md` must say the same (an earlier draft said 90 days).
 14. **Firebase safety copy.** It is described as temporary and "deleted once Supabase has automated backups", with no date, and Supabase is on the free plan. Set a date.
 15. **Cookies on coach.musclequest.app.** They are described as strictly necessary (session, active organisation, theme, sign-up marker), so no consent is asked. Confirm this under PECR and the ePrivacy rules, including the theme cookie.
@@ -67,6 +67,7 @@ Collected while writing the legal pages, for the owner or a lawyer to settle. No
 18. **Terms-change promise.** "We will tell you before a change that matters" (in the app or by email) and the notice before stopping account or backup features are promises the owner must be able to keep.
 19. **Deletion path in the terms.** "Settings, Profile and account" was not tested in the app.
 20. **German texts.** The owner still needs to proofread the German policy, terms and legal notice. App labels are quoted in their du form from the app's German catalogue, inside Sie text.
+21. **Manual retention duties.** Access requests are deleted after 12 months and emails after 2 years; there is no cron job for either, so the owner must do both by hand. Same for the off-machine backup copies (12).
 
 ## Help and changelog content
 
@@ -149,7 +150,7 @@ The page is indexed and in the sitemap. It went live once a trainer could be onb
    - `www.musclequest.app` answers with a 301 to `https://musclequest.app`. The route's CORS origin and the Turnstile widget's hostname accept only the apex, so a form on `www` would always fail.
    - `coach@musclequest.app` is an alias on the owner's Google Workspace mail (not Cloudflare Email Routing). The form's error lines, the no-JavaScript line and the FAQ point people at it.
    - Turnstile loads on demand (above): after a deploy, open `/coach/` with the network tab, confirm nothing is requested from `challenges.cloudflare.com` on load, scroll to the form and confirm the script and the widget appear.
-   - Cloudflare Email Sending is not used, so there is no notification email. New requests are read in the `coaching.access_requests` table.
+   - Notification email: the coach code (`src/lib/accessRequests/notify.ts` in `../musclequest-coach`) sends an email through Cloudflare Email Sending only when its secrets are set. Whether production has them set is an open question (6 below); the privacy policy says the mailbox copy is sent "when that is set up". Either way, new requests are read in the `coaching.access_requests` table, and only we read them.
 
 Still to do after merging:
 

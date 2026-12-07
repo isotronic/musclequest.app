@@ -280,7 +280,7 @@ export const privacy: PrivacyContent = {
         },
         {
           kind: "p",
-          html: "Nach einer Löschung behält die Organisation nur einen Eintrag, dass ein Kunde verbunden war, ohne Ihren Namen, die Verknüpfung mit Ihrem Konto oder Ihre Einwilligung; den Einladungscode, den Sie verwendet haben, ohne die Verknüpfung mit Ihnen; und den Löschantrag selbst (seine Daten und eine etwaige Notiz Ihres Trainers). Gelöschte Daten verschwinden innerhalb von 30 Tagen aus unseren verschlüsselten Datenbanksicherungen, wenn ältere Sicherungen gelöscht werden.",
+          html: "Nach einer Löschung behält die Organisation nur einen Eintrag, dass ein Kunde verbunden war, ohne Ihren Namen, die Verknüpfung mit Ihrem Konto oder Ihre Einwilligung; den Einladungscode, den Sie verwendet haben, ohne die Verknüpfung mit Ihnen; und den Löschantrag selbst (seine Daten und eine etwaige Notiz Ihres Trainers). Gelöschte Daten verschwinden innerhalb von 30 Tagen aus unseren verschlüsselten Datenbanksicherungen, wenn ältere Sicherungen gelöscht werden; das gilt auch für jede Kopie einer Sicherung, die wir außerhalb des Sicherungsrechners aufbewahren und die wir nach demselben Zeitplan von Hand löschen.",
         },
       ],
     },
@@ -309,7 +309,7 @@ export const privacy: PrivacyContent = {
         },
         {
           kind: "p",
-          html: "Rechtsgrundlage: Art. 6 Abs. 1 lit. b für das Konto und den Dienst, Art. 6 Abs. 1 lit. f für Sicherheitsprotokolle und Fehlerberichte (unser Interesse an einem sicheren, funktionierenden Dienst). Ihr Konto wird aufbewahrt, bis Sie oder Ihre Organisation uns um seine Löschung bitten; Protokolleinträge werden so lange aufbewahrt wie der Eintrag, zu dem sie gehören. Die Daten Ihrer Kunden gehören Ihrer Organisation und werden von uns in ihrem Auftrag nach dem Auftragsverarbeitungsvertrag und seiner Aufbewahrungserklärung verarbeitet.",
+          html: "Rechtsgrundlage: Art. 6 Abs. 1 lit. b für das Konto und den Dienst, Art. 6 Abs. 1 lit. f für Sicherheitsprotokolle und Fehlerberichte (unser Interesse an einem sicheren, funktionierenden Dienst). Ihr Konto wird aufbewahrt, bis Sie oder Ihre Organisation uns um seine Löschung bitten. Das Protokoll Ihrer Korrekturen gehört zu den Kundenakten Ihrer Organisation; sie ist dafür Verantwortliche, und wir bewahren es in ihrem Auftrag so lange auf wie den Eintrag, zu dem es gehört. Die Daten Ihrer Kunden gehören Ihrer Organisation und werden von uns in ihrem Auftrag nach dem Auftragsverarbeitungsvertrag und seiner Aufbewahrungserklärung verarbeitet.",
         },
       ],
     },
@@ -350,10 +350,10 @@ export const privacy: PrivacyContent = {
           kind: "ul",
           items: [
             "<strong>Supabase</strong> (Supabase Inc.) speichert die Anfrage in unserer Datenbank in der EU (Irland). Dort lesen wir die Anfragen.",
-            "<strong>Cloudflare</strong> (Cloudflare, Inc.) betreibt die Coach-App, die das Formular empfängt, sendet uns über ihren E-Mail-Dienst eine E-Mail mit den Angaben jeder Anfrage, schützt das Formular mit Cloudflare Turnstile vor Bots und zählt Seitenbesuche mit Cloudflare Web Analytics.",
+            "<strong>Cloudflare</strong> (Cloudflare, Inc.) betreibt die Coach-App, die das Formular empfängt, kann außerdem über Cloudflare Email Sending eine E-Mail mit den Angaben jeder Anfrage an unser eigenes Postfach senden, wenn das eingerichtet ist, schützt das Formular mit Cloudflare Turnstile vor Bots und zählt Seitenbesuche mit Cloudflare Web Analytics.",
           ],
         },
-        { kind: "p", html: "Sonst erhält niemand Ihre Anfrage." },
+        { kind: "p", html: "Nur wir lesen Ihre Anfrage." },
         {
           kind: "p",
           html: `<strong>Bot-Schutz (Cloudflare Turnstile).</strong> Das Formular verwendet Cloudflare Turnstile, um zu prüfen, dass ein Mensch und kein Bot es sendet. Turnstile wird erst geladen, wenn Sie sich dem Formular nähern (wenn es etwa einen Bildschirm entfernt ist) oder es zu benutzen beginnen, und nicht für Besucher, die das nicht tun. Dann führt es in Ihrem Browser eine Prüfung aus und sendet Cloudflare technische Informationen über Ihren Browser und Ihr Gerät, etwa Ihre IP-Adresse, Browsertyp und -version sowie Signale aus der Nutzung der Seite. Wir erhalten diese Informationen nicht, sondern nur das Ergebnis bestanden oder nicht bestanden. Cloudflare verarbeitet sie, um die Bot-Prüfung bereitzustellen und zu verbessern, wie im ${ext("https://www.cloudflare.com/turnstile-privacy-policy/", "Turnstile-Datenschutzzusatz von Cloudflare")} beschrieben. Wir stützen uns auf unser berechtigtes Interesse, das Formular frei von Spam und Missbrauch zu halten (Art. 6 Abs. 1 lit. f).`,
@@ -392,7 +392,7 @@ export const privacy: PrivacyContent = {
               "Cloudflare, Inc. (USA)",
               "Übungsanimationen und App-Konfiguration, diese Website und ihre Besuchszählung, die Web-App MuscleQuest Coach, die Bot-Prüfung im Coach-Formular und die E-Mail, die wir zu jeder Zugangsanfrage erhalten.",
               "Weltweites Netzwerk von Cloudflare.",
-              "EU-US Data Privacy Framework und Standardvertragsklauseln.",
+              "Standardvertragsklauseln mit dem britischen Zusatz (UK Addendum).",
             ],
             [
               "Resend, Inc. (USA)",
@@ -466,12 +466,12 @@ export const privacy: PrivacyContent = {
             "<strong>Geteilte Daten</strong>: bis Sie sie in der App entfernen oder Ihr Konto löschen. Wenn Sie das Teilen für eine Kategorie ausschalten, werden ihre Einträge nicht mehr automatisch geteilt, bereits Geteiltes bleibt aber; dafür gibt es \"Alle geteilten Daten löschen\" in der App. Kopien, die Freunde bereits in ihre eigene Bibliothek übernommen haben, bleiben auf deren Geräten.",
             "<strong>Abgelehnte Freundschaftsanfragen</strong>: der Eintrag, der eine neue Anfrage sperrt, wird nach den 30 Tagen gelöscht.",
             "<strong>Begrenzungen von Anfragen</strong>: die Zähler hinter den Begrenzungen für Einladungscodes und Uploads enthalten nur eine Konto-ID und eine Zahl und werden innerhalb von zwei Tagen gelöscht.",
-            "<strong>Mit einem Trainer geteilte Daten</strong>: von der Organisation des Trainers nach ihren eigenen Regeln aufbewahrt, bis Sie ihre Löschung verlangen; wir löschen sie innerhalb von 30 Tagen (<a href=\"#coaching\">Abschnitt 5</a>).",
+            "<strong>Mit einem Trainer geteilte Daten</strong>: von der Organisation des Trainers für die Dauer der Betreuung plus 3 Jahre aufbewahrt, sofern sie nichts anderes entscheidet, oder bis Sie ihre Löschung verlangen; wir löschen sie innerhalb von 30 Tagen nach Ihrem Antrag und wenn die Organisation uns darum bittet oder ihr Konto schließt (<a href=\"#coaching\">Abschnitt 5</a>).",
             "<strong>Trainerkonten</strong>: bis Sie oder Ihre Organisation uns um ihre Löschung bitten (<a href=\"#trainers\">Abschnitt 6</a>).",
             "<strong>Zugangsanfragen für MuscleQuest Coach</strong>: 12 Monate, nachdem wir sie bearbeitet haben (<a href=\"#coach-access\">Abschnitt 7</a>).",
             "<strong>E-Mails und Löschanträge</strong>: 2 Jahre nach der letzten Nachricht der Unterhaltung, damit wir Rückfragen beantworten und die Bearbeitung eines Antrags nachweisen können.",
             "<strong>Diagnose</strong>: Fehlerberichte und Diagnosedaten, die bereits an Bugsnag und Expo gesendet wurden, werden für die Aufbewahrungsfrist unseres Tarifs beim jeweiligen Anbieter aufbewahrt und dann von ihm gelöscht. Sie werden nicht entfernt, wenn Sie Ihr Konto löschen.",
-            "<strong>Datenbanksicherungen</strong>: Wir bewahren verschlüsselte Sicherungen unserer Datenbank und unseres Sicherungsspeichers bis zu 30 Tage auf, um nach einem technischen Ausfall wiederherstellen zu können. Wenn Sie Ihr Konto löschen oder Daten gelöscht werden, die ein Trainer über Sie hatte, verschwinden diese Daten innerhalb von 30 Tagen aus diesen Sicherungen, wenn ältere Sicherungen gelöscht werden.",
+            "<strong>Datenbanksicherungen</strong>: Wir bewahren verschlüsselte Sicherungen unserer Datenbank und unseres Sicherungsspeichers bis zu 30 Tage auf, um nach einem technischen Ausfall wiederherstellen zu können. Wenn Sie Ihr Konto löschen oder Daten gelöscht werden, die ein Trainer über Sie hatte, verschwinden diese Daten innerhalb von 30 Tagen aus diesen Sicherungen, wenn ältere Sicherungen gelöscht werden. Das gilt auch für jede Kopie einer Sicherung, die wir außerhalb des Sicherungsrechners aufbewahren und die wir nach demselben Zeitplan von Hand löschen.",
           ],
         },
         {

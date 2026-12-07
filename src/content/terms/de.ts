@@ -86,7 +86,7 @@ export const terms: TermsContent = {
       id: "changes",
       title: "8. Änderungen dieser Bedingungen",
       blocks: [
-        { kind: "p", html: "Wir können diese Bedingungen ändern, zum Beispiel wenn wir eine Funktion hinzufügen oder sich die Rechtslage ändert. Das Datum oben zeigt, wann sie zuletzt geändert wurden. Wenn eine Änderung für Sie wichtig ist, zum Beispiel eine neue Einschränkung, teilen wir sie Ihnen vor Inkrafttreten in der App oder per E-Mail mit. Wenn Sie mit einer Änderung nicht einverstanden sind, können Sie die App nicht mehr nutzen und Ihr Konto löschen." },
+        { kind: "p", html: "Wir können diese Bedingungen ändern, zum Beispiel wenn wir eine Funktion hinzufügen oder sich die Rechtslage ändert. Das Datum oben zeigt, wann sie zuletzt geändert wurden. Wenn eine Änderung für Sie wichtig ist, zum Beispiel eine neue Einschränkung, teilen wir sie Ihnen vor Inkrafttreten auf dieser Website und, wo wir können, in der App oder per E-Mail mit. Wenn Sie mit einer Änderung nicht einverstanden sind, können Sie die App nicht mehr nutzen und Ihr Konto löschen." },
       ],
     },
     {

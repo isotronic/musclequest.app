@@ -78,7 +78,7 @@ export const terms: TermsContent = {
       id: "liability",
       title: "7. Liability",
       blocks: [
-        { kind: "p", html: "Nothing in these terms limits our liability where the law does not allow it. In particular, we are liable without limit for intent and gross negligence, for injury to life, body or health, and for anything else that cannot be limited by law, and mandatory consumer protection rights are not affected." },
+        { kind: "p", html: "Nothing in these terms limits our liability where the law does not allow it. In particular, we are liable without limit for intent and gross negligence, for injury to life, body or health, and for anything else that cannot be limited by law, and mandatory consumer protection rights are not affected. This applies to consumers in the EU and the United Kingdom." },
         { kind: "p", html: "Apart from that, and as far as the law allows, we are liable for the free app only for damage that we cause through a breach of an essential duty (a duty on which you can rely when using the app) and then only for the damage that was foreseeable when you started using it. We are not liable for loss of data that you could have avoided by making a backup, or for injuries caused by the way you train. We recommend backing up your data regularly." },
       ],
     },
@@ -86,7 +86,7 @@ export const terms: TermsContent = {
       id: "changes",
       title: "8. Changes to these terms",
       blocks: [
-        { kind: "p", html: "We may change these terms, for example when we add a feature or when the law changes. The date at the top shows when they last changed. If a change matters to you, for example a new restriction, we will tell you in the app or by email before it applies. If you do not agree with a change, you can stop using the app and delete your account." },
+        { kind: "p", html: "We may change these terms, for example when we add a feature or when the law changes. The date at the top shows when they last changed. If a change matters to you, for example a new restriction, we will tell you on this website and, where we can, in the app or by email, before it applies. If you do not agree with a change, you can stop using the app and delete your account." },
       ],
     },
     {
