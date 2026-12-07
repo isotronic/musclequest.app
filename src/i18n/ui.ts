@@ -36,3 +36,9 @@ export function ogLocale(locale: Locale): string {
 
 /** Each language's name in that language, for the language switcher. */
 export const LOCALE_NAMES: Record<Locale, string> = { en: "English", de: "Deutsch", es: "Español", fr: "Français" };
+
+/** The legal notice has a different slug per language, so it can't go through localePath. */
+export const IMPRINT_PATHS: Record<SiteLocale, string> = { en: "/imprint/", de: "/de/impressum/" };
+export function imprintPath(locale: Locale): string {
+  return IMPRINT_PATHS[locale as SiteLocale] ?? IMPRINT_PATHS.en;
+}

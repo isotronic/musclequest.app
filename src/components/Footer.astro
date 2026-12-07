@@ -1,11 +1,11 @@
 ---
-import { LOCALE_NAMES, SITE_LOCALES, htmlLang, localePath, t, type Locale } from "../i18n/ui";
+import { LOCALE_NAMES, SITE_LOCALES, htmlLang, imprintPath, localePath, t, type Locale } from "../i18n/ui";
 import { AUTHOR_URL, INSTAGRAM_URL, SUPPORT_EMAIL, playUrl } from "../lib/seo";
 import { config as coachConfig } from "../content/coach/config";
-interface Props { locale: Locale; path: string; translated: boolean; variant?: "app" | "coach" }
-const { locale, path, translated, variant = "app" } = Astro.props;
+interface Props { locale: Locale; path: string; translated: boolean; variant?: "app" | "coach"; pagePaths?: Partial<Record<Locale, string>> }
+const { locale, path, translated, variant = "app", pagePaths } = Astro.props;
 // An English-only page switches to the other language's home page.
-const languages = SITE_LOCALES.map((l) => ({ locale: l, name: LOCALE_NAMES[l], href: localePath(l, translated ? path : "/") }));
+const languages = SITE_LOCALES.map((l) => ({ locale: l, name: LOCALE_NAMES[l], href: translated ? (pagePaths?.[l] ?? localePath(l, path)) : localePath(l, "/") }));
 const year = new Date().getFullYear();
 const cols = [
   { title: t(locale, "footer.product"), links: variant === "coach"
@@ -25,6 +25,7 @@ const cols = [
         ],
   },
   { title: t(locale, "footer.legal"), links: [
+    { href: imprintPath(locale), label: t(locale, "footer.imprint") },
     { href: "/privacy-policy/", label: t(locale, "footer.privacy") },
     { href: localePath(locale, "/delete-account/"), label: t(locale, "footer.deleteAccount") },
   ]},
@@ -39,6 +40,7 @@ const cols = [
     <div>
       <p class="text-lg font-bold text-accent">MuscleQuest</p>
       <p class="mt-2 text-sm text-muted">© {year} · {t(locale, "footer.madeBy")} <a href={AUTHOR_URL} class="underline hover:text-accent">Joseph Bouqdib</a></p>
+      <p class="mt-1 text-xs text-muted">{t(locale, "footer.playTrademark")}</p>
       <nav aria-labelledby="footer-language" class="mt-6">
         <h2 id="footer-language" class="text-sm font-semibold text-text">{t(locale, "footer.language")}</h2>
         <ul class="mt-3 flex gap-4 text-sm">

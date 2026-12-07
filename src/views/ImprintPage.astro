@@ -1,0 +1,54 @@
+---
+import BaseLayout from "../layouts/BaseLayout.astro";
+import Prose from "../components/Prose.astro";
+import { SUPPORT_EMAIL, breadcrumbJsonLd } from "../lib/seo";
+import { IMPRINT_PATHS, localePath, t, type SiteLocale } from "../i18n/ui";
+interface Props { locale: SiteLocale }
+const { locale } = Astro.props;
+
+// UK provider: the notice gives name, geographic address and email (Electronic Commerce (EC Directive) Regulations 2002, reg. 6).
+const copy = {
+  en: {
+    metaTitle: "Legal notice | MuscleQuest",
+    metaDescription: "Who runs MuscleQuest and how to reach us.",
+    title: "Legal notice",
+    providerTitle: "Provider",
+    emailLabel: "Email",
+    contentTitle: "Responsible for the content",
+    content: "Joseph Bouqdib, at the address above.",
+    privacyTitle: "Data protection",
+    privacyBefore: "How we handle personal data is described in the",
+    privacyLink: "privacy policy",
+  },
+  de: {
+    metaTitle: "Impressum | MuscleQuest",
+    metaDescription: "Wer MuscleQuest betreibt und wie Sie uns erreichen.",
+    title: "Impressum",
+    providerTitle: "Anbieter",
+    emailLabel: "E-Mail",
+    contentTitle: "Verantwortlich für den Inhalt",
+    content: "Joseph Bouqdib, unter der oben genannten Anschrift.",
+    privacyTitle: "Datenschutz",
+    privacyBefore: "Wie wir mit personenbezogenen Daten umgehen, steht in der",
+    privacyLink: "Datenschutzerklärung",
+  },
+}[locale];
+---
+<BaseLayout locale={locale} title={copy.metaTitle} path="/imprint/" pagePaths={IMPRINT_PATHS} description={copy.metaDescription}
+  jsonLd={[breadcrumbJsonLd([{ name: t(locale, "breadcrumb.home"), path: localePath(locale, "/") }, { name: copy.title, path: IMPRINT_PATHS[locale] }])]}>
+  <Prose>
+    <h1>{copy.title}</h1>
+    <h2 id="provider">{copy.providerTitle}</h2>
+    <p>
+      Joseph Bouqdib<br />
+      Apt 106, 1 Espalier Gardens<br />
+      London NW6 2DQ<br />
+      United Kingdom
+    </p>
+    <p>{copy.emailLabel}: <a href={`mailto:${SUPPORT_EMAIL}`}>{SUPPORT_EMAIL}</a></p>
+    <h2 id="content">{copy.contentTitle}</h2>
+    <p>{copy.content}</p>
+    <h2 id="data-protection">{copy.privacyTitle}</h2>
+    <p>{copy.privacyBefore} <a href="/privacy-policy/">{copy.privacyLink}</a>.</p>
+  </Prose>
+</BaseLayout>

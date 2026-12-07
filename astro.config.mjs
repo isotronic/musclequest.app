@@ -35,6 +35,16 @@ export default defineConfig({
       filter: (page) => !page.includes("/404"),
       // Adds hreflang links between pages that exist in both languages.
       i18n: { defaultLocale: "en", locales: { en: "en-GB", de: "de" } },
+      // The legal notice has a different slug per language, so the i18n map can't pair it.
+      serialize(item) {
+        if (item.url === "https://musclequest.app/imprint/" || item.url === "https://musclequest.app/de/impressum/") {
+          item.links = [
+            { url: "https://musclequest.app/imprint/", lang: "en-GB" },
+            { url: "https://musclequest.app/de/impressum/", lang: "de" },
+          ];
+        }
+        return item;
+      },
     }),
   ],
   vite: { plugins: [tailwindcss()] },
