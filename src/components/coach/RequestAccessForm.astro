@@ -2,7 +2,7 @@
 import { playUrl } from "../../lib/seo";
 import { splitAtAddress } from "../../lib/requestForm";
 import type { CoachContent } from "../../content/coach/types";
-import type { Locale } from "../../i18n/ui";
+import { privacyPath, type Locale } from "../../i18n/ui";
 // Markup only: src/lib/requestForm.ts validates, sends and swaps in the thank-you. The Turnstile widget is
 // rendered explicitly by that module (tokens are single-use, so it resets the widget by id after each try).
 interface Props { content: CoachContent["form"]; config: CoachContent["config"]; locale: Locale }
@@ -70,7 +70,7 @@ const errorLine = "mt-2 border-l-2 border-danger pl-2 text-sm text-text";
 
     <button type="submit" id="rf-submit" disabled
       class="mt-6 w-full rounded-full bg-accent px-6 py-3 font-semibold text-bg hover:bg-accent-hover disabled:cursor-not-allowed disabled:opacity-60 disabled:hover:bg-accent sm:w-auto">{content.submit}</button>
-    <p class="mt-4 text-sm text-muted">{content.note.text} <a href="/privacy-policy/" class="underline hover:text-accent">{content.note.privacyLink}</a></p>
+    <p class="mt-4 text-sm text-muted">{content.note.text} <a href={privacyPath(locale)} class="underline hover:text-accent">{content.note.privacyLink}</a></p>
     <noscript><p class={errorLine}>{noScriptBefore}{noScriptAddress && <a href={`mailto:${noScriptAddress}`} class="underline hover:text-accent">{noScriptAddress}</a>}{noScriptAfter}</p></noscript>
   </form>
 

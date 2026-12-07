@@ -42,3 +42,9 @@ export const IMPRINT_PATHS: Record<SiteLocale, string> = { en: "/imprint/", de: 
 export function imprintPath(locale: Locale): string {
   return IMPRINT_PATHS[locale as SiteLocale] ?? IMPRINT_PATHS.en;
 }
+
+/** The privacy policy also has a German slug of its own. */
+export const PRIVACY_PATHS: Record<SiteLocale, string> = { en: "/privacy-policy/", de: "/de/datenschutz/" };
+export function privacyPath(locale: Locale): string {
+  return PRIVACY_PATHS[locale as SiteLocale] ?? PRIVACY_PATHS.en;
+}

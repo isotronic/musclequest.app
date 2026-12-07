@@ -2,7 +2,7 @@
 import BaseLayout from "../layouts/BaseLayout.astro";
 import Prose from "../components/Prose.astro";
 import { SUPPORT_EMAIL, breadcrumbJsonLd } from "../lib/seo";
-import { IMPRINT_PATHS, localePath, t, type SiteLocale } from "../i18n/ui";
+import { IMPRINT_PATHS, localePath, privacyPath, t, type SiteLocale } from "../i18n/ui";
 interface Props { locale: SiteLocale }
 const { locale } = Astro.props;
 
@@ -49,6 +49,6 @@ const copy = {
     <h2 id="content">{copy.contentTitle}</h2>
     <p>{copy.content}</p>
     <h2 id="data-protection">{copy.privacyTitle}</h2>
-    <p>{copy.privacyBefore} <a href="/privacy-policy/">{copy.privacyLink}</a>.</p>
+    <p>{copy.privacyBefore} <a href={privacyPath(locale)}>{copy.privacyLink}</a>.</p>
   </Prose>
 </BaseLayout>

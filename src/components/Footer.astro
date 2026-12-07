@@ -1,9 +1,9 @@
 ---
-import { LOCALE_NAMES, SITE_LOCALES, htmlLang, imprintPath, localePath, t, type Locale } from "../i18n/ui";
+import { LOCALE_NAMES, SITE_LOCALES, htmlLang, imprintPath, localePath, privacyPath, t, type Locale } from "../i18n/ui";
 import { AUTHOR_URL, INSTAGRAM_URL, SUPPORT_EMAIL, playUrl } from "../lib/seo";
 import { config as coachConfig } from "../content/coach/config";
-interface Props { locale: Locale; path: string; translated: boolean; variant?: "app" | "coach"; pagePaths?: Partial<Record<Locale, string>> }
-const { locale, path, translated, variant = "app", pagePaths } = Astro.props;
+interface Props { locale: Locale; path: string; translated: boolean; variant?: "app" | "coach"; pagePaths?: Partial<Record<Locale, string>>; anchor?: boolean }
+const { locale, path, translated, variant = "app", pagePaths, anchor = true } = Astro.props;
 // An English-only page switches to the other language's home page.
 const languages = SITE_LOCALES.map((l) => ({ locale: l, name: LOCALE_NAMES[l], href: translated ? (pagePaths?.[l] ?? localePath(l, path)) : localePath(l, "/") }));
 const year = new Date().getFullYear();
@@ -26,7 +26,7 @@ const cols = [
   },
   { title: t(locale, "footer.legal"), links: [
     { href: imprintPath(locale), label: t(locale, "footer.imprint") },
-    { href: "/privacy-policy/", label: t(locale, "footer.privacy") },
+    { href: privacyPath(locale), label: t(locale, "footer.privacy") },
     { href: localePath(locale, "/delete-account/"), label: t(locale, "footer.deleteAccount") },
   ]},
   { title: t(locale, "footer.contact"), links: [
@@ -35,7 +35,7 @@ const cols = [
   ]},
 ];
 ---
-<footer id="contact" class="border-t border-surface-2/60 bg-bg px-4 py-14 sm:px-6">
+<footer id={anchor ? "contact" : undefined} class="border-t border-surface-2/60 bg-bg px-4 py-14 sm:px-6">
   <div class="mx-auto grid max-w-6xl gap-10 md:grid-cols-4 md:gap-6 lg:gap-10">
     <div>
       <p class="text-lg font-bold text-accent">MuscleQuest</p>
