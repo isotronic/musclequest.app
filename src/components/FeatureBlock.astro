@@ -22,10 +22,10 @@ const base = lang === "de" ? "/media/de" : "/media";
      short). From md: the text column beside a full-size loop, which swaps sides on `flip`. -->
 <article id={block.id}
   class:list={[
-    "grid grid-cols-[1fr_9.5rem] gap-x-5 [grid-template-areas:'title_title'_'text_video'_'list_list'] md:grid-rows-[1fr_auto_auto_auto_1fr] md:gap-x-20",
+    "grid grid-cols-[1fr_9.5rem] gap-x-5 [grid-template-areas:'title_title'_'text_video'_'list_list'] md:grid-rows-[1fr_auto_auto_auto_1fr] md:justify-center md:gap-x-16 lg:gap-x-24",
     flip
-      ? "md:grid-cols-[18rem_1fr] md:[grid-template-areas:'video_.'_'video_title'_'video_text'_'video_list'_'video_.']"
-      : "md:grid-cols-[1fr_18rem] md:[grid-template-areas:'._video'_'title_video'_'text_video'_'list_video'_'._video']",
+      ? "md:grid-cols-[18rem_minmax(0,34rem)] lg:grid-cols-[20rem_minmax(0,34rem)] md:[grid-template-areas:'video_.'_'video_title'_'video_text'_'video_list'_'video_.']"
+      : "md:grid-cols-[minmax(0,34rem)_18rem] lg:grid-cols-[minmax(0,34rem)_20rem] md:[grid-template-areas:'._video'_'title_video'_'text_video'_'list_video'_'._video']",
   ]}>
   <h3 class="max-w-xl text-3xl font-bold tracking-tight text-balance [grid-area:title] md:text-4xl">{block.title}</h3>
   <p class="mt-4 max-w-xl text-muted text-pretty [grid-area:text] md:text-lg">{block.text}</p>
@@ -36,7 +36,7 @@ const base = lang === "de" ? "/media/de" : "/media";
   </ul>
   <div class="mt-5 self-start [grid-area:video] md:mt-0 md:self-center">
     <VideoLoop poster={posters[lang][block.loop]} webm={`${base}/${block.loop}.webm`} mp4={`${base}/${block.loop}.mp4`}
-      locale={locale} frame="phone" sizes="(min-width: 768px) 288px, 152px" class="[&_figcaption]:mt-3 [&_figcaption]:text-xs md:[&_figcaption]:text-sm">
+      locale={locale} frame="phone" sizes="(min-width: 1024px) 320px, (min-width: 768px) 288px, 152px" class="[&_figcaption]:mt-3 [&_figcaption]:text-xs md:[&_figcaption]:text-sm">
       {block.loopText}
     </VideoLoop>
   </div>

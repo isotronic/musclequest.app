@@ -81,6 +81,20 @@ html[data-theme="dark"] body[data-variant="coach"] {
   --color-accent-text: var(--color-on-accent);
   color-scheme: light;
 }
+/*
+ * A photo band's "text" scrim (Band scrim="text"): --band-scrim-alpha (the contrast test's worst
+ * case) wherever the text can be, the bottom 22rem on a phone and the left max(45%, 32rem) from md,
+ * then fading out so the rest of the photo reads as a photo.
+ */
+.band-photo-scrim {
+  --scrim-at-text: color-mix(in srgb, var(--color-scrim) calc(var(--band-scrim-alpha) * 100%), transparent);
+  background: linear-gradient(to top, var(--scrim-at-text) 0, var(--scrim-at-text) 22rem, transparent 34rem);
+}
+@media (min-width: 48rem) {
+  .band-photo-scrim {
+    background: linear-gradient(to right, var(--scrim-at-text) 0, var(--scrim-at-text) max(45%, 32rem), transparent max(80%, 52rem));
+  }
+}
 [data-band="photo"] {
   --color-bg: var(--color-scrim);
   --color-text: var(--color-band-text);

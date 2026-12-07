@@ -11,7 +11,7 @@ import type { Locale } from "../i18n/ui";
 const { content, locale } = Astro.props as { content: HomeContent["more"]; locale: Locale };
 ---
 <Section id="more" class="max-md:py-12">
-  <SectionHeading title={content.title} intro={content.intro} />
+  <SectionHeading title={content.title} />
   <BentoGrid class="max-sm:grid-cols-2 max-sm:gap-3 max-sm:auto-rows-auto">
     {content.tiles.map((tile) => (
       <BentoTile id={tile.id} title={tile.title} size={tile.size}

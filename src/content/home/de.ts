@@ -51,7 +51,6 @@ export const home: HomeContent = {
   },
   more: {
     title: "Und alles andere",
-    intro: "Vom Plan bis zum langfristigen Trend, in einer App, die dir nicht im Weg steht.",
     tiles: [
       {
         id: "plans",

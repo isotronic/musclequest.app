@@ -19,7 +19,7 @@ export type HomeContent = {
   /** The third big feature, said as a statement on the warm band. */
   privacy: { title: string; statement: string; items: { title: string; text: string }[] };
   /** Plans, Stats, Measurements, Friends, the trainer, then the small things. */
-  more: { title: string; intro: string; tiles: BentoTileContent[] };
+  more: { title: string; tiles: BentoTileContent[] };
   /** The photo band: one short statement over the photo. */
   photo: { title: string; text: string };
   faq: FaqContent;

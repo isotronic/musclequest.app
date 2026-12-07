@@ -38,8 +38,11 @@ const hasText = Astro.slots.has("default");
       loading={eager ? "eager" : "lazy"} fetchpriority={eager ? "high" : "auto"} class="block size-full object-cover" />
     <video aria-hidden="true" tabindex="-1" muted loop playsinline autoplay preload="none"
       class="absolute inset-0 size-full object-cover opacity-0 transition-opacity duration-300 motion-reduce:transition-none"></video>
+    <!-- In a phone frame the button sits small in the middle of the status bar, where it covers
+         nothing of the app (24 px, the WCAG 2.5.8 minimum); otherwise in the bottom-right corner. -->
     <button type="button" data-video-toggle hidden
-      class="absolute bottom-3 right-3 grid size-11 place-items-center rounded-full bg-black/70 text-white hover:bg-black/85">
+      class:list={["absolute grid place-items-center rounded-full bg-black/70 text-white hover:bg-black/85",
+        frame === "phone" ? "left-1/2 top-0.5 size-6 -translate-x-1/2 [&_svg]:size-3.5" : "bottom-3 right-3 size-11"]}>
       <span data-label-pause class="sr-only">{t(locale, "video.pause")}</span>
       <span data-label-play class="sr-only" hidden>{t(locale, "video.play")}</span>
       <svg data-icon-pause aria-hidden="true" viewBox="0 0 24 24" class="size-5" fill="currentColor"><path d="M7 5h3.5v14H7zM13.5 5H17v14h-3.5z" /></svg>
