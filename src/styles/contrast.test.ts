@@ -6,8 +6,12 @@ import { describe, expect, test } from "vitest";
 const css = readFileSync(new URL("./global.css", import.meta.url), "utf8");
 
 function block(selector: string): Record<string, string> {
-  const start = css.indexOf(`${selector} {`);
-  if (start === -1) throw new Error(`global.css has no block "${selector}"`);
+  // Anchored at the start of a line, so 'body[data-variant="coach"]' never matches inside the
+  // dark block's 'html[data-theme="dark"] body[data-variant="coach"]'.
+  const escaped = selector.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+  const match = new RegExp(`^${escaped} \\{`, "m").exec(css);
+  if (!match) throw new Error(`global.css has no block "${selector}"`);
+  const start = match.index;
   const body = css.slice(start, css.indexOf("}", start));
   return Object.fromEntries([...body.matchAll(/--([\w-]+):\s*([^;]+);/g)].map((m) => [m[1], m[2].trim()]));
 }

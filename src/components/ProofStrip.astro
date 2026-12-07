@@ -11,7 +11,10 @@ const { locale = "en", show = "all", proof = defaultProof, class: cls = "" } = A
 const lang = htmlLang(locale);
 const numbers = show !== "quotes" && showsRatingAndInstalls(proof) ? proof : null;
 const quotes = show !== "numbers" ? quotesFor(locale, proof) : [];
-const asOf = new Intl.DateTimeFormat(lang, { day: "numeric", month: "long", year: "numeric", timeZone: "UTC" }).format(new Date(`${proof.asOf}T00:00:00Z`));
+// Formatted only when the numbers show, so an empty or unset date never reaches Intl.
+const asOf = numbers
+  ? new Intl.DateTimeFormat(lang, { day: "numeric", month: "long", year: "numeric", timeZone: "UTC" }).format(new Date(`${proof.asOf}T00:00:00Z`))
+  : "";
 const fmt = (n: number, digits = 0) => new Intl.NumberFormat(lang, { minimumFractionDigits: digits, maximumFractionDigits: digits }).format(n);
 ---
 {(numbers || quotes.length > 0) && (

@@ -7,8 +7,8 @@ import { t, type Locale } from "../i18n/ui";
 // callouts as real text over the image, so they translate and stay sharp. A press opens the
 // full-window shot in the page's Lightbox (the page must render <Lightbox />).
 // Each image has a light and an optional dark capture; the one that shows follows the coach
-// page's theme (html[data-theme="dark"]), and the hidden one is never downloaded (lazy +
-// display: none). Without a dark capture the light one shows in both themes.
+// page's theme (html[data-theme="dark"]), and the hidden one is never downloaded: with a dark
+// crop both images are lazy (see `eager`), and a lazy image under display: none is not fetched. Without a dark capture the light one shows in both themes.
 export type Callout = {
   /** Where the marker sits, in percent of the image's width and height (0 to 100). */
   x: number;
@@ -29,7 +29,12 @@ interface Props {
   alt: string;
   callouts?: Callout[];
   locale?: Locale;
-  /** The LCP element: load the light crop eagerly with fetchpriority high. */
+  /**
+   * The LCP element: fetchpriority high. With only a light crop it also loads eagerly; with a dark
+   * crop both stay lazy, because an eager image downloads even under display: none, so a dark
+   * visitor would pay for the light crop too. A lazy image already in the viewport still starts
+   * at first layout, so the cost is small.
+   */
   eager?: boolean;
   class?: string;
 }
@@ -54,8 +59,9 @@ const sizes = `(min-width: ${cssWidth + 48}px) ${cssWidth}px, calc(100vw - 2rem)
       aria-label={t(locale, "screenshot.enlarge").replace("{alt}", alt)}
       class="block w-full cursor-zoom-in overflow-hidden rounded-xl border border-surface-2 bg-surface shadow-xl shadow-black/10">
       <Image src={light} alt="" widths={widths} sizes={sizes} data-theme-shot={dark ? "light" : undefined}
-        loading={eager ? "eager" : "lazy"} fetchpriority={eager ? "high" : "auto"} class="block h-auto w-full" />
-      {dark && <Image src={dark} alt="" widths={widths} sizes={sizes} data-theme-shot="dark" loading="lazy" class="h-auto w-full" />}
+        loading={eager && !dark ? "eager" : "lazy"} fetchpriority={eager ? "high" : "auto"} class="block h-auto w-full" />
+      {dark && <Image src={dark} alt="" widths={widths} sizes={sizes} data-theme-shot="dark" loading="lazy"
+        fetchpriority={eager ? "high" : "auto"} class="h-auto w-full" />}
     </button>
     {callouts.map((c, i) => (
       <div aria-hidden="true" class="pointer-events-none absolute flex -translate-x-1/2 -translate-y-1/2 items-center gap-2"
