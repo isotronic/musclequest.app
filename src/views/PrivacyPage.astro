@@ -1,0 +1,46 @@
+---
+import BaseLayout from "../layouts/BaseLayout.astro";
+import Prose from "../components/Prose.astro";
+import { breadcrumbJsonLd } from "../lib/seo";
+import { PRIVACY_PATHS, localePath, t, type SiteLocale } from "../i18n/ui";
+import { privacyContent } from "../content/privacy";
+interface Props { locale: SiteLocale }
+const { locale } = Astro.props;
+const c = privacyContent(locale);
+// Block strings are trusted HTML from src/content/privacy (links, <strong>, <code>).
+---
+<BaseLayout locale={locale} title={c.meta.title} path="/privacy-policy/" pagePaths={PRIVACY_PATHS} description={c.meta.description}
+  footerAnchor={false}
+  jsonLd={[breadcrumbJsonLd([{ name: t(locale, "breadcrumb.home"), path: localePath(locale, "/") }, { name: c.title, path: PRIVACY_PATHS[locale] }])]}>
+  <Prose>
+    <h1>{c.title}</h1>
+    <p><strong>{c.updated}</strong></p>
+    {c.intro.map((html) => <p set:html={html} />)}
+    <nav aria-labelledby="privacy-contents" class="mt-8">
+      <h2 id="privacy-contents" class="!mt-0 !text-lg">{c.contentsLabel}</h2>
+      <ul class="!list-none !pl-0 !space-y-1">
+        {c.sections.map((s) => <li><a href={`#${s.id}`}>{s.title}</a></li>)}
+      </ul>
+    </nav>
+    {c.sections.map((s) => (
+      <section>
+        {(s.aliases ?? []).map((alias) => <span id={alias} aria-hidden="true"></span>)}
+        <h2 id={s.id}>{s.title}</h2>
+        {s.blocks.map((b) => {
+          if (b.kind === "p") return <p set:html={b.html} />;
+          if (b.kind === "h3") return <h3 id={b.id} set:html={b.html} />;
+          if (b.kind === "ul") return <ul>{b.items.map((item) => <li set:html={item} />)}</ul>;
+          return (
+            <div class="table-wrap">
+              <table>
+                <caption class="sr-only">{b.caption}</caption>
+                <thead><tr>{b.head.map((h) => <th scope="col">{h}</th>)}</tr></thead>
+                <tbody>{b.rows.map((row) => <tr>{row.map((cell) => <td set:html={cell} />)}</tr>)}</tbody>
+              </table>
+            </div>
+          );
+        })}
+      </section>
+    ))}
+  </Prose>
+</BaseLayout>

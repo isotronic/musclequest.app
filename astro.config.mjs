@@ -20,6 +20,13 @@ const localized404 = {
   },
 };
 
+// English and German URLs of pages whose slug differs per language.
+const PAIRED_SLUGS = [
+  ["https://musclequest.app/imprint/", "https://musclequest.app/de/impressum/"],
+  ["https://musclequest.app/privacy-policy/", "https://musclequest.app/de/datenschutz/"],
+  ["https://musclequest.app/terms/", "https://musclequest.app/de/nutzungsbedingungen/"],
+];
+
 export default defineConfig({
   site: "https://musclequest.app",
   trailingSlash: "always",
@@ -35,6 +42,18 @@ export default defineConfig({
       filter: (page) => !page.includes("/404"),
       // Adds hreflang links between pages that exist in both languages.
       i18n: { defaultLocale: "en", locales: { en: "en-GB", de: "de" } },
+      // The legal notice and the privacy policy have a different slug per language, so the i18n map can't pair them.
+      serialize(item) {
+        for (const [en, de] of PAIRED_SLUGS) {
+          if (item.url === en || item.url === de) {
+            item.links = [
+              { url: en, lang: "en-GB" },
+              { url: de, lang: "de" },
+            ];
+          }
+        }
+        return item;
+      },
     }),
   ],
   vite: { plugins: [tailwindcss()] },

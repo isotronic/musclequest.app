@@ -7,7 +7,7 @@ import type { CoachContent } from "./types";
 // Pausentimer, Scheibenrechner, Tracking-Typ, Deload-Woche, Bestleistungen, Statistiken).
 export const coach: CoachContent = {
   meta: {
-    title: "MuscleQuest Coach: Ihre Klienten in der App coachen, mit der sie trainieren",
+    title: "MuscleQuest Coach: Klienten planen, begleiten, steigern",
     description: "Eine Web-App für Personal Trainer und Online-Coaches. Sie bauen Pläne im Browser, Ihre Klienten trainieren mit der kostenlosen MuscleQuest-App, und Sie sehen jeden Satz, den sie loggen.",
   },
   hero: {
@@ -115,7 +115,8 @@ export const coach: CoachContent = {
     },
     submit: "Zugang anfragen",
     sending: "Wird gesendet",
-    note: { text: "Wir verwenden diese Angaben nur, um Ihren Zugang einzurichten und uns bei Ihnen zu melden.", privacyLink: "Siehe Datenschutzerklärung (Englisch)." },
+    finishing: "Sicherheitsprüfung läuft…",
+    note: { text: "Wir verwenden diese Angaben nur, um Ihren Zugang einzurichten und uns bei Ihnen zu melden.", privacyLink: "Siehe Datenschutzerklärung." },
     thanks: "Danke, {name}. Joseph meldet sich innerhalb von zwei Tagen mit Ihrem Login. Installieren Sie in der Zwischenzeit MuscleQuest auf Ihrem eigenen Handy und loggen Sie ein Training, so sehen Sie, was Ihre Klienten sehen.",
     thanksPlay: "MuscleQuest bei Google Play laden",
     errors: {

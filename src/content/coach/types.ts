@@ -49,6 +49,8 @@ export type CoachContent = {
     };
     submit: string;
     sending: string;
+    /** The button label while a press waits for the security check. */
+    finishing: string;
     /** Under the button; `privacyLink` is the sentence that links to the privacy policy. */
     note: { text: string; privacyLink: string };
     /** Replaces the form on success; `{name}` is the name the trainer typed. */

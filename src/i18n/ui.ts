@@ -36,3 +36,21 @@ export function ogLocale(locale: Locale): string {
 
 /** Each language's name in that language, for the language switcher. */
 export const LOCALE_NAMES: Record<Locale, string> = { en: "English", de: "Deutsch", es: "Español", fr: "Français" };
+
+/** The legal notice has a different slug per language, so it can't go through localePath. */
+export const IMPRINT_PATHS: Record<SiteLocale, string> = { en: "/imprint/", de: "/de/impressum/" };
+export function imprintPath(locale: Locale): string {
+  return IMPRINT_PATHS[locale as SiteLocale] ?? IMPRINT_PATHS.en;
+}
+
+/** The privacy policy also has a German slug of its own. */
+export const PRIVACY_PATHS: Record<SiteLocale, string> = { en: "/privacy-policy/", de: "/de/datenschutz/" };
+export function privacyPath(locale: Locale): string {
+  return PRIVACY_PATHS[locale as SiteLocale] ?? PRIVACY_PATHS.en;
+}
+
+/** The terms of use too. */
+export const TERMS_PATHS: Record<SiteLocale, string> = { en: "/terms/", de: "/de/nutzungsbedingungen/" };
+export function termsPath(locale: Locale): string {
+  return TERMS_PATHS[locale as SiteLocale] ?? TERMS_PATHS.en;
+}

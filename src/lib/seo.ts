@@ -53,7 +53,7 @@ export function softwareApplicationJsonLd(): object {
     "@context": "https://schema.org",
     "@type": "SoftwareApplication",
     name: "MuscleQuest Coach",
-    applicationCategory: "HealthApplication",
+    applicationCategory: "BusinessApplication",
     operatingSystem: "Web",
     url: absoluteUrl("/coach/"),
     image: absoluteUrl("/og-coach.png"),

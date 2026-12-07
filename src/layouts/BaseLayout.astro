@@ -7,14 +7,18 @@ import Footer from "../components/Footer.astro";
 import { SITE_LOCALES, htmlLang, localePath, ogLocale, t, type Locale } from "../i18n/ui";
 import { organizationJsonLd } from "../lib/seo";
 // `path` is the page's English path ("/help/"); the layout prefixes it for other locales.
-// `translated` is false for pages that exist in English only (privacy policy).
+// `translated` is false for pages that exist in English only.
+// `pagePaths` overrides the per-language path where the slug differs.
 // `variant` switches the nav and footer links between the app pages and the coach page.
-interface Props { locale?: Locale; title: string; description: string; path: string; translated?: boolean; jsonLd?: object[]; noindex?: boolean; ogImage?: string; variant?: "app" | "coach" }
-const { locale = "en", title, description, path, translated = true, jsonLd = [], noindex, ogImage, variant = "app" } = Astro.props;
+// `footerAnchor` false drops the footer's id="contact" on a page with its own #contact section (privacy policy).
+interface Props { locale?: Locale; title: string; description: string; path: string; translated?: boolean; jsonLd?: object[]; noindex?: boolean; ogImage?: string; variant?: "app" | "coach"; pagePaths?: Partial<Record<Locale, string>>; footerAnchor?: boolean }
+const { locale = "en", title, description, path, translated = true, jsonLd = [], noindex, ogImage, variant = "app", pagePaths, footerAnchor = true } = Astro.props;
+// A page whose slug differs per language (imprint) gives the full path for each locale in `pagePaths`.
+const pathFor = (l: Locale) => pagePaths?.[l] ?? localePath(l, path);
 const alternates = translated
   ? [
-      ...SITE_LOCALES.map((l) => ({ hreflang: htmlLang(l), href: localePath(l, path), ogLocale: ogLocale(l) })),
-      { hreflang: "x-default", href: localePath("en", path) },
+      ...SITE_LOCALES.map((l) => ({ hreflang: htmlLang(l), href: pathFor(l), ogLocale: ogLocale(l) })),
+      { hreflang: "x-default", href: pathFor("en") },
     ]
   : [];
 ---
@@ -23,13 +27,13 @@ const alternates = translated
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <Seo title={title} description={description} path={localePath(locale, path)} locale={locale} alternates={alternates}
+    <Seo title={title} description={description} path={pathFor(locale)} locale={locale} alternates={alternates}
       jsonLd={[organizationJsonLd(), ...jsonLd]} noindex={noindex} ogImage={ogImage} />
   </head>
   <body class="flex min-h-dvh flex-col">
     <a href="#main" class="sr-only z-50 rounded bg-accent px-4 py-2 font-semibold text-bg focus:not-sr-only focus:fixed focus:left-4 focus:top-4">{t(locale, "nav.skip")}</a>
     <NavBar locale={locale} variant={variant} />
     <main id="main" class="flex-1"><slot /></main>
-    <Footer locale={locale} path={path} translated={translated} variant={variant} />
+    <Footer locale={locale} path={path} translated={translated} variant={variant} pagePaths={pagePaths} anchor={footerAnchor} />
   </body>
 </html>

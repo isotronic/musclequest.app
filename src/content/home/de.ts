@@ -99,7 +99,7 @@ export const home: HomeContent = {
       { title: "Deine Einheiten", text: "kg oder lbs, cm oder Zoll, Meter oder Fuß." },
       { title: "Barrierefrei", text: "TalkBack, große Schrift, vorgelesene Diagrammzusammenfassungen und reduzierte Bewegung." },
       { title: "Vier Sprachen", text: "Deutsch, English, Español und Français." },
-      { title: "Rückgängig statt „Bist du sicher?“", text: "Versehentlich etwas gelöscht? Tippe auf Rückgängig." },
+      { title: "Rückgängig, wenn du es brauchst", text: "Versehentlich etwas gelöscht? Tippe auf Rückgängig." },
     ],
   },
   faq: {

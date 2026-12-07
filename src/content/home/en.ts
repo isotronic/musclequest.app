@@ -97,7 +97,7 @@ export const home: HomeContent = {
       { title: "Your units", text: "kg or lbs, cm or in, metres or feet." },
       { title: "Accessible", text: "TalkBack, large text, spoken chart summaries and reduced motion." },
       { title: "Four languages", text: "English, Deutsch, Español and Français." },
-      { title: "Undo, not \"Are you sure?\"", text: "Deleted something by mistake? Tap Undo." },
+      { title: "Undo when you need it", text: "Deleted something by mistake? Tap Undo." },
     ],
   },
   faq: {

@@ -5,7 +5,7 @@ import type { CoachContent } from "./types";
 // main of the coach repo (spec 09, anti-goal 1): remove a claim whose feature is missing, do not soften it.
 export const coach: CoachContent = {
   meta: {
-    title: "MuscleQuest Coach: coach your clients in the app they train with",
+    title: "MuscleQuest Coach: plan, track and progress your clients",
     description: "A web app for personal trainers and online coaches. Build plans in the browser, your clients train in the free MuscleQuest app, and you see every set they log.",
   },
   hero: {
@@ -113,6 +113,7 @@ export const coach: CoachContent = {
     },
     submit: "Request access",
     sending: "Sending",
+    finishing: "Finishing the security check…",
     note: { text: "We use these details only to set up your account and get in touch.", privacyLink: "See the privacy policy." },
     thanks: "Thanks, {name}. You'll hear from Joseph within two days with your login. In the meantime, install MuscleQuest on your own phone and log a workout, it helps to know what your clients will see.",
     thanksPlay: "Get MuscleQuest on Google Play",
