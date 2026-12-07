@@ -224,10 +224,16 @@ type SubmitGateOptions<P> = {
 export function createSubmitGate<P>({ send, onWaiting, onGiveUp }: SubmitGateOptions<P>) {
   let token: string | null = null;
   let waiting = false;
+  // Set by a permanent failure of the widget, cleared by the next token: a submit then reports at once.
+  let failed = false;
   let pending: P | undefined;
   return {
     submit(payload: P) {
-      if (waiting) return;
+      if (failed) return onGiveUp();
+      if (waiting) {
+        pending = payload;
+        return;
+      }
       if (token !== null) return send(payload, token);
       waiting = true;
       pending = payload;
@@ -235,20 +241,32 @@ export function createSubmitGate<P>({ send, onWaiting, onGiveUp }: SubmitGateOpt
     },
     token(value: string | null) {
       token = value;
-      if (value === null || !waiting) return;
+      if (value === null) return;
+      failed = false;
+      if (!waiting) return;
       waiting = false;
       const payload = pending as P;
       pending = undefined;
       send(payload, value);
     },
+    /** The widget failed for good: end any wait and make later submits report instead of waiting. */
     giveUp() {
+      failed = true;
       if (!waiting) return;
       waiting = false;
       pending = undefined;
       onGiveUp();
     },
+    /** Ends a wait without failing (the fields no longer validate). */
+    cancel() {
+      waiting = false;
+      pending = undefined;
+    },
     get waiting() {
       return waiting;
+    },
+    get failed() {
+      return failed;
     },
   };
 }
@@ -351,11 +369,14 @@ export function attachRequestForm(form: HTMLFormElement, messages: Messages): vo
     }
   };
 
+  const showTurnstileLine = () => {
+    showFormError(messages.turnstile);
+    widgetError = true;
+  };
   const showWidgetError = () => {
     setToken(null);
     gate.giveUp();
-    showFormError(messages.turnstile);
-    widgetError = true;
+    showTurnstileLine();
   };
 
   const focusFirstInvalid = (errors: Partial<Record<Field, string>>) => {
@@ -428,7 +449,10 @@ export function attachRequestForm(form: HTMLFormElement, messages: Messages): vo
   const gate = createSubmitGate<Payload>({
     send: (payload, turnstileToken) => void send(payload, turnstileToken),
     onWaiting: () => updateButton(),
-    onGiveUp: () => updateButton(),
+    onGiveUp: () => {
+      updateButton();
+      showTurnstileLine();
+    },
   });
 
   form.addEventListener("submit", async (e) => {
@@ -438,7 +462,10 @@ export function attachRequestForm(form: HTMLFormElement, messages: Messages): vo
     if (!result.ok) {
       // New client errors, plus any server error whose field still holds the refused value.
       showFieldErrors(errorsToKeep({ ...shownErrors, ...result.errors }, result.errors, serverValues, currentValues()));
-      showFormError(null);
+      gate.cancel();
+      showFormError(gate.failed ? messages.turnstile : null);
+      widgetError = gate.failed;
+      updateButton();
       focusFirstInvalid(result.errors);
       return;
     }
@@ -466,6 +493,7 @@ export function attachRequestForm(form: HTMLFormElement, messages: Messages): vo
         "before-interactive-callback": () => challengeBox?.classList.add(CHALLENGE_SPACE),
         "after-interactive-callback": () => challengeBox?.classList.remove(CHALLENGE_SPACE),
         "error-callback": () => showWidgetError(),
+        "timeout-callback": () => showWidgetError(),
       });
     } catch {
       widgetId = undefined;

@@ -305,7 +305,7 @@ describe("createSubmitGate", () => {
     gate.token("tok");
     gate.token("tok");
     expect(send).toHaveBeenCalledTimes(1);
-    expect(send).toHaveBeenCalledWith("payload-1", "tok");
+    expect(send).toHaveBeenCalledWith("payload-2", "tok");
   });
 
   test("a submit with a token sends at once", () => {
@@ -344,5 +344,42 @@ describe("createSubmitGate", () => {
     expect(onWaiting).toHaveBeenCalledTimes(1);
     gate.token("b");
     expect(send).toHaveBeenCalledWith("p", "b");
+  });
+
+  test("after giving up, a submit reports at once instead of waiting", () => {
+    const send = vi.fn();
+    const onWaiting = vi.fn();
+    const onGiveUp = vi.fn();
+    const gate = createSubmitGate({ send, onWaiting, onGiveUp });
+    gate.giveUp();
+    gate.submit("p");
+    expect(onGiveUp).toHaveBeenCalledTimes(1);
+    expect(onWaiting).not.toHaveBeenCalled();
+    expect(gate.waiting).toBe(false);
+    expect(gate.failed).toBe(true);
+    gate.token("tok");
+    expect(send).not.toHaveBeenCalled();
+    gate.submit("p2");
+    expect(send).toHaveBeenCalledWith("p2", "tok");
+  });
+
+  test("a submit while waiting replaces the pending payload", () => {
+    const send = vi.fn();
+    const gate = createSubmitGate({ send, onWaiting: vi.fn(), onGiveUp: vi.fn() });
+    gate.submit("old");
+    gate.submit("new");
+    gate.token("tok");
+    expect(send).toHaveBeenCalledTimes(1);
+    expect(send).toHaveBeenCalledWith("new", "tok");
+  });
+
+  test("cancelling the wait sends nothing when the token arrives", () => {
+    const send = vi.fn();
+    const gate = createSubmitGate({ send, onWaiting: vi.fn(), onGiveUp: vi.fn() });
+    gate.submit("p");
+    gate.cancel();
+    gate.token("tok");
+    expect(send).not.toHaveBeenCalled();
+    expect(gate.waiting).toBe(false);
   });
 });
