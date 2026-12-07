@@ -113,6 +113,7 @@ export const coach: CoachContent = {
     },
     submit: "Request access",
     sending: "Sending",
+    finishing: "Finishing the security check…",
     note: { text: "We use these details only to set up your account and get in touch.", privacyLink: "See the privacy policy." },
     thanks: "Thanks, {name}. You'll hear from Joseph within two days with your login. In the meantime, install MuscleQuest on your own phone and log a workout, it helps to know what your clients will see.",
     thanksPlay: "Get MuscleQuest on Google Play",

@@ -1,5 +1,5 @@
-import { describe, expect, test } from "vitest";
-import { collectPayload, eventForResponse, fillThanks, initialState, readSource, reduce, errorsToKeep, splitAtAddress, turnstileSize, type FormState, type Payload } from "./requestForm";
+import { afterEach, describe, expect, test, vi } from "vitest";
+import { collectPayload, eventForResponse, fillThanks, initialState, readSource, reduce, errorsToKeep, splitAtAddress, loadTurnstileWhenNeeded, createSubmitGate, turnstileSize, type FormState, type Payload } from "./requestForm";
 import { coach } from "../content/coach/en";
 
 const messages = coach.form.errors;
@@ -222,5 +222,127 @@ describe("errorsToKeep", () => {
   });
   test("a field without a shown error gains none", () => {
     expect(errorsToKeep({}, { name: "required" }, {}, { name: "" })).toEqual({});
+  });
+});
+
+// A hand-made form (an EventTarget) and IntersectionObserver: the suite runs in Node, without a DOM.
+class FakeObserver {
+  static instances: FakeObserver[] = [];
+  disconnected = false;
+  observed: unknown[] = [];
+  constructor(readonly callback: (entries: { isIntersecting: boolean }[]) => void, readonly options: IntersectionObserverInit) {
+    FakeObserver.instances.push(this);
+  }
+  observe(target: unknown) { this.observed.push(target); }
+  disconnect() { this.disconnected = true; }
+  fire(isIntersecting: boolean) { this.callback([{ isIntersecting }]); }
+}
+
+describe("loadTurnstileWhenNeeded", () => {
+  afterEach(() => {
+    vi.unstubAllGlobals();
+    FakeObserver.instances = [];
+  });
+  const setup = (withObserver = true) => {
+    if (withObserver) vi.stubGlobal("IntersectionObserver", FakeObserver);
+    else vi.stubGlobal("IntersectionObserver", undefined);
+    const target = new EventTarget();
+    const insert = vi.fn();
+    const load = loadTurnstileWhenNeeded(target as unknown as HTMLFormElement, insert);
+    return { target, insert, load };
+  };
+
+  test("inserts nothing until the form is near, focused or pressed", () => {
+    const { insert } = setup();
+    expect(insert).not.toHaveBeenCalled();
+    FakeObserver.instances[0].fire(false);
+    expect(insert).not.toHaveBeenCalled();
+  });
+
+  test("observes the form with a one-screen margin and inserts once when it comes near", () => {
+    const { insert, target } = setup();
+    const observer = FakeObserver.instances[0];
+    expect(observer.options.rootMargin).toBe("100% 0px");
+    expect(observer.observed).toEqual([target]);
+    observer.fire(true);
+    observer.fire(true);
+    expect(insert).toHaveBeenCalledTimes(1);
+    expect(observer.disconnected).toBe(true);
+  });
+
+  test.each(["focusin", "pointerdown"])("inserts once on %s and disconnects everything", (type) => {
+    const { insert, target } = setup();
+    target.dispatchEvent(new Event(type));
+    target.dispatchEvent(new Event("focusin"));
+    target.dispatchEvent(new Event("pointerdown"));
+    FakeObserver.instances[0].fire(true);
+    expect(insert).toHaveBeenCalledTimes(1);
+    expect(FakeObserver.instances[0].disconnected).toBe(true);
+  });
+
+  test("the returned loader inserts once, even after an event", () => {
+    const { insert, load, target } = setup();
+    target.dispatchEvent(new Event("focusin"));
+    load();
+    expect(insert).toHaveBeenCalledTimes(1);
+  });
+
+  test("without IntersectionObserver it inserts at once", () => {
+    const { insert } = setup(false);
+    expect(insert).toHaveBeenCalledTimes(1);
+  });
+});
+
+describe("createSubmitGate", () => {
+  test("a submit while the token is pending waits and sends one request", () => {
+    const send = vi.fn();
+    const onWaiting = vi.fn();
+    const gate = createSubmitGate({ send, onWaiting, onGiveUp: vi.fn() });
+    gate.submit("payload-1");
+    gate.submit("payload-2");
+    expect(send).not.toHaveBeenCalled();
+    expect(onWaiting).toHaveBeenCalledTimes(1);
+    gate.token("tok");
+    gate.token("tok");
+    expect(send).toHaveBeenCalledTimes(1);
+    expect(send).toHaveBeenCalledWith("payload-1", "tok");
+  });
+
+  test("a submit with a token sends at once", () => {
+    const send = vi.fn();
+    const gate = createSubmitGate({ send, onWaiting: vi.fn(), onGiveUp: vi.fn() });
+    gate.token("tok");
+    gate.submit("p");
+    expect(send).toHaveBeenCalledWith("p", "tok");
+  });
+
+  test("a token with no waiting submit sends nothing", () => {
+    const send = vi.fn();
+    const gate = createSubmitGate({ send, onWaiting: vi.fn(), onGiveUp: vi.fn() });
+    gate.token("tok");
+    expect(send).not.toHaveBeenCalled();
+  });
+
+  test("giving up ends the wait, and a late token sends nothing", () => {
+    const send = vi.fn();
+    const onGiveUp = vi.fn();
+    const gate = createSubmitGate({ send, onWaiting: vi.fn(), onGiveUp });
+    gate.submit("p");
+    gate.giveUp();
+    gate.token("late");
+    expect(onGiveUp).toHaveBeenCalledTimes(1);
+    expect(send).not.toHaveBeenCalled();
+  });
+
+  test("an expired token makes the next submit wait again", () => {
+    const send = vi.fn();
+    const onWaiting = vi.fn();
+    const gate = createSubmitGate({ send, onWaiting, onGiveUp: vi.fn() });
+    gate.token("a");
+    gate.token(null);
+    gate.submit("p");
+    expect(onWaiting).toHaveBeenCalledTimes(1);
+    gate.token("b");
+    expect(send).toHaveBeenCalledWith("p", "b");
   });
 });

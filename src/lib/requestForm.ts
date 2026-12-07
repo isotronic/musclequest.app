@@ -8,7 +8,7 @@ import { sanitiseSource } from "./source";
 
 export type ErrorMessages = CoachContent["form"]["errors"];
 export type ErrorKey = keyof ErrorMessages;
-export type Messages = ErrorMessages & { sending: string };
+export type Messages = ErrorMessages & { sending: string; finishing: string };
 
 export type Payload = {
   name: string;
@@ -180,6 +180,79 @@ export function turnstileSize(containerWidth: number): "normal" | "compact" {
   return containerWidth >= TURNSTILE_NORMAL_WIDTH ? "normal" : "compact";
 }
 
+/**
+ * Loads the Turnstile script only when the visitor comes near the form (one screen away), focuses a field or
+ * presses something in it. The first of those calls `insert` once and removes every listener; without
+ * IntersectionObserver it inserts at once. Returns a loader that does the same on demand (idempotent).
+ */
+export function loadTurnstileWhenNeeded(form: HTMLFormElement, insert: () => void): () => void {
+  let done = false;
+  let observer: IntersectionObserver | undefined;
+  const load = () => {
+    if (done) return;
+    done = true;
+    observer?.disconnect();
+    form.removeEventListener("focusin", load);
+    form.removeEventListener("pointerdown", load);
+    insert();
+  };
+  if (typeof IntersectionObserver === "undefined") {
+    load();
+    return load;
+  }
+  observer = new IntersectionObserver((entries) => {
+    if (entries.some((entry) => entry.isIntersecting)) load();
+  }, { rootMargin: "100% 0px" });
+  observer.observe(form);
+  form.addEventListener("focusin", load);
+  form.addEventListener("pointerdown", load);
+  return load;
+}
+
+type SubmitGateOptions<P> = {
+  send: (payload: P, token: string) => void;
+  /** The first submit while no token is there: show "Finishing the security check". */
+  onWaiting: () => void;
+  /** The wait ended without a token (the widget failed or gave up). */
+  onGiveUp: () => void;
+};
+
+/**
+ * A press on the submit button before the Turnstile token arrives waits for it and then sends exactly once;
+ * further presses while waiting change nothing. A token that arrives with nothing waiting is only kept.
+ */
+export function createSubmitGate<P>({ send, onWaiting, onGiveUp }: SubmitGateOptions<P>) {
+  let token: string | null = null;
+  let waiting = false;
+  let pending: P | undefined;
+  return {
+    submit(payload: P) {
+      if (waiting) return;
+      if (token !== null) return send(payload, token);
+      waiting = true;
+      pending = payload;
+      onWaiting();
+    },
+    token(value: string | null) {
+      token = value;
+      if (value === null || !waiting) return;
+      waiting = false;
+      const payload = pending as P;
+      pending = undefined;
+      send(payload, value);
+    },
+    giveUp() {
+      if (!waiting) return;
+      waiting = false;
+      pending = undefined;
+      onGiveUp();
+    },
+    get waiting() {
+      return waiting;
+    },
+  };
+}
+
 // ---- DOM glue ----
 
 type Turnstile = {
@@ -194,12 +267,15 @@ declare global {
   }
 }
 
+// The wrapper keeps room for the widget only while a visible challenge is shown.
+const CHALLENGE_SPACE = "min-h-[65px]";
+
 // The server can take about 33 s in the worst case (Turnstile check plus database plus email).
 const REQUEST_TIMEOUT_MS = 45_000;
-// api.js loads with `async` and `render=explicit`, so it may run before or after this module. The module
+// api.js is inserted on demand (loadTurnstileWhenNeeded) with `async` and `render=explicit`. The module
 // renders the widget once, on whichever comes first: window.turnstile found by polling, or the script's
-// load event. A script that fails to load marks itself with `data-failed` (an inline onerror, in case it
-// fails before this module runs) or fires its error event later; either shows the Turnstile sentence at once.
+// load event. Polling and the give-up timer start at insertion. A script that fails to load marks itself
+// with `data-failed` and shows the Turnstile sentence at once.
 const TURNSTILE_POLL_MS = 100;
 const TURNSTILE_GIVE_UP_MS = 20_000;
 
@@ -210,13 +286,13 @@ export function attachRequestForm(form: HTMLFormElement, messages: Messages): vo
   const thanks = document.getElementById("rf-thanks")!;
   const thanksTitle = document.getElementById("rf-thanks-title")!;
   const submitLabel = submit.textContent ?? "";
+  const challengeBox = container.parentElement;
   const source = readSource(location.search);
   const contact = form.dataset.contact ?? "";
   const sourceInput = form.querySelector<HTMLInputElement>("#rf-source");
   if (sourceInput) sourceInput.value = source ?? "";
 
   let state = initialState;
-  let token: string | null = null;
   let widgetId: string | undefined;
   let shownErrors: Partial<Record<Field, string>> = {};
   // The values the server refused, per field, so their errors survive edits elsewhere in the form.
@@ -238,8 +314,8 @@ export function attachRequestForm(form: HTMLFormElement, messages: Messages): vo
 
   const updateButton = () => {
     const sending = state.status === "sending";
-    submit.disabled = sending || token === null;
-    submit.textContent = sending ? messages.sending : submitLabel;
+    submit.disabled = sending;
+    submit.textContent = sending ? messages.sending : gate.waiting ? messages.finishing : submitLabel;
   };
 
   const showFieldErrors = (errors: Partial<Record<Field, string>>) => {
@@ -277,6 +353,7 @@ export function attachRequestForm(form: HTMLFormElement, messages: Messages): vo
 
   const showWidgetError = () => {
     setToken(null);
+    gate.giveUp();
     showFormError(messages.turnstile);
     widgetError = true;
   };
@@ -287,7 +364,7 @@ export function attachRequestForm(form: HTMLFormElement, messages: Messages): vo
   };
 
   const setToken = (value: string | null) => {
-    token = value;
+    gate.token(value);
     updateButton();
   };
 
@@ -331,6 +408,29 @@ export function attachRequestForm(form: HTMLFormElement, messages: Messages): vo
   form.addEventListener("input", recheck);
   form.addEventListener("change", recheck);
 
+  const send = async (payload: Payload, turnstileToken: string) => {
+    dispatch({ type: "submit", values: payload });
+    let event: FormEvent;
+    try {
+      const response = await fetch(form.dataset.api!, {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ ...payload, turnstileToken }),
+        signal: AbortSignal.timeout(REQUEST_TIMEOUT_MS),
+      });
+      const body: unknown = await response.json().catch(() => null);
+      event = eventForResponse(response.status, body);
+    } catch {
+      event = { type: "failed", kind: "network" };
+    }
+    dispatch(event);
+  };
+  const gate = createSubmitGate<Payload>({
+    send: (payload, turnstileToken) => void send(payload, turnstileToken),
+    onWaiting: () => updateButton(),
+    onGiveUp: () => updateButton(),
+  });
+
   form.addEventListener("submit", async (e) => {
     e.preventDefault();
     if (state.status === "sending" || state.status === "sent") return;
@@ -342,23 +442,9 @@ export function attachRequestForm(form: HTMLFormElement, messages: Messages): vo
       focusFirstInvalid(result.errors);
       return;
     }
-    if (token === null) return;
-    const turnstileToken = token;
-    dispatch({ type: "submit", values: result.payload });
-    let event: FormEvent;
-    try {
-      const response = await fetch(form.dataset.api!, {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ ...result.payload, turnstileToken }),
-        signal: AbortSignal.timeout(REQUEST_TIMEOUT_MS),
-      });
-      const body: unknown = await response.json().catch(() => null);
-      event = eventForResponse(response.status, body);
-    } catch {
-      event = { type: "failed", kind: "network" };
-    }
-    dispatch(event);
+    loadTurnstile();
+    gate.submit(result.payload);
+    updateButton();
   });
 
   let rendered = false;
@@ -377,6 +463,8 @@ export function attachRequestForm(form: HTMLFormElement, messages: Messages): vo
           if (widgetError) showFormError(null);
         },
         "expired-callback": () => setToken(null),
+        "before-interactive-callback": () => challengeBox?.classList.add(CHALLENGE_SPACE),
+        "after-interactive-callback": () => challengeBox?.classList.remove(CHALLENGE_SPACE),
         "error-callback": () => showWidgetError(),
       });
     } catch {
@@ -387,18 +475,29 @@ export function attachRequestForm(form: HTMLFormElement, messages: Messages): vo
     else if (widgetError) showFormError(null);
   };
 
-  // A slow connection can load api.js after the polling window: render on its load event then.
-  const script = document.querySelector<HTMLScriptElement>('script[src*="challenges.cloudflare.com/turnstile/"]');
-  script?.addEventListener("load", () => window.turnstile && render(window.turnstile), { once: true });
-  script?.addEventListener("error", () => !rendered && showWidgetError(), { once: true });
-  if (script?.dataset.failed !== undefined) showWidgetError();
-
-  const started = Date.now();
-  const waitForTurnstile = () => {
-    if (rendered) return;
-    if (window.turnstile) render(window.turnstile);
-    else if (Date.now() - started < TURNSTILE_GIVE_UP_MS) setTimeout(waitForTurnstile, TURNSTILE_POLL_MS);
-    else if (!widgetError) showWidgetError();
+  const startPolling = () => {
+    const started = Date.now();
+    const waitForTurnstile = () => {
+      if (rendered) return;
+      if (window.turnstile) render(window.turnstile);
+      else if (Date.now() - started < TURNSTILE_GIVE_UP_MS) setTimeout(waitForTurnstile, TURNSTILE_POLL_MS);
+      else if (!widgetError) showWidgetError();
+    };
+    waitForTurnstile();
   };
-  waitForTurnstile();
+
+  const insertScript = () => {
+    const script = document.createElement("script");
+    script.src = "https://challenges.cloudflare.com/turnstile/v0/api.js?render=explicit";
+    script.async = true;
+    // A slow connection can load api.js after the polling window: render on its load event then.
+    script.addEventListener("load", () => window.turnstile && render(window.turnstile), { once: true });
+    script.addEventListener("error", () => {
+      script.dataset.failed = "";
+      if (!rendered) showWidgetError();
+    }, { once: true });
+    document.head.append(script);
+    startPolling();
+  };
+  const loadTurnstile = loadTurnstileWhenNeeded(form, insertScript);
 }

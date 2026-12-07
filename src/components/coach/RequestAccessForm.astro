@@ -3,8 +3,8 @@ import { playUrl } from "../../lib/seo";
 import { splitAtAddress } from "../../lib/requestForm";
 import type { CoachContent } from "../../content/coach/types";
 import { privacyPath, type Locale } from "../../i18n/ui";
-// Markup only: src/lib/requestForm.ts validates, sends and swaps in the thank-you. The Turnstile widget is
-// rendered explicitly by that module (tokens are single-use, so it resets the widget by id after each try).
+// Markup only: src/lib/requestForm.ts validates, sends and swaps in the thank-you. The Turnstile script is
+// inserted on demand and the widget rendered explicitly by that module (tokens are single-use, so it resets the widget by id after each try).
 interface Props { content: CoachContent["form"]; config: CoachContent["config"]; locale: Locale }
 const { content, config, locale } = Astro.props;
 const { labels, errors } = content;
@@ -23,7 +23,7 @@ const errorLine = "mt-2 border-l-2 border-danger pl-2 text-sm text-text";
 ---
 <div>
   <form id="request-form" data-api={config.apiUrl} data-locale={locale} data-contact={config.contactEmail}
-    data-messages={JSON.stringify({ ...errors, sending: content.sending })} novalidate aria-labelledby="rf-title">
+    data-messages={JSON.stringify({ ...errors, sending: content.sending, finishing: content.finishing })} novalidate aria-labelledby="rf-title">
     <h3 id="rf-title" class="text-2xl font-bold tracking-tight">{content.title}</h3>
 
     <div class="mt-6">
@@ -62,14 +62,14 @@ const errorLine = "mt-2 border-l-2 border-danger pl-2 text-sm text-text";
     <input type="hidden" name="source" id="rf-source" value="" />
     <input type="hidden" name="locale" value={locale} />
 
-    <div class="mt-6 min-h-[65px]" role="group" aria-label={labels.turnstile}>
+    <div class="mt-6" role="group" aria-label={labels.turnstile}>
       <div id="rf-turnstile" data-sitekey={config.turnstileSiteKey} data-action="access-request" data-theme="dark"></div>
     </div>
 
     <p id="rf-form-error" role="alert" class={errorLine} hidden></p>
 
-    <button type="submit" id="rf-submit" disabled
-      class="mt-6 w-full rounded-full bg-accent px-6 py-3 font-semibold text-bg hover:bg-accent-hover disabled:cursor-not-allowed disabled:opacity-60 disabled:hover:bg-accent sm:w-auto">{content.submit}</button>
+    <button type="submit" id="rf-submit"
+      class="mt-6 w-full rounded-full bg-accent px-6 py-3 font-semibold text-bg hover:bg-accent-hover disabled:cursor-wait sm:w-auto">{content.submit}</button>
     <p class="mt-4 text-sm text-muted">{content.note.text} <a href={privacyPath(locale)} class="underline hover:text-accent">{content.note.privacyLink}</a></p>
     <noscript><p class={errorLine}>{noScriptBefore}{noScriptAddress && <a href={`mailto:${noScriptAddress}`} class="underline hover:text-accent">{noScriptAddress}</a>}{noScriptAfter}</p></noscript>
   </form>
@@ -81,8 +81,6 @@ const errorLine = "mt-2 border-l-2 border-danger pl-2 text-sm text-text";
   </div>
 </div>
 
-<!-- async: nothing waits on it. onerror marks a failed load that happens before the form module runs. -->
-<script src="https://challenges.cloudflare.com/turnstile/v0/api.js?render=explicit" async onerror="this.dataset.failed=''" is:inline></script>
 <script>
   import { attachRequestForm, type Messages } from "../../lib/requestForm";
   const form = document.getElementById("request-form");
