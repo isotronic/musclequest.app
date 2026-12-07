@@ -15,14 +15,14 @@ const session = psql(
   `select id from coaching.completed_workouts where client_id = '${client}' and notes like 'Felt strong%' order by local_date desc limit 1`
 );
 
-/** Union of the boxes of several locators, padded, in CSS pixels. */
-async function unionBox(locators, pad = 0) {
+/** Union of the boxes of several locators, padded, in CSS pixels; padBottom overrides the bottom padding. */
+async function unionBox(locators, pad = 0, padBottom = pad) {
   const boxes = [];
   for (const l of locators) boxes.push(await l.boundingBox());
   const x = Math.min(...boxes.map((b) => b.x)) - pad;
   const y = Math.min(...boxes.map((b) => b.y)) - pad;
   const r = Math.max(...boxes.map((b) => b.x + b.width)) + pad;
-  const btm = Math.max(...boxes.map((b) => b.y + b.height)) + pad;
+  const btm = Math.max(...boxes.map((b) => b.y + b.height)) + padBottom;
   return { x: Math.round(x), y: Math.round(y), width: Math.round(r - x), height: Math.round(btm - y) };
 }
 
@@ -90,7 +90,7 @@ const shots = [
     },
     box: async (page) => {
       const rows = page.locator("tbody tr");
-      return unionBox([page.getByPlaceholder("Search by name"), page.getByLabel("Tracking type"), rows.nth(3)], 12);
+      return unionBox([page.getByPlaceholder("Search by name"), page.getByLabel("Tracking type"), rows.nth(3)], 12, 0); // ends on the 4th row's bottom border
     },
   },
   {
