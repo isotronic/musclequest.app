@@ -292,14 +292,15 @@ const CHALLENGE_SPACE = "min-h-[65px]";
 const REQUEST_TIMEOUT_MS = 45_000;
 // api.js is inserted on demand (loadTurnstileWhenNeeded) with `async` and `render=explicit`. The module
 // renders the widget once, on whichever comes first: window.turnstile found by polling, or the script's
-// load event. Polling and the give-up timer start at insertion. A script that fails to load marks itself
-// with `data-failed` and shows the Turnstile sentence at once.
+// load event. Polling and the give-up timer start at insertion. A script that fails to load shows
+// the Turnstile sentence at once.
 const TURNSTILE_POLL_MS = 100;
 const TURNSTILE_GIVE_UP_MS = 20_000;
 
 export function attachRequestForm(form: HTMLFormElement, messages: Messages): void {
   const submit = form.querySelector<HTMLButtonElement>("#rf-submit")!;
   const formError = form.querySelector<HTMLElement>("#rf-form-error")!;
+  const status = form.querySelector<HTMLElement>("#rf-status");
   const container = form.querySelector<HTMLElement>("#rf-turnstile")!;
   const thanks = document.getElementById("rf-thanks")!;
   const thanksTitle = document.getElementById("rf-thanks-title")!;
@@ -334,6 +335,8 @@ export function attachRequestForm(form: HTMLFormElement, messages: Messages): vo
     const sending = state.status === "sending";
     submit.disabled = sending;
     submit.textContent = sending ? messages.sending : gate.waiting ? messages.finishing : submitLabel;
+    // Screen readers hear the waiting state; the polite region is cleared when the wait ends.
+    if (status) status.textContent = gate.waiting && !sending ? messages.finishing : "";
   };
 
   const showFieldErrors = (errors: Partial<Record<Field, string>>) => {
@@ -521,7 +524,6 @@ export function attachRequestForm(form: HTMLFormElement, messages: Messages): vo
     // A slow connection can load api.js after the polling window: render on its load event then.
     script.addEventListener("load", () => window.turnstile && render(window.turnstile), { once: true });
     script.addEventListener("error", () => {
-      script.dataset.failed = "";
       if (!rendered) showWidgetError();
     }, { once: true });
     document.head.append(script);
