@@ -13,8 +13,8 @@ export const COACH_CROP_MARKERS: Record<CoachCropId, { x: number; y: number; sid
   ],
   session: [
     { x: 40, y: 24 },
-    { x: 47, y: 90 },
-    { x: 77, y: 96 },
+    { x: 42, y: 73 },
+    { x: 79, y: 96 },
   ],
   suggestion: [
     { x: 15, y: 35 },

@@ -61,6 +61,7 @@ const sizes = minWidth
   : `(min-width: ${cssWidth + 48}px) ${cssWidth}px, calc(100vw - 2rem)`;
 ---
 <figure class:list={["m-0 w-full", cls]} style={`max-width: ${cssWidth}px`}>
+  <div class:list={[minWidth && "relative"]} data-crop-scroll={minWidth ? "" : undefined}>
   <div class:list={[minWidth && "-mx-4 overflow-x-auto overscroll-x-contain px-4 pb-2 sm:mx-0 sm:px-0"]}>
   <div class="relative" style={minWidth ? `min-width: ${minWidth}px` : undefined}>
     <button type="button" data-lightbox-src={fullLight.src} data-lightbox-src-dark={fullDark?.src} data-lightbox-alt={alt}
@@ -80,6 +81,20 @@ const sizes = minWidth
     ))}
   </div>
   </div>
+  {minWidth && (
+    <>
+      <!-- Below sm the crop is wider than the screen: fade its right edge so the cut reads as "more
+           this way" (a badge under it fades rather than looking clipped), until the end is reached. -->
+      <div aria-hidden="true" class="crop-fade pointer-events-none absolute inset-y-0 -right-4 w-8 bg-linear-to-l from-bg to-transparent sm:hidden"></div>
+    </>
+  )}
+  </div>
+  {minWidth && (
+    <p aria-hidden="true" class="mt-2 flex items-center gap-1.5 text-sm text-muted sm:hidden">
+      <svg viewBox="0 0 20 20" class="size-4 shrink-0 text-accent-text" fill="currentColor"><path d="M11.3 4.3 17 10l-5.7 5.7-1.4-1.4 3.3-3.3H3V9h10.2L9.9 5.7z" /></svg>
+      {t(locale, "screenshot.scroll")}
+    </p>
+  )}
   {callouts.length > 0 && (
     <figcaption>
       <ol class="mt-4 space-y-2 text-sm text-muted md:sr-only">
@@ -93,3 +108,23 @@ const sizes = minWidth
     </figcaption>
   )}
 </figure>
+
+<style>
+  [data-crop-scroll][data-at-end] .crop-fade {
+    opacity: 0;
+  }
+  .crop-fade {
+    transition: opacity 150ms;
+  }
+</style>
+
+<script>
+  // Drops the right-edge fade once a sideways-scrolling crop is scrolled to its end.
+  document.querySelectorAll<HTMLElement>("[data-crop-scroll]").forEach((wrap) => {
+    const scroller = wrap.firstElementChild as HTMLElement | null;
+    if (!scroller) return;
+    const update = () => wrap.toggleAttribute("data-at-end", scroller.scrollLeft + scroller.clientWidth >= scroller.scrollWidth - 2);
+    scroller.addEventListener("scroll", update, { passive: true });
+    update();
+  });
+</script>

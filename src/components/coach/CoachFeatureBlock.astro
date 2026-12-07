@@ -1,6 +1,6 @@
 ---
 import CroppedShot from "../CroppedShot.astro";
-import { coachCrop } from "../../data/screenshots";
+import { coachCrop, type CoachCropId } from "../../data/screenshots";
 import { COACH_CROP_MARKERS } from "../../content/coach/cropMarkers";
 import type { CoachContent } from "../../content/coach/types";
 import type { Locale } from "../../i18n/ui";
@@ -17,7 +17,10 @@ if (markers.length !== block.callouts.length) {
 const callouts = markers.map((m, i) => ({ ...m, label: block.callouts[i]! }));
 // On a phone a crop keeps three quarters of its own size and scrolls sideways, so its labels stay
 // readable; the tap still opens the whole window.
-const minWidth = Math.round((crop.light.width / 2) * 0.75);
+// The short suggestion card keeps its full width, so its second badge starts off-screen instead of
+// under the edge fade.
+const PHONE_SCALE: Partial<Record<CoachCropId, number>> = { suggestion: 1 };
+const minWidth = Math.round((crop.light.width / 2) * (PHONE_SCALE[block.shot] ?? 0.75));
 ---
 <article id={block.id} class="scroll-mt-24">
   <div class="grid gap-x-16 gap-y-5 lg:grid-cols-[minmax(0,0.9fr)_minmax(0,1.1fr)]">
