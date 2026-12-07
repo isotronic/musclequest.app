@@ -123,7 +123,12 @@ export const privacy: PrivacyContent = {
               "Art. 6(1)(f)",
             ],
             [
-              "Account deletion and erasure requests, and the record that we handled them.",
+              "Deleting your account in the app.",
+              "To remove your account and its data when you ask.",
+              "Art. 6(1)(b)",
+            ],
+            [
+              "Handling an erasure or other rights request, and keeping the record that we did.",
               "To carry out your request and show that we did.",
               "Art. 6(1)(c): our legal duty to answer requests about your rights.",
             ],
@@ -471,7 +476,7 @@ export const privacy: PrivacyContent = {
         },
         {
           kind: "p",
-          html: "If you signed in with Apple, deleting your account also asks Apple to revoke MuscleQuest's access to your Apple ID (<a href=\"#ios\">section 13</a>). If you were connected to a trainer, deleting your account also asks for the data your trainer's organisation holds to be erased (<a href=\"#coaching\">section 5</a>).",
+          html: "Once MuscleQuest is on iPhone, if you signed in with Apple, deleting your account also asks Apple to revoke MuscleQuest's access to your Apple ID (<a href=\"#ios\">section 13</a>). If you were connected to a trainer, deleting your account also asks for the data your trainer's organisation holds to be erased (<a href=\"#coaching\">section 5</a>).",
         },
       ],
     },

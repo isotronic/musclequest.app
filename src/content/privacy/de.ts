@@ -123,7 +123,12 @@ export const privacy: PrivacyContent = {
               "Art. 6 Abs. 1 lit. f",
             ],
             [
-              "Anträge auf Kontolöschung und Löschung von Daten sowie der Nachweis, dass wir sie bearbeitet haben.",
+              "Löschen Ihres Kontos in der App.",
+              "Um Ihr Konto und seine Daten auf Ihren Wunsch zu entfernen.",
+              "Art. 6 Abs. 1 lit. b",
+            ],
+            [
+              "Bearbeitung eines Antrags auf Löschung oder eines anderen Antrags zu Ihren Rechten sowie der Nachweis, dass wir ihn bearbeitet haben.",
               "Um Ihren Antrag auszuführen und das nachweisen zu können.",
               "Art. 6 Abs. 1 lit. c: unsere rechtliche Pflicht, Anträge zu Ihren Rechten zu beantworten.",
             ],
@@ -471,7 +476,7 @@ export const privacy: PrivacyContent = {
         },
         {
           kind: "p",
-          html: "Wenn Sie sich mit Apple angemeldet haben, bittet die Kontolöschung Apple außerdem, den Zugriff von MuscleQuest auf Ihre Apple-ID zu widerrufen (<a href=\"#ios\">Abschnitt 13</a>). Wenn Sie mit einem Trainer verbunden waren, beantragt die Kontolöschung außerdem die Löschung der Daten, die die Organisation Ihres Trainers hat (<a href=\"#coaching\">Abschnitt 5</a>).",
+          html: "Sobald MuscleQuest auf dem iPhone erhältlich ist: Wenn Sie sich mit Apple angemeldet haben, bittet die Kontolöschung Apple außerdem, den Zugriff von MuscleQuest auf Ihre Apple-ID zu widerrufen (<a href=\"#ios\">Abschnitt 13</a>). Wenn Sie mit einem Trainer verbunden waren, beantragt die Kontolöschung außerdem die Löschung der Daten, die die Organisation Ihres Trainers hat (<a href=\"#coaching\">Abschnitt 5</a>).",
         },
       ],
     },

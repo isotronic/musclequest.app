@@ -81,6 +81,10 @@ describe.skipIf(!built)("built privacy pages", () => {
     expect(missing).toEqual([]);
   });
 
+  test("the German page has the #children anchor the terms page links to", () => {
+    expect(readFileSync(pages.de, "utf8")).toContain('id="children"');
+  });
+
   test("the two pages name each other as language alternates", () => {
     for (const file of Object.values(pages)) {
       const html = readFileSync(file, "utf8");
