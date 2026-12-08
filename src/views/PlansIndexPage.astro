@@ -21,7 +21,7 @@ const description = plansIndexDescription(locale);
       { name: t(locale, "plans.title"), path: plansPath(locale) },
     ]),
   ]}>
-  <div class="mx-auto max-w-6xl px-4 py-14 sm:px-6 md:py-20">
+  <div class="mx-auto max-w-[74rem] px-4 py-14 sm:max-w-[75rem] sm:px-6 md:py-20">
     <SectionHeading as="h1" align="left" title={t(locale, "plans.title")} intro={plansIndexIntro(locale)} />
     <ul class="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
       {plans.map((p) => (
