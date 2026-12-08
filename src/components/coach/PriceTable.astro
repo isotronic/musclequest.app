@@ -1,0 +1,49 @@
+---
+import Section from "../Section.astro";
+import SectionHeading from "../SectionHeading.astro";
+import { PRICE_PLANS, formatPrice, foundingMonthly, foundingYearly, monthlyPrice, yearlyPrice } from "../../content/coach/pricing";
+import type { CoachContent } from "../../content/coach/types";
+import type { SiteLocale } from "../../i18n/ui";
+// The price table (#pricing, spec 17): four plans, monthly and yearly side by side so nothing needs
+// JavaScript, the founding price under each paid plan. Prices come from `pricing.ts` only: pounds on
+// English pages, euros on German ones. The founding line is gold text, never a gold fill.
+interface Props { pricing: CoachContent["pricing"]; locale: SiteLocale }
+const { pricing, locale } = Astro.props;
+const fill = (text: string, values: Record<string, string>) => text.replace(/\{(\w+)\}/g, (_, key: string) => values[key] ?? `{${key}}`);
+// "{price} a month": the price is set large, the words around it small, in whatever order the language puts them.
+const [perMonthBefore = "", perMonthAfter = ""] = pricing.perMonth.split("{price}").map((part) => part.trim());
+const plans = PRICE_PLANS.map((plan) => {
+  const monthly = monthlyPrice(plan, locale);
+  const yearly = yearlyPrice(plan, locale);
+  const foundingM = foundingMonthly(plan, locale);
+  const foundingY = foundingYearly(plan, locale);
+  return {
+    id: plan.id,
+    name: pricing.plans[plan.id],
+    clients: fill(pricing.clients, { n: String(plan.clients) }),
+    price: formatPrice(monthly ?? 0, locale),
+    paid: monthly !== null,
+    perYear: yearly === null ? null : fill(pricing.perYear, { price: formatPrice(yearly, locale) }),
+    founding: foundingM === null || foundingY === null ? null : fill(pricing.founding, { price: formatPrice(foundingM, locale), yearly: formatPrice(foundingY, locale) }),
+  };
+});
+---
+<Section id="pricing" rhythm>
+  <SectionHeading title={pricing.title} intro={pricing.intro} />
+  <ul class="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+    {plans.map((p) => (
+      <li class="flex flex-col rounded-2xl border border-surface-2 bg-surface p-6">
+        <h3 class="text-lg font-bold tracking-tight">{p.name}</h3>
+        <p class="mt-1 text-sm text-muted">{p.clients}</p>
+        <p class="mt-6 flex flex-wrap items-baseline gap-x-2">
+          {p.paid && perMonthBefore && <span class="text-muted">{perMonthBefore}</span>}
+          <span class="text-4xl font-extrabold tracking-tight tabular-nums">{p.price}</span>
+          {p.paid && perMonthAfter && <span class="text-muted">{perMonthAfter}</span>}
+        </p>
+        {p.perYear ? <p class="mt-2 text-sm text-muted text-pretty">{p.perYear}</p> : <p class="mt-2 text-sm text-muted text-pretty">{pricing.freeNote}</p>}
+        {p.founding && <div class="mt-auto pt-6"><p class="border-t border-surface-2 pt-4 text-sm font-semibold text-accent-text text-pretty">{p.founding}</p></div>}
+      </li>
+    ))}
+  </ul>
+  <p class="mt-8 text-center text-muted">{pricing.larger.text} <a href="#request" class="font-semibold text-text underline underline-offset-4 hover:text-accent-text">{pricing.larger.link}</a></p>
+</Section>

@@ -7,6 +7,7 @@ import SectionHeading from "../components/SectionHeading.astro";
 import CoachFeatureBlock from "../components/coach/CoachFeatureBlock.astro";
 import WhySwitch from "../components/coach/WhySwitch.astro";
 import ClientColumns from "../components/coach/ClientColumns.astro";
+import PriceTable from "../components/coach/PriceTable.astro";
 import EarlyAccess from "../components/coach/EarlyAccess.astro";
 import Faq from "../components/Faq.astro";
 import ClosingCta from "../components/coach/ClosingCta.astro";
@@ -16,7 +17,7 @@ import { PILOT_SPOTS } from "../content/coach/offer";
 import { faqJsonLd, softwareApplicationJsonLd } from "../lib/seo";
 import type { SiteLocale } from "../i18n/ui";
 // The coach landing page (spec 09, plan 157): hero, how it works (the demo video and 3 steps), why
-// switch, 4 features with crops, the clients' app, the founding offer with the form, FAQ, closing.
+// switch, 4 features with crops, the clients' app, the price table, the founding offer with the form, FAQ, closing.
 // Layout A: one grid (max-w-6xl), every coach screenshot in the same AppFrame at that width,
 // centred section headings, py-section between sections, two bands (why, clients).
 // The page is indexed (the launch gate has passed).
@@ -37,6 +38,7 @@ const spots = coach.early.spots.replace("{n}", String(PILOT_SPOTS ?? ""));
     </div>
   </Section>
   <ClientColumns content={coach.clients} locale={locale} />
+  <PriceTable pricing={coach.pricing} locale={locale} />
   <EarlyAccess early={coach.early} form={coach.form} config={coach.config} spots={spots} locale={locale} />
   <Faq content={coach.faq} locale={locale} wide />
   <ClosingCta content={coach.closing} />

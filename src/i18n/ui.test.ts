@@ -26,6 +26,8 @@ describe("t", () => {
     expect(t("de", "nav.how")).toBe("So funktioniert es");
     expect(t("de", "nav.signIn")).toBe("Anmelden");
     expect(t("de", "nav.requestAccess")).toBe("Zugang anfragen");
+    expect(t("en", "nav.pricing")).toBe("Pricing");
+    expect(t("de", "nav.pricing")).toBe("Preise");
   });
   test("placeholders survive translation", () => {
     for (const [key, value] of Object.entries(en)) {

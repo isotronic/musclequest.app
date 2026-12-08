@@ -13,6 +13,7 @@ const navLinks: NavLink[] = variant === "coach"
   ? [
       { href: "#how", label: t(locale, "nav.how"), section: "how" },
       { href: "#features", label: t(locale, "nav.features"), section: "features" },
+      { href: "#pricing", label: t(locale, "nav.pricing"), section: "pricing" },
       { href: "#faq", label: t(locale, "nav.faq"), section: "faq" },
       { href: `${coachConfig.coachAppUrl}/login`, label: t(locale, "nav.signIn"), external: true },
     ]
@@ -113,7 +114,7 @@ const linkAttrs = (l: (typeof links)[number]) => ({
 
   // On the home and coach pages, highlight the section link while its section is being read.
   import { activeId, navSection } from "../lib/scrollspy";
-  const sections = ["how", "features", "privacy", "more", "clients", "request", "faq", "download"].flatMap((id) => document.getElementById(id) ?? []);
+  const sections = ["how", "features", "privacy", "more", "clients", "pricing", "request", "faq", "download"].flatMap((id) => document.getElementById(id) ?? []);
   if (sections.length) {
     const links = [...document.querySelectorAll<HTMLAnchorElement>("a[data-nav-section]")];
     let current: string | undefined;

@@ -32,6 +32,7 @@ test("navSection maps the home page's sections onto their nav links", () => {
 test("navSection clears the highlight in coach sections without a nav link", () => {
   expect(navSection("how")).toBe("how");
   expect(navSection("features")).toBe("features");
+  expect(navSection("pricing")).toBe("pricing");
   expect(navSection("clients")).toBeUndefined();
   expect(navSection("request")).toBeUndefined();
   expect(navSection("faq")).toBe("faq");
