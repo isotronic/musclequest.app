@@ -5,12 +5,7 @@ export type ScreenshotId =
   | "home"
   | "plan"
   | "workout"
-  | "progression"
   | "stats"
-  | "measurements"
-  | "friends"
-  | "workoutOverview"
-  | "coachPlan"
   | "phoneSharing";
 
 // File name per screenshot, without extension. English captures sit in assets/screenshots/; a capture of the
@@ -19,12 +14,7 @@ const FILES: Record<ScreenshotId, string> = {
   home: "home",
   plan: "plan",
   workout: "workout",
-  progression: "progression",
   stats: "stats",
-  measurements: "measurements",
-  friends: "friend-profile",
-  workoutOverview: "workout-overview",
-  coachPlan: "coach-plan",
   phoneSharing: "phone-sharing",
 };
 

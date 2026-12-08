@@ -140,19 +140,26 @@ Screenshots live in `src/assets/screenshots/` and are wired up by file name in `
 | `home.jpg` | Home | Week band with some days done, today's workout, Your lifts | Home hero, social preview image |
 | `plan.jpg` | Plan editor | Workouts with sets and reps, ideally a superset | Home Plans tile |
 | `workout.jpg` | Set screen | Mid-workout, pre-filled set, rest strip running | Coach page (for your clients 1) |
-| `workout-overview.jpg` | Workout overview | Warm-up section and the exercise list, Start button | Unused since plan 157 (kept for later pages) |
-| `coach-plan.jpg` | Plan overview of a trainer's plan | A trainer block (From your trainer, Week 1 of 4, Managed by your trainer), ideally an open slot | Unused since plan 157 |
-| `progression.jpg` | Exercise details | Performance chart, all-time PR | Unused since plan 157 (the home page shows the PR loop) |
 | `stats.jpg` | Stats | Weekly recap row, Your lifts, recent PRs | Coach page (for your clients 3) |
-| `measurements.jpg` | Body measurements | Latest values and a chart over time | Unused since plan 157 |
-| `friend-profile.jpg` | Friend profile | A friend's shared PRs and activity | Unused since plan 157 |
-| `phone-sharing.png` | Phone: "Sharing with your trainer" settings | What is shared, since when, pause sharing, sync, data deletion request and disconnect | Coach page, for your clients 2 |
+| `phone-sharing.png` | Phone: "Sharing with your trainer" settings | What is shared, since when, pause sharing, sync, data deletion request and disconnect | Coach page (for your clients 2) |
 
-The coach page also reuses `workout.jpg` and `stats.jpg` (for your clients 1 and 3). Its coach app shots are the element crops in `src/assets/screenshots/coach-crops/` (light and dark, looked up by `coachCrop()` in `src/data/screenshots.ts`; see "Capturing the redesign media"): `builder` (hero), `block-weeks`, `session`, `suggestion` and `library` (features 1 to 4).
+`home.jpg`, `plan.jpg`, `workout.jpg` and `stats.jpg` (and their German twins in `de/`) come from the app repo's store screenshot captures (`docs/store-screenshots/src/<lang>/`: `home`, `editor`, `set`, `stats`; December 2026). `phone-sharing.png` was taken on the emulator in the coach app's demo connection and is English only; **it still shows the old demo organisation "Hoffmann Coaching"** (a retake is pending, with the organisation now called "Carter Strength"). The other 2.2 captures (workout overview, trainer plan, exercise details, measurements, friend profile) are no longer used by any page and were removed after plan 157; take them again from the store screenshot tool when a page needs one, and add the id to `src/data/screenshots.ts`.
 
-The 2.2 captures (December 2026) come from the app repo's store screenshot captures (`docs/store-screenshots/src/<lang>/`): `home`, `editor` (plan), `set` (workout), `warmup` (workout-overview), `chart` (progression), `stats`, `friend` (friend-profile) and `coach` (coach-plan); `measurements.jpg` was captured the same way on the same demo data.
+### Redesign media (plan 157)
 
-Optional extra for later: plate calculator, the lock-screen workout.
+How each asset was made is under "Capturing the redesign media" below; the scripts are in `scripts/capture/`.
+
+| Asset | Where | What | How |
+|---|---|---|---|
+| Phone loops `log-set`, `pr-chart` | `public/media/` and `public/media/de/` (`.webm` and `.mp4`, under 800 KB, 6 to 10 s) | Logging a set, and a PR with its chart: home page features 1 and 2 | Emulator screen recording, `phone-media.sh loop-log` / `loop-pr`, then `phone-media.sh encode` |
+| Loop posters | `src/assets/media/` and `de/` (`log-set-poster.jpg`, `pr-chart-poster.jpg`) | The still shown without JavaScript, under reduced motion and before play | Written by the same `encode` step |
+| Recap image | `src/assets/media/recap-share.webp` and `de/` | The app's weekly recap share card, in the closing card on the home page | Screenshot of the app's recap share screen (`recap-share-<lang>.png`), encoded by `phone-media.sh encode` |
+| Coach crops | `src/assets/screenshots/coach-crops/<name>.<light or dark>.png` (2x), `<name>.full.<light or dark>.webp` (1440 by 900, lightbox) | `builder` (hero), `block-weeks`, `session`, `suggestion`, `library`: the coach app's own elements; light and dark follow the page theme; English only | `node scripts/capture/coach-crops.mjs` (Playwright `locator.screenshot()` against the local stack's demo organisation); the numbered callouts are HTML over the image, not baked in |
+| Coach video | `public/media/coach-demo.mp4`, `.webm`, `coach-demo.en.vtt` (about 48 s, silent, captions burnt in and as VTT) | Target set in the coach app, the client's phone logs it, the session comes back | `coach-video.mjs` (browser parts) plus `phone-media.sh rec` (emulator parts) joined by `coach-video-cut.sh` |
+| Coach video poster | `src/assets/media/coach-demo-poster.jpg` | First frame of the walkthrough | From the cut's work folder |
+| Photo band | `src/assets/photos/barbell-pull.jpg` (2400 by 1600) | The photo behind "Made for the gym floor" | "Person holding black barbell" by Victor Freitas, https://unsplash.com/photos/person-holding-black-barbell-nA0UDNDbxys, Unsplash License (free for commercial use, no attribution required, credited here anyway); no face visible. Details under "Home page media" |
+| Founder photo | `src/assets/photos/joseph.jpg` | Joseph Bouqdib, beside the founding-trainer offer on the coach page | Supplied by the owner (857 px square original), cropped and re-encoded |
+| Social previews | `public/og-image.png`, `public/og-coach.png` (1200 by 630) | Home: `home.jpg` on the brand background; coach: `coach-crops/builder.light.png` | Headless Chrome on `scripts/og/og-image.html` and `og-coach.html` (commands below) |
 
 After replacing `home.jpg`, regenerate the social preview image:
 
