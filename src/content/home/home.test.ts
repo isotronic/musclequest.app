@@ -2,6 +2,7 @@ import { describe, expect, test } from "vitest";
 import { home as en } from "./en";
 import { home as de } from "./de";
 import { t } from "../../i18n/ui";
+import { allPlans } from "../../lib/plans";
 
 // The German home page must keep the English structure: same anchors, loops, tiles and list lengths.
 describe("German home content", () => {
@@ -89,5 +90,10 @@ describe("home content", () => {
     const backups = (c: typeof en) => c.faq.items.find((i) => /backups|Sicherungen/.test(i.question))!.answer;
     expect(backups(en)).toContain("more than 30 days old and you have trained since");
     expect(backups(de)).toContain("älter als 30 Tage ist und du seitdem trainiert hast");
+  });
+  test("the plans tile counts the plans the site has", () => {
+    const n = allPlans().length;
+    expect(en.more.tiles.find((x) => x.id === "plans")!.cta).toContain(`${n} plans`);
+    expect(de.more.tiles.find((x) => x.id === "plans")!.cta).toContain(`${n} Pläne`);
   });
 });

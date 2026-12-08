@@ -31,7 +31,7 @@ const tocItems = releases.map((r) => ({ id: r.version, title: `${r.version} · $
       <aside class="hidden lg:block">
         <Toc label={t(locale, "changelog.contents")} items={tocItems} />
       </aside>
-      <div class="max-w-3xl">
+      <div class="min-w-0 max-w-3xl [overflow-wrap:anywhere]">
       {/* Inside the grid, after the sidebar: Astro emits Toc's script with its first instance, which
            must not be the one inside <noscript> (it would never run). */}
       <noscript>

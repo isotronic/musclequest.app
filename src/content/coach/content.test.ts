@@ -109,6 +109,11 @@ describe("coach content", () => {
     expect(cost.answer).toContain("The paid plans and their prices are in the price table above.");
     expect(deCost.answer).toContain("Gründungspreis");
     expect(deCost.answer).toContain("Die kostenpflichtigen Tarife und ihre Preise stehen in der Preistabelle oben.");
+    // The table shows the prices and the free plan, so the answer no longer says they arrive by email (review).
+    expect(cost.answer).not.toContain("Prices, the launch date and what the free plan includes");
+    expect(deCost.answer).not.toContain("Preise, Starttermin und der Umfang des kostenlosen Tarifs");
+    expect(cost.answer).toContain("The launch date reaches you by email at least 30 days before launch");
+    expect(deCost.answer).toContain("Den Starttermin erfahren Sie per E-Mail mindestens 30 Tage vor dem Start");
     for (const [content, costAnswer] of [[en, cost.answer], [de, deCost.answer]] as const) {
       const pricingStrings = [content.pricing.title, content.pricing.intro, ...Object.values(content.pricing.plans), content.pricing.clients, content.pricing.perMonth, content.pricing.perYear, content.pricing.founding, content.pricing.freeNote, content.pricing.larger.text, content.pricing.larger.link];
       const offerish = [content.hero.offer, content.early.offer, content.early.offerNote, ...content.faq.items.map((i) => i.answer)];

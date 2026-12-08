@@ -5,17 +5,19 @@
 // one tile that should stand out).
 // Slots: default (the text under the heading), "media" (an optional screenshot or picture,
 // placed under the text and allowed to bleed off the tile's bottom edge).
-// `href` makes the heading a link whose hit area covers the whole tile.
+// `href` makes the heading a link whose hit area covers the whole tile; `linkLabel` names that link
+// when the tile shows a visible call to action beside the title.
 interface Props {
   title: string;
   size?: "small" | "wide" | "tall" | "large";
   tone?: "bg" | "surface" | "warm";
   headingLevel?: 2 | 3 | 4;
   href?: string;
+  linkLabel?: string;
   id?: string;
   class?: string;
 }
-const { title, size = "small", tone = "surface", headingLevel = 3, href, id, class: cls = "" } = Astro.props;
+const { title, size = "small", tone = "surface", headingLevel = 3, href, linkLabel, id, class: cls = "" } = Astro.props;
 const Heading = `h${headingLevel}` as "h2" | "h3" | "h4";
 const span = {
   small: "",
@@ -28,7 +30,7 @@ const hasMedia = Astro.slots.has("media");
 ---
 <li id={id} data-band={tone === "warm" ? "warm" : undefined}
   class:list={[
-    "relative flex flex-col overflow-hidden rounded-3xl border p-6 text-text sm:p-8",
+    "relative flex min-w-0 flex-col overflow-hidden rounded-3xl border p-6 text-text hyphens-auto [overflow-wrap:anywhere] sm:p-8",
     tone === "surface" && "border-surface-2/70 bg-surface",
     tone === "bg" && "border-surface-2/70 bg-bg",
     tone === "warm" && "border-transparent bg-bg",
@@ -36,7 +38,7 @@ const hasMedia = Astro.slots.has("media");
     cls,
   ]}>
   <Heading class:list={["font-bold tracking-tight text-balance", big ? "text-2xl md:text-3xl" : "text-lg"]}>
-    {href ? <a href={href} class="after:absolute after:inset-0 after:rounded-3xl hover:text-accent-text">{title}</a> : title}
+    {href ? <a href={href} aria-label={linkLabel} class="after:absolute after:inset-0 after:rounded-3xl hover:text-accent-text">{title}</a> : title}
   </Heading>
   <div class:list={["mt-2 max-w-prose text-pretty text-muted", big ? "text-base md:text-lg" : "text-sm"]}><slot /></div>
   {hasMedia && <div class="-mb-6 mt-6 flex flex-1 items-end justify-center sm:-mb-8"><slot name="media" /></div>}
