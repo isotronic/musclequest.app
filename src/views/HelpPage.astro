@@ -26,11 +26,6 @@ const tocGroups = groups.map((g) => ({ id: g.id, title: g.title, items: g.sectio
 >
   <div class="mx-auto max-w-[74rem] px-4 py-14 sm:max-w-[75rem] sm:px-6 md:py-20">
     <SectionHeading as="h1" align="left" title={t(locale, "help.title")} intro={t(locale, "help.intro")} />
-    <noscript>
-      <div class="mb-8 lg:hidden">
-        <Toc label={t(locale, "help.contents")} groups={tocGroups} embedded />
-      </div>
-    </noscript>
     <div class="grid gap-10 lg:grid-cols-[15rem_1fr]">
       <aside class="hidden lg:block">
         <Toc
@@ -39,6 +34,13 @@ const tocGroups = groups.map((g) => ({ id: g.id, title: g.title, items: g.sectio
         />
       </aside>
       <div>
+      {/* Inside the grid, after the sidebar: Astro emits Toc's script with its first instance, which
+           must not be the one inside <noscript> (it would never run). */}
+      <noscript>
+        <div class="mb-8 lg:hidden">
+          <Toc label={t(locale, "help.contents")} groups={tocGroups} embedded />
+        </div>
+      </noscript>
         <div class="mb-8 grid gap-3 sm:grid-cols-2">
           <label class="block lg:hidden" hidden data-toc-jump>
             <span class="mb-1 block text-sm text-muted">{t(locale, "help.jumpTo")}</span>

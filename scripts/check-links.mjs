@@ -38,7 +38,9 @@ const check = (from, href) => {
 for (const [from, { html }] of pages) {
   for (const [, href] of html.matchAll(/\shref="([^"]+)"/g)) {
     if (/^[a-z][a-z\d+.-]*:/i.test(href) || href.startsWith("//")) continue; // external or non-page scheme
-    if (href.startsWith("/") && !href.startsWith("//") && !href.startsWith("/_astro/") && !/\.\w+$/.test(href.split("#")[0]) && !href.split("#")[0].endsWith("/") && href.split("#")[0] !== "") {
+    // The path alone: a query (`/coach/?src=home`) or hash comes after the slash.
+    const path = href.split("#")[0].split("?")[0];
+    if (href.startsWith("/") && !href.startsWith("//") && !href.startsWith("/_astro/") && !/\.\w+$/.test(path) && !path.endsWith("/") && path !== "") {
       errors.push(`${from}: internal link without trailing slash ${href}`);
     }
     check(from, href);

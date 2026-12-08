@@ -13,7 +13,7 @@ const columns = wide ? [content.items.slice(0, half), content.items.slice(half)]
 ---
 <Section id="faq" rhythm={wide}>
   <SectionHeading title={content.title} />
-  <div class:list={wide ? "grid gap-x-12 lg:grid-cols-2" : "mx-auto max-w-3xl"}>
+  <div class:list={[wide ? "grid grid-cols-1 gap-x-12 lg:grid-cols-2" : "mx-auto max-w-3xl", "break-words hyphens-auto"]}>
     {columns.map((items) => (
       <div class="divide-y divide-surface-2 border-y border-surface-2 [&+&]:border-t-0 lg:[&+&]:border-t">
         {items.map((i) => (
