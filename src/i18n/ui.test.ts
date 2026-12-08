@@ -31,6 +31,12 @@ describe("t", () => {
     expect(t("en", "nav.getAppShort")).toBe("Get the app");
     expect(t("de", "nav.getAppShort")).toBe("App holen");
   });
+  test("plan pages say what the button does and where the plan is in the app (UI-P1)", () => {
+    expect(t("en", "plans.get.cta")).toBe("Get the free app to run this plan");
+    expect(t("de", "plans.get.cta")).toBe("Hol dir die kostenlose App für diesen Plan");
+    expect(t("en", "plans.get.path")).toBe("In the app: Plans, Premade plans, {name}.");
+    expect(t("de", "plans.get.path")).toBe("In der App: Pläne, Vorgefertigte Pläne, {name}.");
+  });
   test("placeholders survive translation", () => {
     for (const [key, value] of Object.entries(en)) {
       const placeholders = value.match(/\{\w+\}/g) ?? [];

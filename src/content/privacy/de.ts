@@ -444,7 +444,7 @@ export const privacy: PrivacyContent = {
         },
         {
           kind: "p",
-          html: `Weitere Informationen finden Sie in den Datenschutzerklärungen von ${ext("https://supabase.com/privacy", "Supabase")}, ${ext("https://www.cloudflare.com/privacypolicy/", "Cloudflare")}, ${ext("https://resend.com/legal/privacy-policy", "Resend")}, ${ext("https://docs.bugsnag.com/platforms/android/playstore-privacy/", "Bugsnag")}, ${ext("https://expo.dev/privacy", "Expo")}, ${ext("https://formspree.io/legal/privacy-policy/", "Formspree")}, ${ext("https://fider.io/privacy", "Fider")}, ${ext("https://policies.google.com/privacy", "Google")} und ${ext("https://www.apple.com/legal/privacy/", "Apple")}.`,
+          html: `Weitere Informationen finden Sie in den Datenschutzerklärungen von ${ext("https://supabase.com/privacy", "Supabase")}, ${ext("https://www.cloudflare.com/privacypolicy/", "Cloudflare")}, ${ext("https://resend.com/legal/privacy-policy", "Resend")}, ${ext("https://docs.bugsnag.com/platforms/android/playstore-privacy/", "Bugsnag")}, ${ext("https://expo.dev/privacy", "Expo")}, ${ext("https://formspree.io/legal/privacy-policy/", "Formspree")}, ${ext("https://www.fider.io/legal/privacy", "Fider")}, ${ext("https://policies.google.com/privacy", "Google")} und ${ext("https://www.apple.com/legal/privacy/", "Apple")}.`,
         },
         { kind: "h3", id: "firebase", html: "Versionen vor 2.0 (Google Firebase)" },
         {
@@ -507,7 +507,7 @@ export const privacy: PrivacyContent = {
         },
         {
           kind: "p",
-          html: `<strong>Beschwerden.</strong> Sie können sich bei einer Datenschutz-Aufsichtsbehörde beschweren. Für uns zuständig ist das britische Information Commissioner's Office (ICO), ${ext("https://ico.org.uk/make-a-complaint/", "ico.org.uk/make-a-complaint")}. Wenn Sie in der Europäischen Union leben, können Sie sich auch bei der Datenschutzbehörde an Ihrem Wohnort beschweren (${ext("https://www.edpb.europa.eu/about-edpb/about-edpb/members_en", "Liste der EU-Behörden")}). Wir freuen uns, wenn Sie sich zuerst an uns wenden, damit wir versuchen können, die Sache zu klären.`,
+          html: `<strong>Beschwerden.</strong> Sie können sich bei einer Datenschutz-Aufsichtsbehörde beschweren. Für uns zuständig ist das britische Information Commissioner's Office (ICO), ${ext("https://ico.org.uk/make-a-complaint/", "ico.org.uk/make-a-complaint")}. Wenn Sie in der Europäischen Union leben, können Sie sich auch bei der Datenschutzbehörde an Ihrem Wohnort beschweren (${ext("https://www.edpb.europa.eu/about-edpb/our-members_en", "Liste der EU-Behörden")}). Wir freuen uns, wenn Sie sich zuerst an uns wenden, damit wir versuchen können, die Sache zu klären.`,
         },
       ],
     },
