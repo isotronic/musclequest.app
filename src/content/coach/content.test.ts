@@ -93,7 +93,14 @@ describe("coach content", () => {
   });
 
   test("the founding offer (D4): the agreed sentences, no price, the pilot spots from one constant", () => {
-    expect(en.hero.offer).toBe("Free until launch. Pilot trainers then keep 50% off for life.");
+    expect(en.hero.offer).toBe("Free until launch. Pilot trainers then lock in a founding price of half the launch price, which never goes up while they stay subscribed.");
+    for (const content of [en, de]) {
+      for (const text of [content.hero.offer, content.early.offer, content.early.offerNote, ...content.faq.items.map((i) => i.answer)]) expect(text).not.toMatch(/for life|lebenslang|dauerhaft 50/);
+    }
+    const cost = en.faq.items.find((i) => i.question.startsWith("What will it cost"))!;
+    expect(cost.link?.href).toBe("https://coach.musclequest.app/legal");
+    expect(cost.answer).toContain("ends if the subscription ends");
+    expect(de.faq.items.find((i) => i.question.startsWith("Was kostet"))!.answer).toContain("Gründungspreis");
     expect(en.early.offer).toBe(en.hero.offer);
     expect(de.early.offer).toBe(de.hero.offer);
     for (const content of [en, de]) {
@@ -123,10 +130,10 @@ describe("coach content", () => {
     expect(en.early.founder.promise).toBe("I set up every pilot account myself.");
   });
 
-  test("the GDPR answer links the coach app's public legal page", () => {
+  test("the GDPR and cost answers link the coach app's public legal page", () => {
     for (const content of [en, de]) {
       const links = content.faq.items.flatMap((i) => (i.link ? [i.link.href] : []));
-      expect(links).toEqual(["https://coach.musclequest.app/legal"]);
+      expect(links).toEqual(Array(2).fill("https://coach.musclequest.app/legal"));
     }
   });
 

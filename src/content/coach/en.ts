@@ -15,7 +15,7 @@ export const coach: CoachContent = {
     lede: "Your clients train in the free MuscleQuest app. You coach from the browser: build plans, follow every workout they log, adjust as you go.",
     primary: "Request early access",
     secondary: "See how it works",
-    offer: "Free until launch. Pilot trainers then keep 50% off for life.",
+    offer: "Free until launch. Pilot trainers then lock in a founding price of half the launch price, which never goes up while they stay subscribed.",
     platformNote: "Clients train on Android today. iOS is next.",
     appLinkText: "Looking for the workout tracker? It's here.",
     screenshotAlt: "The plan builder in MuscleQuest Coach: tabs for the Upper, Lower, Full body and Mobility workouts, and the Upper workout with a warm-up, a bench press at 3 sets of 6 to 8 at 102.5 kg, a row, a shoulder press and a curl and triceps pushdown superset",
@@ -120,8 +120,8 @@ export const coach: CoachContent = {
   },
   early: {
     title: "Founding trainers",
-    offer: "Free until launch. Pilot trainers then keep 50% off for life.",
-    offerNote: "After launch, every trainer can coach up to 5 clients free. The details are announced before launch. You hear the price at least 30 days before anything is charged, and nothing switches to a paid plan by itself.",
+    offer: "Free until launch. Pilot trainers then lock in a founding price of half the launch price, which never goes up while they stay subscribed.",
+    offerNote: "After launch, every trainer can coach up to 5 clients free. Prices and what the free plan includes are announced at least 30 days before launch, and nothing switches to a paid plan by itself.",
     spots: "{n} pilot spots",
     bullets: ["Personal setup: a 20-minute call to build your first template together", "A direct line to the developer", "Your feedback shapes the roadmap"],
     founder: {
@@ -191,7 +191,7 @@ export const coach: CoachContent = {
       { question: "Can I add my logo?", answer: "Not yet. Your own logo is planned for a later update." },
       { question: "Can clients message me?", answer: "Not yet. Messages between you and your clients are planned for a later update. Clients can already leave a note on a session or on a single set, and you see it in their history." },
       { question: "What happens when a client stops working with me?", answer: "You choose per organisation whether their trainer plans stay on their phone as their own plans or are removed. Their training history always stays with them. Your record of the coaching stays with you." },
-      { question: "What will it cost after the pilot?", answer: "Nothing until the general launch. After launch, every trainer can coach up to 5 clients free, and pilot trainers keep 50% off paid plans for life. The details are announced before launch, you hear the price at least 30 days before anything is charged, and nothing switches to a paid plan by itself." },
+      { question: "What will it cost after the pilot?", answer: "Nothing until the general launch. Prices, the launch date and what the free plan includes reach you by email at least 30 days before launch, and nothing switches to a paid plan by itself. After launch every trainer can coach up to 5 clients free. Pilot trainers lock in a founding price of half the launch price of the paid plan they first choose, and it never goes up while the paid subscription continues without a break. If you move to another paid plan, you pay half that plan\'s price on the day you move, fixed the same way. The founding price ends if the subscription ends.", link: { label: "Read the pilot terms.", href: "https://coach.musclequest.app/legal" } },
       { question: "How do I get access?", answer: "Fill in the form. Joseph sets up your organisation himself, emails you within two days and books a 20-minute call to build your first template with you." },
     ],
   },
