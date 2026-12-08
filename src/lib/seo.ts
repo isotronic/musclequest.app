@@ -1,3 +1,5 @@
+import { proof, showsRatingAndInstalls, type Proof } from "../data/proof";
+
 export const SITE_URL = "https://musclequest.app";
 export const PLAY_PACKAGE = "com.isotronic.musclequest";
 export const SUPPORT_EMAIL = "support@musclequest.app";
@@ -33,7 +35,9 @@ export function organizationJsonLd(): object {
   };
 }
 
-export function mobileAppJsonLd(): object {
+export function mobileAppJsonLd(p: Pick<Proof, "rating" | "installs" | "ratingCount"> = proof): object {
+  // Only when the proof passes its thresholds AND a rating count exists (Google requires ratingCount or reviewCount).
+  const rated = showsRatingAndInstalls(p) && p.ratingCount !== null && p.ratingCount > 0;
   return {
     "@context": "https://schema.org",
     "@type": "MobileApplication",
@@ -45,6 +49,7 @@ export function mobileAppJsonLd(): object {
     image: absoluteUrl("/og-image.png"),
     offers: { "@type": "Offer", price: "0", priceCurrency: "GBP" },
     author: AUTHOR,
+    ...(rated ? { aggregateRating: { "@type": "AggregateRating", ratingValue: p.rating, ratingCount: p.ratingCount, bestRating: 5, worstRating: 1 } } : {}),
   };
 }
 

@@ -18,6 +18,8 @@ export type Proof = {
   rating: number | null;
   /** The Play Console's install count, or null when unknown. */
   installs: number | null;
+  /** How many ratings the rating rests on (Google requires a count for `aggregateRating`), or null. */
+  ratingCount: number | null;
   quotes: ProofQuote[];
   /** The day the numbers were read, YYYY-MM-DD. */
   asOf: string;
@@ -26,6 +28,7 @@ export type Proof = {
 export const proof: Proof = {
   rating: null,
   installs: null,
+  ratingCount: null,
   quotes: [],
   asOf: "2026-12-07",
 };

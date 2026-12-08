@@ -4,8 +4,8 @@ import type { HomeContent } from "./types";
 // FAQ link hrefs are English paths; the Faq component prefixes them.
 export const home: HomeContent = {
   meta: {
-    title: "MuscleQuest: kostenloser Trainingstracker und -planer für Android",
-    description: "Kostenloser Trainingstracker für Android. Trainings planen, Sätze erfassen, Bestleistungen und Fortschritt verfolgen. Funktioniert offline, ohne Werbung, ohne Konto.",
+    title: "MuscleQuest: kostenloser Trainingstracker für Android",
+    description: "Kostenloser Trainingstracker für Android: Trainings planen, Sätze erfassen, Fortschritt verfolgen. Funktioniert offline, ohne Werbung, ohne Konto.",
   },
   hero: {
     titleLead: "Der Trainings\u00ADtracker, der wirklich kostenlos ist.",

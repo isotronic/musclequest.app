@@ -8,7 +8,7 @@ import type { CoachContent } from "./types";
 export const coach: CoachContent = {
   meta: {
     title: "MuscleQuest Coach: Klienten planen, begleiten, steigern",
-    description: "Eine Web-App für Personal Trainer und Online-Coaches. Sie bauen Pläne im Browser, Ihre Klienten trainieren mit der kostenlosen MuscleQuest-App, und Sie sehen jeden Satz, den sie loggen.",
+    description: "Web-App für Personal Trainer und Online-Coaches: Pläne im Browser bauen, Klienten trainieren mit der kostenlosen App, Sie sehen jeden geloggten Satz.",
   },
   hero: {
     eyebrow: "Für Personal Trainer und Online-Coaches",
