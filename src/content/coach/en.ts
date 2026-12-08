@@ -183,7 +183,7 @@ export const coach: CoachContent = {
       { question: "Where is the data stored?", answer: "Training data lives on your client's phone. What they share with you is stored in the EU (Supabase, Ireland) and shown to you in the browser. Exercise animations come from Cloudflare." },
       {
         question: "Is it GDPR-compliant? Do you sign a data processing agreement?",
-        answer: "Yes. You are the controller of your clients' data, and MuscleQuest processes it for you under a data processing agreement. It is part of the pilot terms you accept at your first sign-in. Shared data is stored in the EU, and your clients choose what they share.",
+        answer: "You are the controller of your clients' data, and MuscleQuest acts as your processor under a data processing agreement (DPA). The DPA is part of the pilot terms you accept at your first sign-in. Shared data is stored in the EU, and your clients choose what they share.",
         link: { label: "Read the DPA and the pilot terms.", href: "https://coach.musclequest.app/legal" },
       },
       { question: "Can I bring my existing plans?", answer: "You rebuild them in the builder for now, once, as templates. There is no spreadsheet import yet." },

@@ -17,7 +17,7 @@ import { faqJsonLd, softwareApplicationJsonLd } from "../lib/seo";
 import type { SiteLocale } from "../i18n/ui";
 // The coach landing page (spec 09, plan 157): hero, how it works (the demo video and 3 steps), why
 // switch, 4 features with crops, the clients' app, the founding offer with the form, FAQ, closing.
-// `noindex` stays on until the launch gate in the README.
+// The page is indexed (the launch gate has passed).
 interface Props { locale: SiteLocale }
 const { locale } = Astro.props;
 const coach = coachContent(locale);

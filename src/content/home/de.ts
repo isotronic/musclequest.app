@@ -14,7 +14,7 @@ export const home: HomeContent = {
     screenshotAlt: "MuscleQuest-Startseite: drei von vier Trainingstagen in dieser Woche erledigt, das heutige Training Unterkörper 2 mit Start-Button und Deine Lifts mit ihren Steigerungen",
   },
   coachBand: {
-    lead: "Du coachst Kunden?",
+    lead: "Du coachst Klienten?",
     text: "Mit MuscleQuest Coach landen deine Pläne in dieser App.",
     link: { label: "MuscleQuest Coach ansehen", href: "/coach/" },
   },

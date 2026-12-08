@@ -29,7 +29,7 @@ const tocItems = releases.map((r) => ({ id: r.version, title: `${r.version} · $
     <SectionHeading as="h1" align="left" title={t(locale, "changelog.title")} intro={t(locale, "changelog.intro")} />
     <noscript>
       <div class="mb-8 lg:hidden">
-        <Toc label={t(locale, "changelog.contents")} items={tocItems} />
+        <Toc label={t(locale, "changelog.contents")} items={tocItems} embedded />
       </div>
     </noscript>
     <div class="grid gap-10 lg:grid-cols-[15rem_1fr]">

@@ -28,7 +28,7 @@ const tocGroups = groups.map((g) => ({ id: g.id, title: g.title, items: g.sectio
     <SectionHeading as="h1" align="left" title={t(locale, "help.title")} intro={t(locale, "help.intro")} />
     <noscript>
       <div class="mb-8 lg:hidden">
-        <Toc label={t(locale, "help.contents")} groups={tocGroups} />
+        <Toc label={t(locale, "help.contents")} groups={tocGroups} embedded />
       </div>
     </noscript>
     <div class="grid gap-10 lg:grid-cols-[15rem_1fr]">

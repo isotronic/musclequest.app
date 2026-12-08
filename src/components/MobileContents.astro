@@ -28,7 +28,7 @@ const { label, groups, items, closeLabel, topLabel } = Astro.props;
       class="rounded-lg px-3 py-2 text-sm text-muted hover:text-accent-text"
     >{closeLabel}</button>
   </div>
-  <Toc label={label} groups={groups} items={items} />
+  <Toc label={label} groups={groups} items={items} embedded />
 </dialog>
 
 <div class="pointer-events-none sticky bottom-4 z-30 mt-8 flex items-center justify-between md:hidden">

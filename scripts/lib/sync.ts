@@ -26,7 +26,7 @@ function read(path: string): string {
   return readFileSync(path, "utf8");
 }
 
-export function buildContent(appDir: string): { help: HelpJson; changelog: ChangelogJson; plans: PlansJson; germanNameMisses: number[]; missing: Record<Locale, number> } {
+export function buildContent(appDir: string, existingSlugs: ReadonlyMap<number, string> = new Map()): { help: HelpJson; changelog: ChangelogJson; plans: PlansJson; germanNameMisses: number[]; missing: Record<Locale, number> } {
   if (!existsSync(appDir)) throw new SyncError(`App repo not found at ${appDir} (set --app-dir or MUSCLEQUEST_APP_DIR)`);
 
   const catalogs = Object.fromEntries(
@@ -75,7 +75,7 @@ export function buildContent(appDir: string): { help: HelpJson; changelog: Chang
       .filter((r) => r.entries.length > 0),
   };
 
-  const { plans, germanNameMisses } = buildPlans(appDir, localize);
+  const { plans, germanNameMisses } = buildPlans(appDir, localize, existingSlugs);
 
   return { help, changelog, plans, germanNameMisses, missing };
 }
@@ -159,7 +159,7 @@ function planExercise(
 // The premade plans the app offers: the files utils/loadPremadePlans.ts bundles, with the facts of
 // constants/premadePlanMeta.ts and the names of constants/premadeNames.ts (English and German through the catalogue).
 // Ordered as the app's Premade plans screen does: level, then days a week, then app id.
-function buildPlans(appDir: string, localize: (source: string) => Localized): { plans: PlansJson; germanNameMisses: number[] } {
+function buildPlans(appDir: string, localize: (source: string) => Localized, existingSlugs: ReadonlyMap<number, string>): { plans: PlansJson; germanNameMisses: number[] } {
   const loader = read(join(appDir, "utils", "loadPremadePlans.ts"));
   const meta = extractPlanMeta(read(join(appDir, "constants", "premadePlanMeta.ts")), "constants/premadePlanMeta.ts");
   const namesSource = read(join(appDir, "constants", "premadeNames.ts"));
@@ -204,7 +204,8 @@ function buildPlans(appDir: string, localize: (source: string) => Localized): { 
         });
       plans.push({
         appPlanId: p.app_plan_id,
-        slug: slugify(p.name),
+        // A plan already on the site keeps its slug, so renaming it in the app never moves its URL.
+        slug: existingSlugs.get(p.app_plan_id) ?? slugify(p.name),
         name: both(planName),
         level: m.level as PlanLevel,
         goal: m.goal as PlanGoal,

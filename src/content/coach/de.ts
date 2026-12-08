@@ -185,7 +185,7 @@ export const coach: CoachContent = {
       { question: "Wo werden die Daten gespeichert?", answer: "Die Trainingsdaten liegen auf dem Handy Ihres Klienten. Was er mit Ihnen teilt, wird in der EU gespeichert (Supabase, Irland) und Ihnen im Browser angezeigt. Die Übungsanimationen kommen von Cloudflare." },
       {
         question: "Ist es DSGVO-konform? Gibt es einen Auftragsverarbeitungsvertrag (AVV)?",
-        answer: "Ja. Sie sind Verantwortlicher für die Daten Ihrer Klienten, und MuscleQuest verarbeitet sie in Ihrem Auftrag nach einem Auftragsverarbeitungsvertrag. Er ist Teil der Pilotbedingungen, die Sie bei der ersten Anmeldung annehmen. Geteilte Daten werden in der EU gespeichert, und Ihre Klienten wählen, was sie teilen.",
+        answer: "Sie sind Verantwortlicher für die Daten Ihrer Klienten, und MuscleQuest ist Ihr Auftragsverarbeiter nach einem Auftragsverarbeitungsvertrag (AVV). Er ist Teil der Pilotbedingungen, die Sie bei der ersten Anmeldung annehmen. Geteilte Daten werden in der EU gespeichert, und Ihre Klienten wählen, was sie teilen.",
         link: { label: "AVV und Pilotbedingungen lesen (auf Englisch).", href: "https://coach.musclequest.app/legal" },
       },
       { question: "Kann ich meine bestehenden Pläne mitbringen?", answer: "Vorerst bauen Sie sie einmal im Builder als Vorlagen nach. Einen Import aus Tabellen gibt es noch nicht." },

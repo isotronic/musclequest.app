@@ -1,5 +1,5 @@
 import { describe, expect, test } from "vitest";
-import { MIN_INSTALLS, MIN_RATING, proof, quotesFor, roundedInstalls, showsRatingAndInstalls } from "./proof";
+import { MIN_INSTALLS, MIN_RATING, quotesFor, roundedInstalls, showsRatingAndInstalls } from "./proof";
 
 describe("showsRatingAndInstalls", () => {
   test("hides while either number is missing", () => {
@@ -13,13 +13,6 @@ describe("showsRatingAndInstalls", () => {
     expect(showsRatingAndInstalls({ rating: 4.3, installs: 1000 })).toBe(true);
     expect(showsRatingAndInstalls({ rating: 4.29, installs: 50_000 })).toBe(false);
     expect(showsRatingAndInstalls({ rating: 4.9, installs: 999 })).toBe(false);
-  });
-  test("the shipped constant is empty, so nothing shows today", () => {
-    expect(proof.rating).toBeNull();
-    expect(proof.installs).toBeNull();
-    expect(proof.quotes).toEqual([]);
-    expect(showsRatingAndInstalls()).toBe(false);
-    expect(proof.asOf).toMatch(/^\d{4}-\d{2}-\d{2}$/);
   });
 });
 

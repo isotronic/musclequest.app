@@ -160,6 +160,11 @@ describe("premade plans", () => {
     expect(() => buildContent(dir)).toThrow(/Workout Z/);
   });
 
+  test("a plan already on the site keeps its slug when the app renames it", () => {
+    const { plans } = buildContent(FIXTURE, new Map([[9, "five-by-five-old-name"]])).plans;
+    expect(plans.map((p) => p.slug)).toEqual(["five-by-five-old-name", "4-day-upper-lower-split"]);
+  });
+
   test("writes plans.json", () => {
     const out = tempDir();
     writeContent(out, buildContent(FIXTURE));

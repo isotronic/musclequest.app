@@ -22,7 +22,7 @@ function indexablePages(): Page[] {
   return htmlFiles(DIST)
     .map((file) => ({ rel: relative(DIST, file), html: readFileSync(file, "utf8") }))
     .filter(({ html }) => !/<meta[^>]+name="robots"[^>]+noindex/i.test(html))
-    // Redirect stubs and the 404 pages are not indexable pages.
+    // The 404 pages are not indexable pages.
     .filter(({ rel }) => !/(^|\/)404(\/index)?\.html$/.test(rel))
     .map(({ rel, html }) => ({
       rel,
