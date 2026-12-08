@@ -10,7 +10,8 @@ export const home: HomeContent = {
   hero: {
     titleLead: "Der Trainings\u00ADtracker, der wirklich kostenlos ist.",
     titleAccent: "Ohne Werbung. Ohne Abo. Ohne Konto.",
-    lede: "Der kostenlose Trainingstracker, der dein Training auf deinem Handy lässt, nicht in irgendeiner Cloud.",
+    lede: "Dein Training bleibt auf deinem Handy und läuft offline in jedem Studio, mit allen Funktionen kostenlos.",
+    platformNote: "Heute für Android. iPhone ist geplant.",
     screenshotAlt: "MuscleQuest-Startseite: drei von vier Trainingstagen in dieser Woche erledigt, das heutige Training Unterkörper 2 mit Start-Button und Deine Lifts mit ihren Steigerungen",
   },
   coachBand: {
@@ -32,8 +33,8 @@ export const home: HomeContent = {
       {
         id: "progression",
         title: "Wissen, wann mehr Gewicht drin ist",
-        text: "Sag MuscleQuest, wie sich jede Übung angefühlt hat, und die App schlägt vor, wann du Gewicht, Wiederholungen oder Sätze erhöhen kannst und wann du besser kürzertrittst. Ohne dein OK ändert sich nichts.",
-        bullets: ["Ein PR-Abzeichen, sobald du deine Bestleistung schlägst", "Dein geschätztes Maximalgewicht für eine Wiederholung (1RM) als Diagramm für jede Übung", "Ein sanfter Wiedereinstieg nach einer Pause und Deload-Wochen, in denen die Vorschläge pausieren"],
+        text: "Schalte Gewichtsvorschläge ein und sag MuscleQuest, wie sich jede Übung angefühlt hat: Die App schlägt vor, wann du Gewicht oder Wiederholungen erhöhen kannst und wann du besser kürzertrittst. Ohne dein OK ändert sich nichts.",
+        bullets: ["Ein PR-Abzeichen, sobald du deine Bestleistung schlägst", "Dein geschätztes Maximalgewicht (1RM) als Kurve für jede Hantelübung", "Ein sanfter Wiedereinstieg nach einer Pause und Deload-Wochen, in denen die Vorschläge pausieren"],
         loop: "pr-chart",
         loopText: "Bankdrücken Satz 2, 102,5 kg × 8, bekommt ein PR-Abzeichen. Dann der beste PR aller Zeiten und das Diagramm des geschätzten 1RM.",
       },
@@ -46,7 +47,7 @@ export const home: HomeContent = {
       { title: "Funktioniert offline", text: "Alles liegt auf deinem Handy und funktioniert ohne Verbindung." },
       { title: "Sicherungen in deiner Hand", text: "Anmelden nur für Cloud-Sicherungen, und beim Handywechsel stellst du alles wieder her." },
       { title: "Jederzeit exportieren", text: "Deine Trainings und Körpermaße als CSV oder JSON." },
-      { title: "Mit einem Tippen gelöscht", text: "Konto und Cloud-Daten löschst du in den Einstellungen, wann du willst." },
+      { title: "Jederzeit löschen", text: "Konto und Cloud-Daten löschst du in den Einstellungen, wann du willst." },
     ],
   },
   more: {
@@ -55,6 +56,7 @@ export const home: HomeContent = {
       {
         id: "plans",
         href: "/plans/",
+        cta: "Alle 11 Pläne ansehen →",
         title: "Ein Plan für die Tage, die du hast",
         text: "Starte mit einem von elf fertigen Plänen für 2 bis 6 Tage pro Woche, auch mit Körpergewicht oder nur Kurzhanteln, oder stell dir aus über 1.200 Übungen deinen eigenen zusammen.",
         size: "large",
@@ -79,9 +81,9 @@ export const home: HomeContent = {
     title: "Fragen",
     items: [
       { question: "Ist MuscleQuest kostenlos?", answer: "Ja. Alle Funktionen sind kostenlos, ohne Werbung und ohne Abo." },
-      { question: "Funktioniert die App offline?", answer: "Ja. Deine Pläne, Trainings und Statistiken liegen auf deinem Handy, deshalb funktioniert alles ohne Verbindung. Internet brauchst du nur zum Anmelden, Sichern und Wiederherstellen, für Freunde und zum Teilen mit deinem Trainer." },
+      { question: "Funktioniert die App offline?", answer: "Ja. Deine Pläne, Trainings und Statistiken liegen auf deinem Handy, deshalb funktioniert alles ohne Verbindung. Internet brauchst du nur zum Anmelden, Sichern und Wiederherstellen, für Freunde und zum Teilen mit deinem Trainer. Übungsanimationen werden beim ersten Öffnen geladen, außer du tippst unter Du, Einstellungen, Daten und Sicherung auf Alle Übungsanimationen herunterladen." },
       { question: "Brauche ich ein Konto?", answer: "Nein. Du kannst die Anmeldung überspringen und jede Trainingsfunktion nutzen. Mit einer Anmeldung über Google oder mit E-Mail und Passwort kommen Cloud-Sicherungen, Freunde und das Training mit einem Trainer dazu." },
-      { question: "Wie funktionieren Sicherungen?", answer: "Melde dich an, öffne Du, Einstellungen, Daten und Sicherung und tippe auf Jetzt sichern. Eine Sicherung, die unterwegs abbricht, ersetzt nie deine letzte funktionierende, und die App erinnert dich, wenn deine letzte Sicherung älter als 30 Tage ist. Auf einem neuen Handy meldest du dich mit demselben Konto an und tippst auf Wiederherstellen." },
+      { question: "Wie funktionieren Sicherungen?", answer: "Melde dich an, öffne Du, Einstellungen, Daten und Sicherung und tippe auf Jetzt sichern. Eine Sicherung, die unterwegs abbricht, ersetzt nie deine letzte funktionierende, und die App erinnert dich, wenn deine letzte Sicherung älter als 30 Tage ist und du seitdem trainiert hast. Auf einem neuen Handy meldest du dich mit demselben Konto an und tippst auf Wiederherstellen." },
       { question: "Gibt es eine iPhone-Version?", answer: "Noch nicht. MuscleQuest gibt es heute für Android, eine iOS-Version ist geplant." },
       { question: "Welche Sprachen unterstützt die App?", answer: "Deutsch, Englisch, Spanisch und Französisch." },
       { question: "Wie exportiere oder lösche ich meine Daten?", answer: "Öffne Du, dann Einstellungen, dann Daten und Sicherung, um deine Trainings und Körpermaße als CSV oder JSON zu exportieren. Wenn du angemeldet bist, entfernt Konto löschen unter Profil und Konto dein Konto, dein Profil, deine Freundschaften, geteilte Daten und Cloud-Sicherungen und bittet jeden Trainer, mit dem du verbunden warst, deine Daten zu löschen. Du kannst die Löschung auch im Web beantragen.", link: { label: "Löschung beantragen", href: "/delete-account/" } },

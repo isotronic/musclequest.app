@@ -8,7 +8,8 @@ export const home: HomeContent = {
   hero: {
     titleLead: "The workout tracker that's actually free.",
     titleAccent: "No ads. No subscription. No account.",
-    lede: "The free workout tracker that keeps your training on your phone, not in someone's cloud.",
+    lede: "Your training stays on your phone and works offline in any gym, with every feature free.",
+    platformNote: "Android today. iPhone is planned.",
     screenshotAlt: "MuscleQuest home screen: three of four training days done this week, today's Lower 2 workout with a Start button, and Your lifts with their gains",
   },
   coachBand: {
@@ -30,8 +31,8 @@ export const home: HomeContent = {
       {
         id: "progression",
         title: "Know when to add weight",
-        text: "Tell MuscleQuest how each exercise felt and it suggests when to add weight, reps or sets, and when to ease off. Nothing changes without your OK.",
-        bullets: ["A PR badge the moment you beat your best", "Your estimated one-rep max (1RM) charted for every exercise", "A gentle restart after time away, and deload weeks that pause the suggestions"],
+        text: "Turn on weight suggestions and tell MuscleQuest how each exercise felt: it suggests when to add weight or reps, and when to ease off. Nothing changes without your OK.",
+        bullets: ["A PR badge the moment you beat your best", "Your estimated one-rep max (1RM) charted for every lift", "A gentle restart after time away, and deload weeks that pause the suggestions"],
         loop: "pr-chart",
         loopText: "Bench press set 2, 102.5 kg × 8, earns a PR badge. Then the all-time PR and the estimated 1RM chart.",
       },
@@ -44,7 +45,7 @@ export const home: HomeContent = {
       { title: "Works offline", text: "Everything is stored on your phone and works without a connection." },
       { title: "Backups you control", text: "Sign in only if you want cloud backups, and restore when you switch phones." },
       { title: "Export any time", text: "Your workouts and measurements as CSV or JSON." },
-      { title: "Delete in a tap", text: "Remove your account and cloud data from Settings, whenever you like." },
+      { title: "Delete any time", text: "Remove your account and cloud data from Settings, whenever you like." },
     ],
   },
   more: {
@@ -53,6 +54,7 @@ export const home: HomeContent = {
       {
         id: "plans",
         href: "/plans/",
+        cta: "See the 11 plans →",
         title: "A plan for the days you have",
         text: "Start from one of eleven premade plans for 2 to 6 days a week, bodyweight and dumbbell-only included, or build your own from over 1,200 exercises.",
         size: "large",
@@ -77,9 +79,9 @@ export const home: HomeContent = {
     title: "Questions",
     items: [
       { question: "Is MuscleQuest free?", answer: "Yes. Every feature is free, with no ads and no subscriptions." },
-      { question: "Does it work offline?", answer: "Yes. Your plans, workouts and stats are stored on your phone, so everything works without a connection. You only need the internet to sign in, back up, restore, use friends or share with your trainer." },
+      { question: "Does it work offline?", answer: "Yes. Your plans, workouts and stats are stored on your phone, so everything works without a connection. You only need the internet to sign in, back up, restore, use friends or share with your trainer. Exercise animations download the first time you open them, unless you tap Download all exercise animations in You, Settings, Data and backup." },
       { question: "Do I need an account?", answer: "No. You can skip sign-in and use every training feature. Signing in with Google, or with your email and a password, adds cloud backups, friends and training with a trainer." },
-      { question: "How do backups work?", answer: "Sign in, then open You, Settings, Data and backup and tap Back up now. A backup that fails partway never replaces your last good one, and the app reminds you when your last backup is more than 30 days old. On a new phone, sign in with the same account and tap Restore." },
+      { question: "How do backups work?", answer: "Sign in, then open You, Settings, Data and backup and tap Back up now. A backup that fails partway never replaces your last good one, and the app reminds you when your last backup is more than 30 days old and you have trained since. On a new phone, sign in with the same account and tap Restore." },
       { question: "Is there an iPhone version?", answer: "Not yet. MuscleQuest is on Android today, and an iOS version is planned." },
       { question: "Which languages does it support?", answer: "English, German, Spanish and French." },
       { question: "How do I export or delete my data?", answer: "Open You, then Settings, then Data and backup to export your workouts and measurements as CSV or JSON. If you're signed in, Delete account under Profile and account removes your account, profile, friend connections, shared data and cloud backups, and asks any trainer you were connected to to erase your data. You can also request deletion on the web.", link: { label: "Request deletion", href: "/delete-account/" } },

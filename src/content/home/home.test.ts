@@ -1,6 +1,7 @@
 import { describe, expect, test } from "vitest";
 import { home as en } from "./en";
 import { home as de } from "./de";
+import { t } from "../../i18n/ui";
 
 // The German home page must keep the English structure: same anchors, loops, tiles and list lengths.
 describe("German home content", () => {
@@ -47,5 +48,31 @@ describe("home content", () => {
   test("no em dashes in the copy", () => {
     expect(JSON.stringify(en)).not.toContain("—");
     expect(JSON.stringify(de)).not.toContain("—");
+  });
+  test("home claims match the app (audit 2026-12-08)", () => {
+    for (const c of [en, de]) {
+      const text = JSON.stringify(c);
+      expect(text).not.toMatch(/reps or sets|Wiederholungen oder Sätze|for every exercise|für jede Übung"|Delete in a tap|Mit einem Tippen gelöscht/);
+    }
+    expect(en.features.blocks[1]!.text).toBe("Turn on weight suggestions and tell MuscleQuest how each exercise felt: it suggests when to add weight or reps, and when to ease off. Nothing changes without your OK.");
+    expect(de.features.blocks[1]!.text).toBe("Schalte Gewichtsvorschläge ein und sag MuscleQuest, wie sich jede Übung angefühlt hat: Die App schlägt vor, wann du Gewicht oder Wiederholungen erhöhen kannst und wann du besser kürzertrittst. Ohne dein OK ändert sich nichts.");
+    expect(en.features.blocks[1]!.bullets).toContain("Your estimated one-rep max (1RM) charted for every lift");
+    expect(de.features.blocks[1]!.bullets).toContain("Dein geschätztes Maximalgewicht (1RM) als Kurve für jede Hantelübung");
+    expect(en.privacy.items.map((i) => i.title)).toContain("Delete any time");
+    expect(de.privacy.items.map((i) => i.title)).toContain("Jederzeit löschen");
+    expect(en.hero.lede).toBe("Your training stays on your phone and works offline in any gym, with every feature free.");
+    expect(de.hero.lede).toBe("Dein Training bleibt auf deinem Handy und läuft offline in jedem Studio, mit allen Funktionen kostenlos.");
+    expect(en.hero.platformNote).toBe("Android today. iPhone is planned.");
+    expect(de.hero.platformNote).toBe("Heute für Android. iPhone ist geplant.");
+    expect(t("en", "home.platformPill")).toBe("Free on Android");
+    expect(t("de", "home.platformPill")).toBe("Kostenlos für Android");
+    expect(en.more.tiles.find((x) => x.id === "plans")!.cta).toBe("See the 11 plans →");
+    expect(de.more.tiles.find((x) => x.id === "plans")!.cta).toBe("Alle 11 Pläne ansehen →");
+    const offline = (c: typeof en) => c.faq.items.find((i) => /offline/.test(i.question))!.answer;
+    expect(offline(en)).toContain("Download all exercise animations");
+    expect(offline(de)).toContain("Alle Übungsanimationen herunterladen");
+    const backups = (c: typeof en) => c.faq.items.find((i) => /backups|Sicherungen/.test(i.question))!.answer;
+    expect(backups(en)).toContain("more than 30 days old and you have trained since");
+    expect(backups(de)).toContain("älter als 30 Tage ist und du seitdem trainiert hast");
   });
 });

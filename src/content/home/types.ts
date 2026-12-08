@@ -7,11 +7,12 @@ export type FaqContent = { title: string; items: { question: string; answer: str
 export type LoopId = "log-set" | "pr-chart";
 
 /** A bento tile: the large one carries a screenshot that bleeds off the tile's bottom edge. */
-export type BentoTileContent = { id: string; title: string; text: string; size: "small" | "large"; /** A page the tile links to; "/plans/" resolves to the language's plan index. */ href?: string; screenshot?: ScreenshotId; screenshotAlt?: string };
+export type BentoTileContent = { id: string; title: string; text: string; size: "small" | "large"; /** A page the tile links to; "/plans/" resolves to the language's plan index. */ href?: string; /** Visible link text at the end of a tile with `href` (UI-H8); the whole tile stays the link. */ cta?: string; screenshot?: ScreenshotId; screenshotAlt?: string };
 
 export type HomeContent = {
   meta: { title: string; description: string };
-  hero: { titleLead: string; titleAccent: string; lede: string; screenshotAlt: string };
+  /** `platformNote` sits under the Play badge (UI-H9). */
+  hero: { titleLead: string; titleAccent: string; lede: string; platformNote: string; screenshotAlt: string };
   /** The one-line band under the hero that sends trainers to /coach/. */
   coachBand: { lead: string; text: string; link: { label: string; href: string } };
   /** The two big features with a loop. `loopText` is the loop's text equivalent, shown under it. */

@@ -2,28 +2,27 @@
 import Screenshot from "./Screenshot.astro";
 import PlayBadge from "./PlayBadge.astro";
 import ProofStrip from "./ProofStrip.astro";
-import { localePath, t, type Locale } from "../i18n/ui";
-import { latestRelease } from "../lib/content";
+import { t, type Locale } from "../i18n/ui";
 import type { HomeContent } from "../content/home/types";
-// The home hero: the headline at full size (the page's one bold moment), the lede, the Play badge
-// and the proof line under it (renders nothing until src/data/proof.ts has numbers). The phone
+// The home hero: the platform pill, the headline at full size (the page's one bold moment), the lede,
+// the Play badge with the platform line, and the proof line under it (renders nothing until src/data/proof.ts has numbers). The phone
 // stands on the coach band below; on a phone only its top half shows, to keep the page short.
 interface Props { content: HomeContent["hero"]; locale: Locale }
 const { content, locale } = Astro.props;
-const version = latestRelease();
 ---
 <section class="overflow-hidden px-4 pt-10 sm:px-6 md:pt-20">
   <div class="mx-auto grid max-w-6xl items-end gap-10 md:grid-cols-[1.3fr_0.7fr] md:gap-12">
     <div class="pb-2 md:pb-28">
-      <a href={localePath(locale, `/changelog/#${version}`)} class="inline-flex items-center gap-2 rounded-full border border-surface-2 px-3 py-1 text-sm text-muted hover:text-accent-text">
-        <span class="size-1.5 rounded-full bg-accent" aria-hidden="true"></span>{t(locale, "home.newIn").replace("{version}", version)}
-      </a>
+      <p class="inline-flex items-center gap-2 rounded-full border border-surface-2 px-3 py-1 text-sm text-muted">
+        <span class="size-1.5 rounded-full bg-accent" aria-hidden="true"></span>{t(locale, "home.platformPill")}
+      </p>
       <h1 class="mt-6 text-hero font-extrabold text-balance">
         {content.titleLead}
         <span class="mt-4 block text-2xl font-bold leading-tight tracking-tight text-accent-text sm:text-3xl lg:text-4xl">{content.titleAccent}</span>
       </h1>
       <p class="mt-5 max-w-prose text-lg text-muted text-pretty md:text-xl">{content.lede}</p>
       <div class="mt-7"><PlayBadge placement="hero" locale={locale} /></div>
+      <p class="mt-3 text-sm text-muted">{content.platformNote}</p>
       <ProofStrip show="numbers" locale={locale} class="mt-5" />
     </div>
     <div class="relative mx-auto max-h-[17rem] w-64 overflow-hidden sm:max-h-none sm:w-72 md:w-80">
