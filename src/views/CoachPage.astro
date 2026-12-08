@@ -17,6 +17,8 @@ import { faqJsonLd, softwareApplicationJsonLd } from "../lib/seo";
 import type { SiteLocale } from "../i18n/ui";
 // The coach landing page (spec 09, plan 157): hero, how it works (the demo video and 3 steps), why
 // switch, 4 features with crops, the clients' app, the founding offer with the form, FAQ, closing.
+// Layout A: one grid (max-w-6xl), every coach screenshot in the same AppFrame at that width,
+// centred section headings, py-section between sections, two bands (why, clients).
 // The page is indexed (the launch gate has passed).
 interface Props { locale: SiteLocale }
 const { locale } = Astro.props;
@@ -28,15 +30,15 @@ const spots = coach.early.spots.replace("{n}", String(PILOT_SPOTS ?? ""));
   <CoachHero content={coach.hero} spots={spots} locale={locale} />
   <Steps content={coach.how} locale={locale} />
   <WhySwitch content={coach.why} />
-  <Section id="features">
+  <Section id="features" rhythm>
     <SectionHeading title={coach.features.title} />
-    <div class="space-y-24 md:space-y-32">
+    <div class="space-y-20 md:space-y-28">
       {coach.features.blocks.map((b) => <CoachFeatureBlock block={b} locale={locale} />)}
     </div>
   </Section>
   <ClientColumns content={coach.clients} locale={locale} />
   <EarlyAccess early={coach.early} form={coach.form} config={coach.config} spots={spots} locale={locale} />
-  <Faq content={coach.faq} locale={locale} />
+  <Faq content={coach.faq} locale={locale} wide />
   <ClosingCta content={coach.closing} />
   <Lightbox locale={locale} />
 </BaseLayout>

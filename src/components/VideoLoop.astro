@@ -2,6 +2,7 @@
 import { Image } from "astro:assets";
 import type { ImageMetadata } from "astro";
 import { t, type Locale } from "../i18n/ui";
+import AppFrame from "./coach/AppFrame.astro";
 // A short silent loop (6 to 10 s, at most 800 KB per file) in place of a GIF (plan 157).
 // The poster is a real image and is all that shows without JavaScript, under
 // prefers-reduced-motion, and until the loop has scrolled near the viewport: the video has
@@ -21,8 +22,8 @@ interface Props {
   /** The LCP element: load the poster eagerly with fetchpriority high. */
   eager?: boolean;
   sizes?: string;
-  /** "phone" draws the black rounded phone frame the screenshots use; "plain" none. */
-  frame?: "phone" | "plain";
+  /** "phone" draws the black rounded phone frame the screenshots use; "app" the coach page's AppFrame (a browser window); "plain" none. */
+  frame?: "phone" | "plain" | "app";
   /** Where the text equivalent sits: "below" (default) or "side" (beside it from md). */
   caption?: "below" | "side";
   /**
@@ -36,10 +37,14 @@ interface Props {
 }
 const { poster, webm, mp4, alt = "", locale = "en", eager = false, sizes = "(min-width: 768px) 320px, 70vw", frame = "plain", caption = "below", toggle = "overlay", track, class: cls = "" } = Astro.props;
 const hasText = Astro.slots.has("default");
+// "app" wraps the picture in the coach page's browser-window frame; otherwise the wrapper is a no-op.
+const Wrap = frame === "app" ? AppFrame : "div";
+const wrapProps = frame === "app" ? { flush: true } : { class: "contents" };
 ---
 <figure data-video-loop data-webm={webm} data-mp4={mp4}
   class:list={["m-0", caption === "side" && hasText && "grid items-center gap-8 md:grid-cols-2", cls]}>
-  <div class:list={["relative overflow-hidden", frame === "phone" ? "rounded-[2rem] border-4 border-black bg-black shadow-2xl" : "rounded-2xl"]}
+  <Wrap {...wrapProps}>
+  <div class:list={["relative overflow-hidden", frame === "phone" ? "rounded-[2rem] border-4 border-black bg-black shadow-2xl" : frame === "app" ? "" : "rounded-2xl"]}
     style={`aspect-ratio: ${poster.width} / ${poster.height}`}>
     <Image src={poster} alt={alt} widths={[poster.width / 2, poster.width].map(Math.round)} sizes={sizes}
       loading={eager ? "eager" : "lazy"} fetchpriority={eager ? "high" : "auto"} class="block size-full object-cover" />
@@ -58,6 +63,7 @@ const hasText = Astro.slots.has("default");
     </button>
     )}
   </div>
+  </Wrap>
   {toggle === "below" ? (
     <figcaption class="mt-3 flex flex-wrap items-start justify-between gap-x-4 gap-y-2 text-pretty text-muted">
       <div class="min-w-0 max-w-prose flex-1 basis-48">{hasText && <slot />}</div>

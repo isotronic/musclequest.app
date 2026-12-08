@@ -5,19 +5,19 @@ import VideoLoop from "../VideoLoop.astro";
 import poster from "../../assets/media/coach-demo-poster.jpg";
 import type { CoachContent } from "../../content/coach/types";
 import type { Locale } from "../../i18n/ui";
-// "How it works" (#how): the demo video (plan 157, D7), then the three steps it walks through.
+// "How it works" (#how): the demo video in the page's app frame at the content width (plan 157,
+// D7, layout A), then the three steps it walks through in one row under it.
 // The video has its captions burned into a band along its foot, so the pause button sits under
 // the picture, beside the transcript, and never covers them. It is English on both pages; the
 // German transcript says so through the poster's alt.
 interface Props { content: CoachContent["how"]; locale: Locale }
 const { content, locale } = Astro.props;
 ---
-<Section id="how" tone="surface">
+<Section id="how" rhythm>
   <SectionHeading title={content.title} intro={content.intro} />
   <VideoLoop poster={poster} webm="/media/coach-demo.webm" mp4="/media/coach-demo.mp4" alt={content.video.label}
     locale={locale} toggle="below" track={{ src: "/media/coach-demo.en.vtt", srclang: "en", label: "English" }}
-    sizes="(min-width: 1072px) 1024px, calc(100vw - 2rem)"
-    class="mx-auto max-w-5xl [&>div]:border [&>div]:border-surface-2 [&>div]:shadow-xl [&>div]:shadow-black/10">
+    frame="app" sizes="(min-width: 1200px) 1152px, calc(100vw - 2rem)">
     <details class="group">
       <summary class="flex min-h-11 cursor-pointer list-none items-center gap-2 whitespace-nowrap font-medium text-text [&::-webkit-details-marker]:hidden">
         <svg aria-hidden="true" viewBox="0 0 20 20" class="size-4 shrink-0 text-accent-text transition-transform group-open:rotate-90" fill="currentColor"><path d="M7 4.5 12.5 10 7 15.5 5.6 14.1 9.7 10 5.6 5.9z" /></svg>
@@ -28,7 +28,7 @@ const { content, locale } = Astro.props;
       </ol>
     </details>
   </VideoLoop>
-  <ol class="mx-auto mt-16 grid max-w-5xl gap-10 md:grid-cols-3 md:gap-8">
+  <ol class="mt-12 grid gap-10 md:mt-16 md:grid-cols-3 md:gap-8">
     {content.steps.map((s, i) => (
       <li class="border-t-2 border-surface-2 pt-5">
         <span aria-hidden="true" class="text-sm font-bold text-accent-text">{i + 1}</span>
