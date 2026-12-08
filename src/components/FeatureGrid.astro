@@ -7,21 +7,23 @@ import Screenshot from "./Screenshot.astro";
 import type { HomeContent } from "../content/home/types";
 import { localePath, plansPath, type Locale } from "../i18n/ui";
 // "And everything else": the features that don't get a whole row, as one bento grid (plan 157).
-// Two columns already on a phone, so the small tiles pair up; wide and large tiles take the row.
+// Two columns already on a phone, so the small tiles pair up; the five large tiles (each with a phone peek) take the row there, pair up from sm and are 2 by 2 cells from lg.
 const { content, locale } = Astro.props as { content: HomeContent["more"]; locale: Locale };
 // The plan pages have their own folder name per language, so "/plans/" can't go through localePath.
 const hrefFor = (href?: string) => (href === "/plans/" ? plansPath(locale) : href ? localePath(locale, href) : undefined);
+// With two columns (sm to lg) the large tiles pair up, so an odd one out, the last, takes the full row.
+const lastLarge = content.tiles.map((t) => t.size).lastIndexOf("large");
 ---
 <Section id="more" class="max-md:py-12">
   <SectionHeading title={content.title} />
   <BentoGrid class="max-sm:grid-cols-2 max-sm:gap-3 max-sm:auto-rows-auto">
-    {content.tiles.map((tile) => (
+    {content.tiles.map((tile, index) => (
       <BentoTile id={tile.id} title={tile.title} size={tile.size} href={hrefFor(tile.href)}
-        class:list={[tile.size === "small" ? "max-sm:p-4" : tile.phoneHalf ? "max-sm:col-span-1 max-sm:p-4 max-sm:[&_h3]:text-lg max-sm:[&>div]:text-sm" : "max-sm:col-span-2 max-sm:p-5"]}>
+        class:list={[tile.size === "small" ? "max-sm:p-4" : "max-sm:col-span-2 max-sm:p-5", tile.size === "large" && index === lastLarge && "sm:max-lg:col-span-2"]}>
         {tile.text}
         {tile.screenshot && (
           <Fragment slot="media">
-            <div class="max-h-56 w-52 overflow-hidden sm:max-h-64 sm:w-60">
+            <div class="max-h-40 w-44 overflow-hidden sm:max-h-60 sm:w-52 lg:w-56">
               <Screenshot id={tile.screenshot} alt={tile.screenshotAlt ?? ""} locale={locale} class="rounded-b-none border-b-0" />
             </div>
           </Fragment>

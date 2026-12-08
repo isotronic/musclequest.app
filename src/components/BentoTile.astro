@@ -21,7 +21,7 @@ const span = {
   small: "",
   wide: "sm:col-span-2",
   tall: "lg:row-span-2",
-  large: "sm:col-span-2 lg:row-span-2",
+  large: "lg:col-span-2 lg:row-span-2",
 }[size];
 const big = size === "large" || size === "wide";
 const hasMedia = Astro.slots.has("media");

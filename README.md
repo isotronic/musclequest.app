@@ -143,11 +143,14 @@ Screenshots live in `src/assets/screenshots/` and are wired up by file name in `
 |---|---|---|---|
 | `home.jpg` | Home | Week band with some days done, today's workout, Your lifts | Home hero, social preview image |
 | `plan.jpg` | Plan editor | Workouts with sets and reps, ideally a superset | Home Plans tile |
+| `measurements.jpg` | Measurements | A body weight chart over 90 days and the log entry form | Home Measurements tile |
+| `friend-profile.jpg` | Friend profile | A friend's PR and workout counts and their strength PRs | Home Friends tile |
+| `coach-plan.jpg` | Trainer plan overview | A plan "From your trainer", managed, with its workouts | Home Trainer tile |
 | `workout.jpg` | Set screen | Mid-workout, pre-filled set, rest strip running | Coach page (for your clients 1) |
-| `stats.jpg` | Stats | Weekly recap row, Your lifts, recent PRs | Coach page (for your clients 3) |
+| `stats.jpg` | Stats | Weekly recap row, Your lifts, recent PRs | Home Stats tile, coach page (for your clients 3) |
 | `phone-sharing.png` | Phone: "Sharing with your trainer" settings | What is shared, since when, pause sharing, sync, data deletion request and disconnect | Coach page (for your clients 2) |
 
-`home.jpg`, `plan.jpg`, `workout.jpg` and `stats.jpg` (and their German twins in `de/`) come from the app repo's store screenshot captures (`docs/store-screenshots/src/<lang>/`: `home`, `editor`, `set`, `stats`; December 2026). `phone-sharing.png` was taken on the emulator in the coach app's demo connection and is English only; **it still shows the old demo organisation "Hoffmann Coaching"** (a retake is pending, with the organisation now called "Carter Strength"). The other 2.2 captures (workout overview, trainer plan, exercise details, measurements, friend profile) are no longer used by any page and were removed after plan 157; take them again from the store screenshot tool when a page needs one, and add the id to `src/data/screenshots.ts`.
+`home.jpg`, `plan.jpg`, `workout.jpg`, `stats.jpg`, `measurements.jpg`, `friend-profile.jpg` and `coach-plan.jpg` (and their German twins in `de/`) come from the app repo's store screenshot captures (`docs/store-screenshots/src/<lang>/`: `home`, `editor`, `set`, `stats`, `measurements`, `friend-profile`, `coach-plan`; December 2026). The five large tiles of the home page's "And everything else" grid each show one as a phone peek bleeding off the tile's bottom edge (`FeatureGrid.astro`; the four small tiles stay text only). `phone-sharing.png` was taken on the emulator in the coach app's demo connection and is English only; **it still shows the old demo organisation "Hoffmann Coaching"** (a retake is pending, with the organisation now called "Carter Strength"). The other 2.2 captures (workout overview, exercise details) are not used by any page; take them again from the store screenshot tool when a page needs one, and add the id to `src/data/screenshots.ts`. `coach-plan.jpg` shows a stock photo as the plan's cover image.
 
 ### Redesign media (plan 157)
 

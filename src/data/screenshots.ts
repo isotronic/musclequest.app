@@ -6,6 +6,9 @@ export type ScreenshotId =
   | "plan"
   | "workout"
   | "stats"
+  | "measurements"
+  | "friendProfile"
+  | "coachPlan"
   | "phoneSharing";
 
 // File name per screenshot, without extension. English captures sit in assets/screenshots/; a capture of the
@@ -15,6 +18,9 @@ const FILES: Record<ScreenshotId, string> = {
   plan: "plan",
   workout: "workout",
   stats: "stats",
+  measurements: "measurements",
+  friendProfile: "friend-profile",
+  coachPlan: "coach-plan",
   phoneSharing: "phone-sharing",
 };
 
