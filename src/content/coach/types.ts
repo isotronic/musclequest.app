@@ -1,5 +1,6 @@
 import type { CoachCropId, ScreenshotId } from "../../data/screenshots";
 import type { FaqContent } from "../home/types";
+import type { PlanId } from "./pricing";
 
 /** Values the access request form sends; the API route and the database accept these only. */
 export type CoachingSetting = "gym" | "online" | "both";
@@ -15,7 +16,7 @@ export type CoachContent = {
     lede: string;
     primary: string;
     secondary: string;
-    /** The founding offer, under the buttons (D4). */
+    /** The founding offer, under the buttons (D4). `{price}` is the lowest founding monthly price (`offerText`). */
     offer: string;
     /** Under the buttons: which phones clients can train on. */
     platformNote: string;
@@ -54,9 +55,28 @@ export type CoachContent = {
     }[];
   };
   clients: { title: string; intro: string; columns: { title: string; text: string; screenshot: ScreenshotId; screenshotAlt: string }[] };
+  /** The price table (#pricing, spec 17). Prices come from `pricing.ts`; the strings hold placeholders only. */
+  pricing: {
+    title: string;
+    intro: string;
+    plans: Record<PlanId, string>;
+    /** `{n}` is the plan's client limit. */
+    clients: string;
+    /** `{price}` is the monthly price. */
+    perMonth: string;
+    /** `{price}` is the yearly price. */
+    perYear: string;
+    /** `{price}` is the founding monthly price, `{yearly}` the founding yearly price. */
+    founding: string;
+    /** Under the free plan's price. */
+    freeNote: string;
+    /** "More than 60 clients?" with the linked part that goes to the form. */
+    larger: { text: string; link: string };
+  };
   /** The founding offer and the founder block beside the form (D3c, D4). */
   early: {
     title: string;
+    /** The same sentence as `hero.offer`, with `{price}`. */
     offer: string;
     /** The free tier and the notice promise, from the pilot terms. */
     offerNote: string;

@@ -3,12 +3,13 @@ import { Image } from "astro:assets";
 import RequestAccessForm from "./RequestAccessForm.astro";
 import joseph from "../../assets/photos/joseph.jpg";
 import { PILOT_SPOTS } from "../../content/coach/offer";
+import { offerText } from "../../content/coach/offerText";
 import type { CoachContent } from "../../content/coach/types";
-import type { Locale } from "../../i18n/ui";
+import type { SiteLocale } from "../../i18n/ui";
 // The founding offer (D4) and the form card (#request). The left column carries the offer, what a
 // pilot trainer gets, and the founder block (D3c, UI-C3) with the reassurances and the DPA link, so
-// it holds its own beside the form. The offer copy never names a price or a limit (pilot terms).
-interface Props { early: CoachContent["early"]; form: CoachContent["form"]; config: CoachContent["config"]; spots: string; locale: Locale }
+// it holds its own beside the form. The offer's price comes from `pricing.ts` through `offerText`.
+interface Props { early: CoachContent["early"]; form: CoachContent["form"]; config: CoachContent["config"]; spots: string; locale: SiteLocale }
 const { early, form, config, spots, locale } = Astro.props;
 ---
 <section id="request" class="px-4 py-section sm:px-6">
@@ -18,7 +19,7 @@ const { early, form, config, spots, locale } = Astro.props;
         <h2 class="text-3xl font-bold tracking-tight text-balance md:text-4xl">{early.title}</h2>
         {PILOT_SPOTS !== null && <span class="rounded-full border border-accent px-3 py-0.5 text-sm font-semibold text-accent-text">{spots}</span>}
       </div>
-      <p class="mt-5 text-xl font-semibold text-pretty md:text-2xl">{early.offer}</p>
+      <p class="mt-5 text-xl font-semibold text-pretty md:text-2xl">{offerText(early.offer, locale)}</p>
       <p class="mt-3 text-muted text-pretty">{early.offerNote}</p>
       <ul class="mt-6 space-y-3">
         {early.bullets.map((b) => (

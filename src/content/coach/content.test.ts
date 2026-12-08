@@ -4,6 +4,8 @@ import { readFileSync } from "node:fs";
 import { coachCrop, screenshot, type ScreenshotId } from "../../data/screenshots";
 import { COACH_CROP_MARKERS } from "./cropMarkers";
 import { PILOT_SPOTS } from "./offer";
+import { offerText } from "./offerText";
+import { formatPrice, lowestFoundingMonthly } from "./pricing";
 
 const en = coachContent("en");
 const de = coachContent("de");
@@ -92,23 +94,39 @@ describe("coach content", () => {
     for (const block of de.features.blocks) expect(block.shotAlt, block.id).toContain("Englisch");
   });
 
-  test("the founding offer (D4): the agreed sentences, no price, the pilot spots from one constant", () => {
-    expect(en.hero.offer).toBe("Free until launch. Pilot trainers then lock in a founding price of half the launch price, which never goes up while they stay subscribed.");
-    for (const content of [en, de]) {
-      for (const text of [content.hero.offer, content.early.offer, content.early.offerNote, ...content.faq.items.map((i) => i.answer)]) expect(text).not.toMatch(/for life|lebenslang|dauerhaft 50/);
-    }
-    const cost = en.faq.items.find((i) => i.question.startsWith("What will it cost"))!;
-    expect(cost.link?.href).toBe("https://coach.musclequest.app/legal");
-    expect(cost.answer).toContain("ends if the subscription ends");
-    expect(de.faq.items.find((i) => i.question.startsWith("Was kostet"))!.answer).toContain("Gründungspreis");
+  test("the founding offer: real prices from one source, the pilot spots from one constant", () => {
+    expect(en.hero.offer).toBe("Free until launch. Then pilot trainers pay half, from {price} a month, and their price never goes up while they stay subscribed.");
+    expect(de.hero.offer).toBe("Kostenlos bis zum Start. Danach zahlen Pilot-Trainer die Hälfte, ab {price} im Monat, und ihr Preis steigt nie, solange das Abo besteht.");
     expect(en.early.offer).toBe(en.hero.offer);
     expect(de.early.offer).toBe(de.hero.offer);
-    for (const content of [en, de]) {
+    expect(offerText(en.hero.offer, "en")).toContain(`from ${formatPrice(lowestFoundingMonthly("en"), "en")} a month`);
+    expect(offerText(en.hero.offer, "en")).toContain("from £6 a month");
+    expect(offerText(de.hero.offer, "de")).toContain("ab 7\u00a0€ im Monat");
+    const cost = en.faq.items.find((i) => i.question.startsWith("What will it cost"))!;
+    const deCost = de.faq.items.find((i) => i.question.startsWith("Was kostet"))!;
+    expect(cost.link?.href).toBe("https://coach.musclequest.app/legal");
+    expect(cost.answer).toContain("ends if the subscription ends");
+    expect(cost.answer).toContain("The paid plans and their prices are in the price table above.");
+    expect(deCost.answer).toContain("Gründungspreis");
+    expect(deCost.answer).toContain("Die kostenpflichtigen Tarife und ihre Preise stehen in der Preistabelle oben.");
+    for (const [content, costAnswer] of [[en, cost.answer], [de, deCost.answer]] as const) {
+      const pricingStrings = [content.pricing.title, content.pricing.intro, ...Object.values(content.pricing.plans), content.pricing.clients, content.pricing.perMonth, content.pricing.perYear, content.pricing.founding, content.pricing.freeNote, content.pricing.larger.text, content.pricing.larger.link];
+      const offerish = [content.hero.offer, content.early.offer, content.early.offerNote, ...content.faq.items.map((i) => i.answer)];
+      for (const text of offerish) expect(text).not.toMatch(/for life|lebenslang|dauerhaft 50/);
+      for (const text of [...offerish, ...pricingStrings]) expect(text).not.toMatch(/[£€$]/);
       expect(content.early.spots).toContain("{n}");
       expect(content.early.offerNote).toContain("5");
-      for (const text of [content.hero.offer, content.early.offer, content.early.offerNote, ...content.faq.items.map((i) => i.answer)]) {
-        expect(text).not.toMatch(/[£€$]/);
+      expect(content.early.offerNote).toContain("30");
+      // "Never goes up" belongs to the founding price only (owner: no fixed price promised to anyone else).
+      const allowed = new Set([content.hero.offer, content.early.offer, costAnswer]);
+      for (const text of [...offerish, ...pricingStrings]) {
+        if (!allowed.has(text)) expect(text).not.toMatch(/never goes up|steigt nie/);
       }
+      expect(content.pricing.clients).toContain("{n}");
+      expect(content.pricing.perMonth).toContain("{price}");
+      expect(content.pricing.perYear).toContain("{price}");
+      expect(content.pricing.founding).toContain("{price}");
+      expect(content.pricing.founding).toContain("{yearly}");
     }
     expect(PILOT_SPOTS === null || (Number.isInteger(PILOT_SPOTS) && PILOT_SPOTS > 0)).toBe(true);
   });
