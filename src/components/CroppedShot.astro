@@ -45,9 +45,16 @@ interface Props {
    * sideways instead of shrinking past legibility (a wide table on a phone). Default: none.
    */
   minWidth?: number;
+  /**
+   * From md up show the full-window shot (`full`) edge to edge in the frame, at most its 1x size
+   * and scaled down to the frame; below md the crop shows as usual. Only one of the two downloads
+   * (the hidden one is lazy under display: none). Needs `full`; no callouts.
+   */
+  wideFull?: boolean;
   class?: string;
 }
-const { light, dark, full, alt, callouts = [], locale = "en", eager = false, minWidth, class: cls = "" } = Astro.props;
+const { light, dark, full, alt, callouts = [], locale = "en", eager = false, minWidth, wideFull = false, class: cls = "" } = Astro.props;
+if (wideFull && (!full || callouts.length > 0)) throw new Error("CroppedShot: wideFull needs `full` and takes no callouts");
 if (callouts.length > 3) throw new Error(`CroppedShot: at most 3 callouts, got ${callouts.length}`);
 if (dark && (dark.width !== light.width || dark.height !== light.height)) {
   throw new Error("CroppedShot: the light and dark crops must be the same size");
@@ -66,10 +73,31 @@ const widths = [cssWidth, light.width];
 const sizes = minWidth
   ? `(min-width: ${cssWidth + 144}px) ${cssWidth}px, max(${minWidth}px, calc(100vw - 3.5rem))`
   : `(min-width: ${cssWidth + 144}px) ${cssWidth}px, calc(100vw - 3.5rem)`;
+const fullCssWidth = full ? Math.round(full.light.width / 2) : 0;
+// Page padding 1rem (1.5rem from sm) and the frame border: the frame is the column up to 1152px.
+const fullSizes = `(min-width: 1200px) 1150px, calc(100vw - 3.125rem)`;
+const fullWidths = [Math.min(fullCssWidth, 1150), fullCssWidth * 2 > 2880 ? 2880 : 2304];
 ---
 <figure class:list={["m-0 w-full", cls]}>
   <AppFrame>
-    <div class="relative" data-crop-scroll={minWidth ? "" : undefined}>
+    {wideFull && full && (
+      <button type="button" data-lightbox-src={fullLight.src} data-lightbox-src-dark={fullDark?.src} data-lightbox-alt={alt}
+        aria-label={t(locale, "screenshot.enlarge").replace("{alt}", alt)}
+        class="hidden w-full cursor-zoom-in md:block">
+        {darkOnly ? (
+          <Image src={full.dark ?? full.light} alt="" widths={fullWidths} sizes={fullSizes} width={fullCssWidth} height={Math.round(fullCssWidth * full.light.height / full.light.width)}
+            loading="lazy" fetchpriority={eager ? "high" : "auto"} class="block h-auto w-full" />
+        ) : (
+          <>
+            <Image src={full.light} alt="" widths={fullWidths} sizes={fullSizes} width={fullCssWidth} height={Math.round(fullCssWidth * full.light.height / full.light.width)}
+              data-theme-shot={full.dark ? "light" : undefined} loading="lazy" fetchpriority={eager ? "high" : "auto"} class="block h-auto w-full" />
+            {full.dark && <Image src={full.dark} alt="" widths={fullWidths} sizes={fullSizes} width={fullCssWidth} height={Math.round(fullCssWidth * full.light.height / full.light.width)}
+              data-theme-shot="dark" loading="lazy" fetchpriority={eager ? "high" : "auto"} class="h-auto w-full" />}
+          </>
+        )}
+      </button>
+    )}
+    <div class:list={["relative", wideFull && "md:hidden"]} data-crop-scroll={minWidth ? "" : undefined}>
       <div class:list={["p-3 sm:p-8 md:p-12", minWidth && "overflow-x-auto overscroll-x-contain"]}>
         <div class="relative mx-auto" style={`max-width: ${cssWidth}px${minWidth ? `; min-width: ${minWidth}px` : ""}`}>
           <button type="button" data-lightbox-src={fullLight.src} data-lightbox-src-dark={fullDark?.src} data-lightbox-alt={alt}

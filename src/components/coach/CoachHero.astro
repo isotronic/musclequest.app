@@ -5,8 +5,8 @@ import { PILOT_SPOTS } from "../../content/coach/offer";
 import { localePath, type Locale } from "../../i18n/ui";
 import type { CoachContent } from "../../content/coach/types";
 // The coach hero (plan 157, layout A): the headline, lede, buttons and founding offer centred,
-// then the builder crop in full in the page's app frame at the content width (the LCP image). A
-// press on the crop opens the whole window.
+// then the whole builder window edge to edge in the page's app frame from md up (the LCP image),
+// the builder crop on phones. A press opens the window in the lightbox.
 interface Props { content: CoachContent["hero"]; spots: string; locale: Locale }
 const { content, spots, locale } = Astro.props;
 const builder = coachCrop("builder");
@@ -32,6 +32,6 @@ const builder = coachCrop("builder");
         <p class="mt-3 text-sm text-muted">{content.platformNote} <a href={localePath(locale, "/")} class="underline hover:text-accent-text">{content.appLinkText}</a></p>
       </div>
     </div>
-    <CroppedShot light={builder.light} dark={builder.dark} full={builder.full} alt={content.screenshotAlt} eager locale={locale} class="mt-12 md:mt-16" />
+    <CroppedShot light={builder.light} dark={builder.dark} full={builder.full} alt={content.screenshotAlt} eager wideFull locale={locale} class="mt-12 md:mt-16" />
   </div>
 </section>
