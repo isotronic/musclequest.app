@@ -3,6 +3,7 @@ import { Image } from "astro:assets";
 import logo from "../assets/logo.png";
 import { localePath, t, type Locale } from "../i18n/ui";
 import { playUrl } from "../lib/seo";
+import { COACH_LIGHT_THEME_AVAILABLE } from "../lib/coachTheme";
 import { config as coachConfig } from "../content/coach/config";
 interface Props { locale: Locale; variant?: "app" | "coach" }
 const { locale, variant = "app" } = Astro.props;
@@ -46,7 +47,7 @@ const linkAttrs = (l: (typeof links)[number]) => ({
         {links.map((l) => <li><a href={l.href} {...linkAttrs(l)} class={l.pill ? "rounded-full border border-accent/60 px-3 py-1 text-sm font-medium text-text hover:border-accent hover:text-accent-text" : "relative py-1 text-sm font-medium text-text/90 hover:text-accent-text data-[active]:text-accent-text data-[active]:after:scale-x-100 after:absolute after:inset-x-0 after:bottom-0 after:h-0.5 after:origin-left after:scale-x-0 after:rounded-full after:bg-accent after:transition-transform after:duration-300 after:ease-out hover:after:scale-x-100 focus-visible:after:scale-x-100 motion-reduce:after:transition-none"}>{l.label}</a></li>)}
         <li><a href={cta.href} rel={cta.rel} class="rounded-full bg-accent px-4 py-2 text-sm font-semibold text-on-accent hover:bg-accent-hover">{cta.label}</a></li>
       </ul>
-      {variant === "coach" && (
+      {variant === "coach" && COACH_LIGHT_THEME_AVAILABLE && (
         <button type="button" id="theme-toggle" hidden aria-pressed="false" title={t(locale, "nav.darkMode")}
           class="group grid size-11 place-items-center rounded-lg text-text hover:bg-surface hover:text-accent-text">
           <span class="sr-only">{t(locale, "nav.darkMode")}</span>

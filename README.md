@@ -35,6 +35,8 @@ All in `src/styles/global.css`; `src/styles/contrast.test.ts` reads them from th
 | `py-section` | Vertical space of a section or band, 4rem on a phone to 7rem |
 | `max-w-prose` | Any paragraph longer than two lines (about 65 characters a line) |
 
+Light coach mode is held back (owner decision 2026-12-08) behind `COACH_LIGHT_THEME_AVAILABLE` in `src/lib/coachTheme.ts` (false). While false the coach page is dark: `BaseLayout` writes `<html data-theme="dark">` and the dark browser theme colour, emits no theme head script (a stored `mq-coach-theme` is ignored), `NavBar` renders no switch, `CroppedShot` renders only the dark crop (the light one is never in the page, so never downloaded), the lightbox opens the dark full shot and Turnstile takes the dark theme. The light palette CSS, the light crops and the switch code stay; set the flag to `true` to bring the light default, the switch and both crops back. The next paragraph describes the page with the flag on.
+
 Palettes: the app pages are dark (the `@theme` values). The coach page (`<body data-variant="coach">`) is a light neutral canvas (`#f4f4f6`, white cards, ink `#1f1f29`) with gold accents, and dark when the visitor presses the moon button in the Coach header: the choice is stored in localStorage (`mq-coach-theme`), an inline script in `<head>` (`BaseLayout.astro`) applies it as `<html data-theme="dark">` before paint, and without JavaScript the page stays light and the button stays hidden. The coach dark palette is the app pages' palette (a test keeps them equal). The Turnstile widget and the browser's theme colour follow the page theme.
 
 ### Section types

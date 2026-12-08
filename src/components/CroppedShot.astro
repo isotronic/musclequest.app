@@ -2,6 +2,7 @@
 import { Image, getImage } from "astro:assets";
 import type { ImageMetadata } from "astro";
 import { t, type Locale } from "../i18n/ui";
+import { COACH_LIGHT_THEME_AVAILABLE } from "../lib/coachTheme";
 // A coach app element crop (plan 157, decision 3): captured at 2x DPR, shown at about 1:1 CSS
 // size (half the file's pixel width, never wider than its column), with up to 3 numbered
 // callouts as real text over the image, so they translate and stay sharp. A press opens the
@@ -51,6 +52,8 @@ if (dark && (dark.width !== light.width || dark.height !== light.height)) {
 for (const c of callouts) {
   if (c.x < 0 || c.x > 100 || c.y < 0 || c.y > 100) throw new Error(`CroppedShot: callout "${c.label}" is off the image`);
 }
+// While light mode is held back only the dark capture renders (a missing one falls back to light).
+const darkOnly = !COACH_LIGHT_THEME_AVAILABLE && !!dark;
 const cssWidth = Math.round(light.width / 2);
 const fullLight = await getImage({ src: full?.light ?? light, format: "webp" });
 const fullDarkSrc = full ? full.dark : dark;
@@ -67,10 +70,17 @@ const sizes = minWidth
     <button type="button" data-lightbox-src={fullLight.src} data-lightbox-src-dark={fullDark?.src} data-lightbox-alt={alt}
       aria-label={t(locale, "screenshot.enlarge").replace("{alt}", alt)}
       class="block w-full cursor-zoom-in overflow-hidden rounded-xl border border-surface-2 bg-surface shadow-xl shadow-black/10">
-      <Image src={light} alt="" widths={widths} sizes={sizes} data-theme-shot={dark ? "light" : undefined}
-        loading={eager && !dark ? "eager" : "lazy"} fetchpriority={eager ? "high" : "auto"} class="block h-auto w-full" />
-      {dark && <Image src={dark} alt="" widths={widths} sizes={sizes} data-theme-shot="dark" loading="lazy"
-        fetchpriority={eager ? "high" : "auto"} class="h-auto w-full" />}
+      {darkOnly ? (
+        <Image src={dark!} alt="" widths={widths} sizes={sizes} loading={eager ? "eager" : "lazy"}
+          fetchpriority={eager ? "high" : "auto"} class="block h-auto w-full" />
+      ) : (
+        <>
+          <Image src={light} alt="" widths={widths} sizes={sizes} data-theme-shot={dark ? "light" : undefined}
+            loading={eager && !dark ? "eager" : "lazy"} fetchpriority={eager ? "high" : "auto"} class="block h-auto w-full" />
+          {dark && <Image src={dark} alt="" widths={widths} sizes={sizes} data-theme-shot="dark" loading="lazy"
+            fetchpriority={eager ? "high" : "auto"} class="h-auto w-full" />}
+        </>
+      )}
     </button>
     {callouts.map((c, i) => (
       <div aria-hidden="true" class="pointer-events-none absolute flex -translate-x-1/2 -translate-y-1/2 items-center gap-2"
