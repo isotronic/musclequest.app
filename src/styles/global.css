@@ -32,8 +32,9 @@
   --color-scrim: #1c150d;
   --font-sans: "Inter Variable", ui-sans-serif, system-ui, sans-serif;
 
-  /* The hero headline: text-5xl on a phone up to text-7xl on a desktop. */
-  --text-hero: clamp(3rem, 2.25rem + 3.2vw, 4.5rem);
+  /* The hero headline: text-5xl on a phone up to text-7xl on a desktop, and never wider than the
+     window allows at a larger browser text size (A11Y-02): the clamp grows with the root, 13vw caps it. */
+  --text-hero: min(clamp(3rem, 2.25rem + 3.2vw, 4.5rem), 13vw);
   --text-hero--line-height: 1.02;
   --text-hero--letter-spacing: -0.035em;
   /* Vertical rhythm between sections (py-section): 4rem on a phone up to 7rem. */

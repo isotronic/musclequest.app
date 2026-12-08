@@ -37,7 +37,7 @@ const tocItems = releases.map((r) => ({ id: r.version, title: `${r.version} · $
         <Toc label={t(locale, "changelog.contents")} items={tocItems} />
       </aside>
       <div class="max-w-3xl">
-        <label class="mb-8 block lg:hidden">
+        <label class="mb-8 block lg:hidden" hidden data-toc-jump>
           <span class="mb-1 block text-sm text-muted">{t(locale, "changelog.jumpTo")}</span>
           <select
             id="changelog-jump"

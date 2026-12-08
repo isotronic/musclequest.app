@@ -421,6 +421,9 @@ export function attachRequestForm(form: HTMLFormElement, messages: Messages): vo
     showFieldErrors(fieldErrors);
     if (state.status !== "sending") focusFirstInvalid(fieldErrors);
     showFormError(state.formError ? messages[state.formError] : null);
+    // A failed send leaves focus on the disabled button or the body: move it to the sentence that says
+    // what happened, so keyboard and screen reader users land on it (A11Y-03).
+    if (state.formError && Object.keys(fieldErrors).length === 0) formError.focus();
     updateButton();
   };
 

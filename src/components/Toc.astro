@@ -51,6 +51,10 @@ const itemClass =
 <script>
   import { activeId } from "../lib/scrollspy";
 
+  // The phone "Jump to" selects need this script to do anything, so they show only once it runs (A11Y-01);
+  // without JavaScript the page's noscript contents list stands in.
+  document.querySelectorAll<HTMLElement>("[data-toc-jump]").forEach((el) => (el.hidden = false));
+
   // The desktop menu and the phone dialog's copy each get their own highlight and visibility sync.
   document.querySelectorAll<HTMLElement>("[data-toc]").forEach((nav) => {
     const byHash = (a: HTMLAnchorElement) => document.getElementById(decodeURIComponent(a.hash.slice(1)));

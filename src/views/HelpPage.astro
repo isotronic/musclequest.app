@@ -40,7 +40,7 @@ const tocGroups = groups.map((g) => ({ id: g.id, title: g.title, items: g.sectio
       </aside>
       <div>
         <div class="mb-8 grid gap-3 sm:grid-cols-2">
-          <label class="block lg:hidden">
+          <label class="block lg:hidden" hidden data-toc-jump>
             <span class="mb-1 block text-sm text-muted">{t(locale, "help.jumpTo")}</span>
             <select
               id="help-jump"
