@@ -25,7 +25,8 @@ const navLinks: NavLink[] = variant === "coach"
       { href: localePath(locale, "/coach/"), label: t(locale, "nav.forCoaches"), pill: true },
     ];
 const links = navLinks.map((l) => ({ ...l, current: !l.section && Astro.url.pathname === l.href }));
-// The accent button: the Play Store on the app pages, the request form on the coach page.
+// The accent button: the Play Store on the app pages, the request form on the coach page. Below md
+// the app pages also show a short install pill beside the menu button (MKT-09).
 // The coach links are longer (German most of all), so that list shows from lg and the menu button below it.
 const cta = variant === "coach"
   ? { href: "#request", label: t(locale, "nav.requestAccess"), rel: undefined, "data-close": "" }
@@ -54,6 +55,9 @@ const linkAttrs = (l: (typeof links)[number]) => ({
           <span class="sr-only">{t(locale, "nav.darkMode")}</span>
           <svg aria-hidden="true" viewBox="0 0 24 24" class="size-5 group-aria-pressed:fill-current" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5Z" /></svg>
         </button>
+      )}
+      {variant !== "coach" && (
+        <a href={playUrl("header-phone")} rel="noopener" class="mr-1 whitespace-nowrap rounded-full bg-accent px-3 py-1.5 text-sm font-semibold text-on-accent hover:bg-accent-hover md:hidden">{t(locale, "nav.getAppShort")}</a>
       )}
       <button type="button" id="menu-open" class:list={["grid size-11 place-items-center rounded-lg hover:bg-surface", variant === "coach" ? "lg:hidden" : "md:hidden"]}
         aria-haspopup="dialog" aria-controls="mobile-menu" aria-expanded="false">

@@ -28,6 +28,8 @@ describe("t", () => {
     expect(t("de", "nav.requestAccess")).toBe("Zugang anfragen");
     expect(t("en", "nav.pricing")).toBe("Pricing");
     expect(t("de", "nav.pricing")).toBe("Preise");
+    expect(t("en", "nav.getAppShort")).toBe("Get the app");
+    expect(t("de", "nav.getAppShort")).toBe("App holen");
   });
   test("placeholders survive translation", () => {
     for (const [key, value] of Object.entries(en)) {
@@ -38,6 +40,11 @@ describe("t", () => {
 });
 
 describe("localePath", () => {
+  test("keeps a query string after the path", () => {
+    expect(localePath("en", "/coach/?src=home")).toBe("/coach/?src=home");
+    expect(localePath("de", "/coach/?src=home")).toBe("/de/coach/?src=home");
+    expect(localePath("de", "/coach?src=home#request")).toBe("/de/coach/?src=home#request");
+  });
   test("default locale has no prefix", () => {
     expect(localePath("en", "/help/")).toBe("/help/");
     expect(localePath("en", "/")).toBe("/");

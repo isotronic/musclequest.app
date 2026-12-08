@@ -22,6 +22,7 @@ const lastLarge = content.tiles.map((t) => t.size).lastIndexOf("large");
         class:list={[tile.size === "small" ? "max-sm:p-4" : "max-sm:col-span-2 max-sm:p-5", tile.size === "large" && index === lastLarge && "sm:max-lg:col-span-2"]}>
         {tile.text}
         {tile.cta && <span class="mt-3 block font-semibold text-accent-text">{tile.cta}</span>}
+        {tile.link && <a href={localePath(locale, tile.link.href)} class="relative z-10 mt-3 block font-semibold text-accent-text underline underline-offset-4 hover:no-underline">{tile.link.label}</a>}
         {tile.screenshot && (
           <Fragment slot="media">
             <div class="max-h-40 w-44 overflow-hidden sm:max-h-60 sm:w-52 lg:w-56">

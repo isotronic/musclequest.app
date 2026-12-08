@@ -6,6 +6,7 @@ import SectionHeading from "../components/SectionHeading.astro";
 import FeatureBlock from "../components/FeatureBlock.astro";
 import PrivacySection from "../components/PrivacySection.astro";
 import FeatureGrid from "../components/FeatureGrid.astro";
+import FounderStrip from "../components/FounderStrip.astro";
 import ProofStrip from "../components/ProofStrip.astro";
 import Band from "../components/Band.astro";
 import Faq from "../components/Faq.astro";
@@ -15,9 +16,9 @@ import photo from "../assets/photos/barbell-pull.jpg";
 import { getHome } from "../content/home";
 import { quotesFor } from "../data/proof";
 import { faqJsonLd, mobileAppJsonLd } from "../lib/seo";
-import { localePath, type SiteLocale } from "../i18n/ui";
-// Plan 157's home structure: hero, coach band, two features with loops and the privacy band,
-// the bento grid, quotes (only once there are some), the photo band, the FAQ and the closing card.
+import type { SiteLocale } from "../i18n/ui";
+// Plan 157's home structure (plan 159: no coach band, the trainer link is in the bento): hero, two
+// features with loops, the privacy band, the founder strip, the bento grid, quotes (only once there are some), the photo band, the FAQ and the closing card.
 interface Props { locale: SiteLocale }
 const { locale } = Astro.props;
 const home = getHome(locale);
@@ -26,13 +27,6 @@ const hasQuotes = quotesFor(locale).length > 0;
 <BaseLayout locale={locale} title={home.meta.title} description={home.meta.description} path="/"
   jsonLd={[mobileAppJsonLd(), faqJsonLd(home.faq.items)]}>
   <Hero content={home.hero} locale={locale} />
-  <aside aria-label={home.coachBand.lead} class="border-y border-surface-2 bg-surface px-4 py-5 sm:px-6">
-    <p class="mx-auto flex max-w-6xl flex-wrap items-baseline gap-x-3 gap-y-1 text-pretty">
-      <span class="font-semibold">{home.coachBand.lead}</span>
-      <span class="text-muted">{home.coachBand.text}</span>
-      <a href={localePath(locale, home.coachBand.link.href)} class="font-medium text-accent-text underline underline-offset-4 hover:no-underline">{home.coachBand.link.label}</a>
-    </p>
-  </aside>
   <Section id="features" class="max-md:py-12">
     <span id="screenshots"></span><!-- legacy anchor from the old site -->
     <SectionHeading title={home.features.intro.title} intro={home.features.intro.text} />
@@ -40,7 +34,8 @@ const hasQuotes = quotesFor(locale).length > 0;
       {home.features.blocks.map((b, i) => <FeatureBlock block={b} flip={i % 2 === 1} locale={locale} />)}
     </div>
   </Section>
-  <PrivacySection content={home.privacy} />
+  <PrivacySection content={home.privacy} locale={locale} />
+  <FounderStrip content={home.founder} locale={locale} />
   <FeatureGrid content={home.more} locale={locale} />
   {hasQuotes && (
     <Section id="quotes" class="pt-0 md:pt-0"><ProofStrip show="quotes" locale={locale} /></Section>

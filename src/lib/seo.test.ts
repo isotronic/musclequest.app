@@ -61,3 +61,8 @@ test("mobileAppJsonLd adds aggregateRating only with passing proof and a rating 
 test("mobileAppJsonLd prices in GBP", () => {
   expect((mobileAppJsonLd() as any).offers.priceCurrency).toBe("GBP");
 });
+
+test("playUrl tags the phone header pill and the privacy band (plan 159)", () => {
+  expect(new URL(playUrl("header-phone")).searchParams.get("utm_campaign")).toBe("header-phone");
+  expect(new URL(playUrl("privacy")).searchParams.get("utm_campaign")).toBe("privacy");
+});

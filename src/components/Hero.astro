@@ -5,12 +5,13 @@ import ProofStrip from "./ProofStrip.astro";
 import { t, type Locale } from "../i18n/ui";
 import type { HomeContent } from "../content/home/types";
 // The home hero: the platform pill, the headline at full size (the page's one bold moment), the lede,
-// the Play badge with the platform line, and the proof line under it (renders nothing until src/data/proof.ts has numbers). The phone
-// stands on the coach band below; on a phone only its top half shows, to keep the page short.
+// the Play badge with the platform line, and the proof line under it (renders nothing until
+// src/data/proof.ts has numbers). The phone stands on the hero's bottom rule; on a phone only its
+// top half shows, to keep the page short.
 interface Props { content: HomeContent["hero"]; locale: Locale }
 const { content, locale } = Astro.props;
 ---
-<section class="overflow-hidden px-4 pt-10 sm:px-6 md:pt-20">
+<section class="overflow-hidden border-b border-surface-2 px-4 pt-10 sm:px-6 md:pt-20">
   <div class="mx-auto grid max-w-6xl items-end gap-10 md:grid-cols-[1.3fr_0.7fr] md:gap-12">
     <div class="pb-2 md:pb-28">
       <p class="inline-flex items-center gap-2 rounded-full border border-surface-2 px-3 py-1 text-sm text-muted">

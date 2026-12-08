@@ -18,7 +18,7 @@ describe("German home content", () => {
     expect(de.faq.items).toHaveLength(en.faq.items.length);
   });
   test("links point at the same English paths (the components localise them)", () => {
-    expect(de.coachBand.link.href).toBe(en.coachBand.link.href);
+    expect(de.more.tiles.map((x) => x.link?.href)).toEqual(en.more.tiles.map((x) => x.link?.href));
     expect(de.faq.items.map((i) => i.link?.href)).toEqual(en.faq.items.map((i) => i.link?.href));
   });
 });
@@ -28,8 +28,23 @@ describe("home content", () => {
     expect(en.hero.titleLead).toBe("The workout tracker that's actually free.");
     expect(en.hero.titleAccent).toBe("No ads. No subscription. No account.");
   });
-  test("the coach band links the coach page", () => {
-    expect(en.coachBand.link.href).toBe("/coach/");
+  test("the coach band is gone and the coaching tile links the coach page (STR-02)", () => {
+    for (const c of [en, de]) expect(Object.keys(c)).not.toContain("coachBand");
+    expect(en.more.tiles.find((x) => x.id === "coaching")!.link).toEqual({ label: "Are you a trainer? See MuscleQuest Coach", href: "/coach/?src=home" });
+    expect(de.more.tiles.find((x) => x.id === "coaching")!.link).toEqual({ label: "Du bist Trainer? MuscleQuest Coach ansehen", href: "/coach/?src=home" });
+  });
+  test("the founder strip says why it is free (CPY-H8)", () => {
+    expect(en.founder).toEqual({
+      title: "Why is it free?",
+      text: "I'm Joseph. I build MuscleQuest on my own and train with it every week. It costs little to run because your training stays on your phone, and trainers pay for the coaching tools, so there is nothing to sell: no ads, no data, no subscription.",
+      link: "Every update since 2024",
+    });
+    expect(de.founder).toEqual({
+      title: "Warum kostenlos?",
+      text: "Ich bin Joseph. Ich entwickle MuscleQuest allein und trainiere selbst jede Woche damit. Der Betrieb kostet wenig, weil dein Training auf deinem Handy bleibt und Trainer für die Coaching-Werkzeuge zahlen. Deshalb gibt es nichts zu verkaufen: keine Werbung, keine Daten, kein Abo.",
+      link: "Jede Neuerung seit 2024",
+    });
+    for (const c of [en, de]) for (const v of Object.values(c.founder)) expect(v).not.toContain("\u2014");
   });
   test("the closing card's title is CPY-H5's", () => {
     expect(en.download.title).toBe("Your next PR starts here");

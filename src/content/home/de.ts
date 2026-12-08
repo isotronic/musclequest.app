@@ -14,11 +14,6 @@ export const home: HomeContent = {
     platformNote: "Heute für Android. iPhone ist geplant.",
     screenshotAlt: "MuscleQuest-Startseite: drei von vier Trainingstagen in dieser Woche erledigt, das heutige Training Unterkörper 2 mit Start-Button und Deine Lifts mit ihren Steigerungen",
   },
-  coachBand: {
-    lead: "Du coachst Klienten?",
-    text: "Mit MuscleQuest Coach landen deine Pläne in dieser App.",
-    link: { label: "MuscleQuest Coach ansehen", href: "/coach/" },
-  },
   features: {
     intro: { title: "Gemacht für den nächsten Satz", text: "Schnell erfassen, Fortschritt sehen, Daten auf deinem Handy." },
     blocks: [
@@ -50,6 +45,11 @@ export const home: HomeContent = {
       { title: "Jederzeit löschen", text: "Konto und Cloud-Daten löschst du in den Einstellungen, wann du willst." },
     ],
   },
+  founder: {
+    title: "Warum kostenlos?",
+    text: "Ich bin Joseph. Ich entwickle MuscleQuest allein und trainiere selbst jede Woche damit. Der Betrieb kostet wenig, weil dein Training auf deinem Handy bleibt und Trainer für die Coaching-Werkzeuge zahlen. Deshalb gibt es nichts zu verkaufen: keine Werbung, keine Daten, kein Abo.",
+    link: "Jede Neuerung seit 2024",
+  },
   more: {
     title: "Und alles andere",
     tiles: [
@@ -66,7 +66,7 @@ export const home: HomeContent = {
       { id: "stats", title: "Statistiken, die du selbst anordnest", text: "Volumen, Trainings-Split, Sätze pro Muskel und jeder Trainingstag auf einen Blick, dazu Wochen- und Monatsrückblicke zum Teilen.", size: "large", screenshot: "stats", screenshotAlt: "Statistik-Bildschirm mit Wochenrückblick, Lifts mit dem Verlauf des Einer-Wiederholungs-Maximums für Bankdrücken, Kniebeuge und rumänisches Kreuzheben und aktuellen Rekorden" },
       { id: "measurements", title: "Mehr messen als die Hantel", text: "Körpergewicht, Körperfett, Umfänge oder eigene Messwerte, jeder mit seinem Diagramm.", size: "large", screenshot: "measurements", screenshotAlt: "Messwerte-Bildschirm mit einem Körpergewichts-Diagramm über 90 Tage, von 84,6 auf 82,5 kg fallend, und dem Eingabeformular für Körpergewicht, Körperfett, Taille und Hüfte" },
       { id: "friends", title: "Trainiere mit Freunden", text: "Sieh, was Freunde teilen, und übernimm ihre Pläne. Was du teilst, wählst du selbst.", size: "large", screenshot: "friendProfile", screenshotAlt: "Ein Freundesprofil mit 23 Rekorden, 45 Trainings und 1 geteilten Eintrag, dazu eine Liste der neuesten Kraftrekorde" },
-      { id: "coaching", title: "Trainiere mit deinem Trainer", text: "Mit dem Code deines Trainers landet sein Plan in der App, mit seinen Hinweisen zu jeder Übung. Deine Einheiten sieht er, sobald du zustimmst.", size: "large", screenshot: "coachPlan", screenshotAlt: "Ein Plan vom Trainer: Strength Block, Woche 1 von 4, mit dem Hinweis, dass der Trainer ihn verwaltet, den Trainings Upper und Lower und einer Schaltfläche Start Upper" },
+      { id: "coaching", link: { label: "Du bist Trainer? MuscleQuest Coach ansehen", href: "/coach/?src=home" }, title: "Trainiere mit deinem Trainer", text: "Mit dem Code deines Trainers landet sein Plan in der App, mit seinen Hinweisen zu jeder Übung. Deine Einheiten sieht er, sobald du zustimmst.", size: "large", screenshot: "coachPlan", screenshotAlt: "Ein Plan vom Trainer: Strength Block, Woche 1 von 4, mit dem Hinweis, dass der Trainer ihn verwaltet, den Trainings Upper und Lower und einer Schaltfläche Start Upper" },
       { id: "exercises", title: "Über 1.200 Übungen", text: "Animierte Demos und eine Suche, die RDL, OHP und Tippfehler versteht.", size: "small" },
       { id: "reminders", title: "Trainings\u00ADerinnerungen", text: "An den Trainingstagen deines Plans, mit dem Namen des Trainings.", size: "small" },
       { id: "languages", title: "Vier Sprachen", text: "Deutsch, English, Español und Français, dazu kg oder lbs.", size: "small" },

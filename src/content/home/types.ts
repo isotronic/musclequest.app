@@ -7,18 +7,18 @@ export type FaqContent = { title: string; items: { question: string; answer: str
 export type LoopId = "log-set" | "pr-chart";
 
 /** A bento tile: the large one carries a screenshot that bleeds off the tile's bottom edge. */
-export type BentoTileContent = { id: string; title: string; text: string; size: "small" | "large"; /** A page the tile links to; "/plans/" resolves to the language's plan index. */ href?: string; /** Visible link text at the end of a tile with `href` (UI-H8); the whole tile stays the link. */ cta?: string; screenshot?: ScreenshotId; screenshotAlt?: string };
+export type BentoTileContent = { id: string; title: string; text: string; size: "small" | "large"; /** A page the tile links to; "/plans/" resolves to the language's plan index. */ href?: string; /** Visible link text at the end of a tile with `href` (UI-H8); the whole tile stays the link. */ cta?: string; /** A text link at the tile's end, for a tile that is not itself a link (the coaching tile to /coach/). */ link?: { label: string; href: string }; screenshot?: ScreenshotId; screenshotAlt?: string };
 
 export type HomeContent = {
   meta: { title: string; description: string };
   /** `platformNote` sits under the Play badge (UI-H9). */
   hero: { titleLead: string; titleAccent: string; lede: string; platformNote: string; screenshotAlt: string };
-  /** The one-line band under the hero that sends trainers to /coach/. */
-  coachBand: { lead: string; text: string; link: { label: string; href: string } };
   /** The two big features with a loop. `loopText` is the loop's text equivalent, shown under it. */
   features: { intro: { title: string; text: string }; blocks: { id: string; title: string; text: string; bullets: string[]; loop: LoopId; loopText: string }[] };
   /** The third big feature, said as a statement on the warm band. */
   privacy: { title: string; statement: string; items: { title: string; text: string }[] };
+  /** "Why is it free?" beside the founder's photo (CPY-H8); `link` goes to the changelog. */
+  founder: { title: string; text: string; link: string };
   /** Plans, Stats, Measurements, Friends, the trainer, then the small things. */
   more: { title: string; tiles: BentoTileContent[] };
   /** The photo band: one short statement over the photo. */
