@@ -134,6 +134,8 @@ export type CoachContent = {
       messageTooLong: string;
       network: string;
       server: string;
+      /** The route answered 429: too many requests from this connection. */
+      rateLimited: string;
       turnstile: string;
     };
     noScript: string;

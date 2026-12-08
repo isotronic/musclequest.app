@@ -40,7 +40,7 @@ export const coach: CoachContent = {
     },
     steps: [
       { title: "Plan bauen", text: "Blöcke, Wochen, Sätze und Hinweise. Starten Sie mit einer Ihrer Vorlagen oder bei null, mit über 1.200 Übungen aus der Bibliothek und Ihren eigenen." },
-      { title: "Klient einladen", text: "Schicken Sie einen Code. Ihr Klient gibt ihn in der MuscleQuest-App ein und wählt, was er mit Ihnen teilt und ab wann." },
+      { title: "Klient einladen", text: "Schicken Sie einen Code. Ihr Klient gibt ihn in der MuscleQuest-App ein, stimmt dem Teilen zu und wählt, ab wann." },
       { title: "Daten kommen an", text: "Jeder geloggte Satz erscheint in Ihrer Klientenansicht, und Sie sehen, wie sich die Einheit angefühlt hat. Ändern Sie den Plan, ist die Änderung bei der nächsten Synchronisierung auf dem Handy Ihres Klienten." },
     ],
   },
@@ -50,7 +50,7 @@ export const coach: CoachContent = {
     items: [
       { title: "Ihre Klienten zahlen nichts", text: "Und sie bekommen einen vollwertigen Trainingstracker statt einer dünnen Begleit-App: Pläne, Verlauf, Statistiken und Bestleistungen, kostenlos und ohne Werbung." },
       { title: "Funktioniert auch im Kellerstudio", text: "Klienten loggen offline. Die Einheit kommt bei Ihnen an, sobald das Handy wieder online ist." },
-      { title: "Der Verlauf gehört Ihren Klienten", text: "Ihr Training liegt auf ihrem Handy und bleibt bei ihnen, wenn sie weiterziehen. Sie entscheiden, was Sie sehen, und ab wann." },
+      { title: "Der Verlauf gehört Ihren Klienten", text: "Ihr Training liegt auf ihrem Handy und bleibt bei ihnen, wenn sie weiterziehen. Sie entscheiden, ob Sie ihr Training sehen, und ab wann." },
       { title: "Echte Blöcke mit Deload", text: "Wochen mit eigenen Zielen, eine Deload-Woche und Vorlagen, die Sie für mehrere Klienten nutzen. Keine Trainingsliste, viermal kopiert." },
       { title: "Progression, die Sie freigeben", text: "Die App schlägt anhand der Sätze den nächsten Schritt vor. Pro Plan legen Sie fest, ob Vorschläge direkt beim Klienten ankommen oder auf Sie warten, bis Sie sie genehmigen, bearbeiten oder ablehnen." },
     ],
@@ -70,7 +70,7 @@ export const coach: CoachContent = {
       {
         id: "history",
         title: "Sehen, was wirklich passiert ist",
-        text: "Abgeschlossene Trainings Satz für Satz, mit den Notizen, der Anstrengung und den Erholungsbewertungen Ihres Klienten. Wochenvolumen, Bestleistungen und Körpermaße nur einen Tab entfernt.",
+        text: "Abgeschlossene Trainings Satz für Satz, mit den Notizen und der Anstrengung Ihres Klienten. Erholungsbewertungen, Wochenvolumen, Bestleistungen und Körpermaße sind nur einen Tab entfernt.",
         bullets: ["Verlauf ab dem Tag der Verbindung, oder weiter zurück, wenn der Klient ihn teilt", "Einen vertippten Satz korrigieren, nachvollziehbar protokolliert", "Älteren Verlauf später anfragen"],
         shot: "session",
         shotAlt: "Eine abgeschlossene Einheit Lower eines Klienten: seine Notiz \"Felt strong today. Squats moved well until the last set.\", keine Abweichungen vom Plan und die Kniebeuge Satz für Satz mit Gewicht, Wiederholungen, Anstrengung und Plan, dazu eine Notiz zum letzten Satz. Die Coach-App ist auf Englisch.",
@@ -98,7 +98,7 @@ export const coach: CoachContent = {
   },
   clients: {
     title: "Ihre Klienten bekommen eine echte Trainings-App, keine dünne Begleit-App",
-    intro: "MuscleQuest ist ein vollwertiger Trainingstracker. Klienten können neben Ihren Einheiten auch eigene loggen, ihren Verlauf behalten, wenn sie weiterziehen, und selbst entscheiden, was Sie sehen.",
+    intro: "MuscleQuest ist ein vollwertiger Trainingstracker. Klienten können neben Ihren Einheiten auch eigene loggen, ihren Verlauf behalten, wenn sie weiterziehen, und selbst entscheiden, ob Sie ihr Training sehen.",
     columns: [
       {
         title: "Loggen, das sie wirklich machen",
@@ -108,13 +108,13 @@ export const coach: CoachContent = {
       },
       {
         title: "Einwilligung eingebaut",
-        text: "Klienten wählen, was sie teilen und ab wann, und können das Teilen jederzeit pausieren oder die Verbindung trennen.",
+        text: "Klienten stimmen dem Teilen zu und wählen, ab wann. Sie können das Teilen jederzeit pausieren oder die Verbindung trennen.",
         screenshot: "phoneSharing",
         screenshotAlt: "Der Bildschirm Teilen mit Ihrem Trainer in der MuscleQuest-App: was geteilt wird, seit wann, Teilen pausieren, Synchronisieren, die Anfrage zur Datenlöschung und Trennen",
       },
       {
         title: "Ihre Klienten behalten ihre Daten",
-        text: "Verlauf, Bestleistungen und Statistiken liegen auf ihrem Handy, Sicherungen in der EU. Kostenlos und ohne Werbung.",
+        text: "Verlauf, Bestleistungen und Statistiken bleiben auf ihrem Handy. Geteilte Daten liegen in der EU, verschlüsselte Sicherungen im Vereinigten Königreich. Kostenlos, ohne Werbung.",
         screenshot: "stats",
         screenshotAlt: "Statistiken in der MuscleQuest-App mit Wochenauswertung, Summen für Trainings, Volumen und Zeit, letzten Trainings und Bestleistungen",
       },
@@ -135,7 +135,7 @@ export const coach: CoachContent = {
     title: "Gründungs-Trainer",
     offer: "Kostenlos bis zum Start. Danach zahlen Pilot-Trainer die Hälfte, ab {price} im Monat, und ihr Preis steigt nie, solange das Abo besteht.",
     offerNote: "Nach dem Start coacht jeder Trainer bis zu 5 Klienten kostenlos. Den Starttermin erfahren Sie per E-Mail mindestens 30 Tage vorher, und nichts wird von selbst kostenpflichtig.",
-    spots: "{n} Pilotplätze",
+    spots: "Pilotphase für {n} Trainer",
     bullets: ["Persönliche Einrichtung: ein 20-minütiges Gespräch, in dem wir gemeinsam Ihre erste Vorlage bauen", "Ein direkter Draht zum Entwickler", "Ihr Feedback bestimmt, was als Nächstes kommt"],
     founder: {
       name: "Joseph Bouqdib",
@@ -183,6 +183,7 @@ export const coach: CoachContent = {
       messageTooLong: "Ihre Nachricht darf höchstens 2.000 Zeichen lang sein.",
       network: "Der Server war nicht erreichbar. Prüfen Sie Ihre Verbindung und versuchen Sie es noch einmal, oder schreiben Sie an coach@musclequest.app.",
       server: "Bei uns ist etwas schiefgelaufen. Bitte versuchen Sie es noch einmal, oder schreiben Sie an coach@musclequest.app.",
+      rateLimited: "Zu viele Anfragen von dieser Verbindung. Versuchen Sie es in einer Stunde erneut oder schreiben Sie an coach@musclequest.app.",
       turnstile: "Die Sicherheitsprüfung wurde nicht abgeschlossen. Laden Sie die Seite neu und versuchen Sie es noch einmal, oder schreiben Sie an coach@musclequest.app.",
     },
     noScript: "Dieses Formular braucht JavaScript. Schalten Sie es ein, oder schreiben Sie an coach@musclequest.app.",
@@ -196,18 +197,18 @@ export const coach: CoachContent = {
       { question: "Wo werden die Daten gespeichert?", answer: "Die Trainingsdaten liegen auf dem Handy Ihres Klienten. Was er mit Ihnen teilt, wird in der EU gespeichert (Supabase, Irland) und Ihnen im Browser angezeigt. Die Übungsanimationen kommen von Cloudflare." },
       {
         question: "Ist es DSGVO-konform? Gibt es einen Auftragsverarbeitungsvertrag (AVV)?",
-        answer: "Sie sind Verantwortlicher für die Daten Ihrer Klienten, und MuscleQuest ist Ihr Auftragsverarbeiter nach einem Auftragsverarbeitungsvertrag (AVV). Er ist Teil der Pilotbedingungen, die Sie bei der ersten Anmeldung annehmen. Geteilte Daten werden in der EU gespeichert, und Ihre Klienten wählen, was sie teilen.",
+        answer: "Sie sind Verantwortlicher für die Daten Ihrer Klienten, und MuscleQuest ist Ihr Auftragsverarbeiter nach einem Auftragsverarbeitungsvertrag (AVV). Er ist Teil der Pilotbedingungen, die Sie bei der ersten Anmeldung annehmen. Trainingsdaten liegen auf dem Handy Ihres Klienten. Geteilte Daten liegen in der EU (Supabase, Irland); verschlüsselte Sicherungen werden 30 Tage im Vereinigten Königreich aufbewahrt, für das ein Angemessenheitsbeschluss der EU gilt. Ihre Klienten stimmen dem Teilen in der App zu und können es jederzeit pausieren oder die Verbindung trennen.",
         link: { label: "AVV und Pilotbedingungen lesen (auf Englisch).", href: "https://coach.musclequest.app/legal" },
       },
       { question: "Kann ich meine bestehenden Pläne mitbringen?", answer: "Vorerst bauen Sie sie einmal im Builder als Vorlagen nach. Einen Import aus Tabellen gibt es noch nicht." },
       { question: "Kann ich die Daten meiner Klienten exportieren?", answer: "Noch nicht per Knopfdruck. Jeden Plan und jede Vorlage können Sie drucken. Wenn Sie die Pilotphase verlassen, bekommen Sie auf Anfrage innerhalb von 30 Tagen einen Export Ihrer Pläne und Vorlagen, und die Daten Ihrer Klienten werden so zurückgegeben oder gelöscht, wie es der Auftragsverarbeitungsvertrag festlegt. Ihre Klienten können ihren eigenen Trainingsverlauf jederzeit aus der MuscleQuest-App exportieren." },
       { question: "Kann ich mein Logo einbinden?", answer: "Noch nicht. Ihr eigenes Logo ist für ein späteres Update geplant." },
       { question: "Können Klienten mir Nachrichten schreiben?", answer: "Noch nicht. Nachrichten zwischen Ihnen und Ihren Klienten sind für ein späteres Update geplant. Schon jetzt können Klienten eine Notiz zu einer Einheit oder zu einem einzelnen Satz hinterlassen, und Sie sehen sie in ihrem Verlauf." },
-      { question: "Was passiert, wenn ein Klient nicht mehr mit mir trainiert?", answer: "Sie legen pro Organisation fest, ob seine Trainerpläne als eigene Pläne auf seinem Handy bleiben oder entfernt werden. Sein Trainingsverlauf bleibt immer bei ihm. Ihre Aufzeichnungen über das Coaching bleiben bei Ihnen." },
+      { question: "Was passiert, wenn ein Klient nicht mehr mit mir trainiert?", answer: "Sie legen pro Organisation fest, ob seine Trainerpläne als eigene Pläne auf seinem Handy bleiben oder entfernt werden. Sein Trainingsverlauf bleibt immer bei ihm. Ihre Aufzeichnungen über das Coaching bleiben bei Ihnen, außer der Klient verlangt ihre Löschung." },
       { question: "Was kostet es nach der Pilotphase?", answer: "Bis zum allgemeinen Start nichts. Die kostenpflichtigen Tarife und ihre Preise stehen in der Preistabelle oben. Preise, Starttermin und der Umfang des kostenlosen Tarifs erreichen Sie per E-Mail mindestens 30 Tage vor dem Start, und nichts wird von selbst kostenpflichtig. Nach dem Start coacht jeder Trainer bis zu 5 Klienten kostenlos. Pilot-Trainer sichern sich einen Gründungspreis: die Hälfte des Startpreises des kostenpflichtigen Tarifs, den sie zuerst wählen. Er steigt nie, solange das kostenpflichtige Abo ohne Unterbrechung weiterläuft. Wechseln Sie in einen anderen kostenpflichtigen Tarif, zahlen Sie am Tag des Wechsels die Hälfte von dessen Preis, ebenfalls fest. Der Gründungspreis endet, wenn das Abo endet.", link: { label: "Pilotbedingungen lesen (auf Englisch).", href: "https://coach.musclequest.app/legal" } },
-      { question: "Wie bekomme ich Zugang?", answer: "Füllen Sie das Formular aus. Joseph richtet Ihre Organisation selbst ein, meldet sich innerhalb von zwei Tagen per E-Mail und vereinbart ein 20-minütiges Gespräch, in dem Sie gemeinsam Ihre erste Vorlage bauen." },
+      { question: "Wie frage ich Zugang an?", answer: "Füllen Sie das Formular aus. Joseph richtet Ihre Organisation selbst ein, meldet sich innerhalb von zwei Tagen per E-Mail und vereinbart ein 20-minütiges Gespräch, in dem Sie gemeinsam Ihre erste Vorlage bauen." },
     ],
   },
-  closing: { title: "Bereit, jeden Satz zu sehen?", text: "Steigen Sie in die Pilotphase ein: kostenlos bis zum Start, gemeinsam mit Ihnen eingerichtet.", button: "Frühen Zugang anfragen" },
+  closing: { title: "Bereit, jeden Satz zu sehen?", text: "Kostenlos bis zum Start, eingerichtet mit Ihnen in einem Gespräch.", button: "Zugang anfragen" },
   config,
 };

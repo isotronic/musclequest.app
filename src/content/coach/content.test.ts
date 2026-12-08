@@ -131,6 +131,38 @@ describe("coach content", () => {
     expect(PILOT_SPOTS === null || (Number.isInteger(PILOT_SPOTS) && PILOT_SPOTS > 0)).toBe(true);
   });
 
+  test("coach claims match the app (audit 2026-12-08)", () => {
+    for (const content of [en, de]) {
+      const all = strings(content);
+      for (const [path, text] of all) {
+        expect(text, path).not.toMatch(/(choose|decide) what (to share|you see|they share)|wählen, was|entscheiden, was Sie sehen/i);
+        expect(text, path).not.toMatch(/backups in the EU|Sicherungen in der EU/);
+      }
+      const gdpr = content.faq.items.find((i) => /GDPR|DSGVO/.test(i.question))!;
+      expect(gdpr.answer).toContain(content === en ? "Ireland" : "Irland");
+      expect(gdpr.answer).toContain("30");
+      expect(content.early.spots).toContain("{n}");
+    }
+    expect(en.how.steps[1]!.text).toBe("Send them a code. They enter it in the MuscleQuest app, agree to share, and choose from when.");
+    expect(de.how.steps[1]!.text).toBe("Schicken Sie einen Code. Ihr Klient gibt ihn in der MuscleQuest-App ein, stimmt dem Teilen zu und wählt, ab wann.");
+    expect(en.early.spots).toBe("Pilot limited to {n} trainers");
+    expect(de.early.spots).toBe("Pilotphase für {n} Trainer");
+    expect(en.closing.text).toBe("Free until launch, set up with you on a call.");
+    expect(de.closing.text).toBe("Kostenlos bis zum Start, eingerichtet mit Ihnen in einem Gespräch.");
+    expect(en.closing.button).toBe("Request access");
+    expect(de.closing.button).toBe("Zugang anfragen");
+    for (const [path, text] of strings(en)) {
+      if (path === ".hero.primary") continue;
+      expect(text, path).not.toMatch(/Request early access|Join the pilot|get access/i);
+    }
+    for (const [path, text] of strings(de)) {
+      if (path === ".hero.primary") continue;
+      expect(text, path).not.toMatch(/Frühen Zugang anfragen|Steigen Sie in die Pilotphase ein|bekomme ich Zugang/);
+    }
+    expect(en.form.errors.rateLimited).toBe("Too many requests from this connection. Try again in an hour, or email coach@musclequest.app.");
+    expect(de.form.errors.rateLimited).toBe("Zu viele Anfragen von dieser Verbindung. Versuchen Sie es in einer Stunde erneut oder schreiben Sie an coach@musclequest.app.");
+  });
+
   test("the personal setup call replaces the two-day setup line, and the thank-you says the same", () => {
     expect(en.early.bullets[0]).toBe("Personal setup: a 20-minute call to build your first template together");
     for (const content of [en, de]) {

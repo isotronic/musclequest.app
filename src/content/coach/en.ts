@@ -38,7 +38,7 @@ export const coach: CoachContent = {
     },
     steps: [
       { title: "Build the plan", text: "Blocks, weeks, sets and cues. Start from one of your templates or from scratch, with over 1,200 library exercises and your own." },
-      { title: "Invite the client", text: "Send them a code. They enter it in the MuscleQuest app and choose what to share with you and from when." },
+      { title: "Invite the client", text: "Send them a code. They enter it in the MuscleQuest app, agree to share, and choose from when." },
       { title: "Watch the data come in", text: "Every set they log shows up in your client view, with how the session felt. Change the plan, and the change is on their phone at the next sync." },
     ],
   },
@@ -48,7 +48,7 @@ export const coach: CoachContent = {
     items: [
       { title: "Your clients pay nothing", text: "And they get a full workout tracker, not a thin companion app: plans, history, stats and PRs, free and without ads." },
       { title: "It works in a basement gym", text: "Clients log offline. The session reaches you once the phone is back online." },
-      { title: "Clients own their history", text: "Their training lives on their phone and stays with them if they move on. They choose what you see, and from when." },
+      { title: "Clients own their history", text: "Their training lives on their phone and stays with them if they move on. They decide whether you see their training, and from when." },
       { title: "Real blocks, with deloads", text: "Weeks with their own targets, a deload week, and templates you reuse across clients. Not one workout list copied four times." },
       { title: "Progression you approve", text: "The app suggests the next step from how the sets went. Per plan, you decide whether suggestions go straight to the client or wait for you to approve, edit or reject them." },
     ],
@@ -68,7 +68,7 @@ export const coach: CoachContent = {
       {
         id: "history",
         title: "See what actually happened",
-        text: "Completed workouts set by set, with the client's notes, effort and recovery ratings. Weekly volume, PRs and body measurements one tab away.",
+        text: "Completed workouts set by set, with the client's notes and effort. Recovery ratings, weekly volume, PRs and body measurements are one tab away.",
         bullets: ["History back to the day they joined, or further if they choose to share it", "Correct a mistyped set, with an audit trail", "Ask for older history later"],
         shot: "session",
         shotAlt: "A client's completed Lower session: their note \"Felt strong today. Squats moved well until the last set.\", no changes from the plan, and the back squat set by set with weight, reps, effort and plan, plus a note on the last set",
@@ -96,7 +96,7 @@ export const coach: CoachContent = {
   },
   clients: {
     title: "Your clients get a real training app, not a thin companion",
-    intro: "MuscleQuest is a full workout tracker in its own right. Clients can log their own sessions alongside yours, keep their history when they move on, and decide what you see.",
+    intro: "MuscleQuest is a full workout tracker in its own right. Clients can log their own sessions alongside yours, keep their history when they move on, and decide whether you see their training.",
     columns: [
       {
         title: "Logging they'll actually do",
@@ -106,13 +106,13 @@ export const coach: CoachContent = {
       },
       {
         title: "Consent built in",
-        text: "Clients choose what to share and from when. They can pause sharing or disconnect any time.",
+        text: "Clients agree to sharing and choose from when. They can pause sharing or disconnect any time.",
         screenshot: "phoneSharing",
         screenshotAlt: "The Sharing with your trainer screen in the MuscleQuest app: what is shared, since when, pause sharing, sync, the data deletion request and disconnect",
       },
       {
         title: "Their data stays theirs",
-        text: "History, PRs and stats live on their phone, with backups in the EU. Free, no ads.",
+        text: "History, PRs and stats live on their phone. Shared data is stored in the EU, with encrypted backups in the UK. Free, no ads.",
         screenshot: "stats",
         screenshotAlt: "Stats screen in the MuscleQuest app with weekly insights, totals for workouts, volume and time, recent workouts and PRs",
       },
@@ -133,7 +133,7 @@ export const coach: CoachContent = {
     title: "Founding trainers",
     offer: "Free until launch. Then pilot trainers pay half, from {price} a month, and their price never goes up while they stay subscribed.",
     offerNote: "After launch, every trainer can coach up to 5 clients free. The launch date reaches you by email at least 30 days before, and nothing switches to a paid plan by itself.",
-    spots: "{n} pilot spots",
+    spots: "Pilot limited to {n} trainers",
     bullets: ["Personal setup: a 20-minute call to build your first template together", "A direct line to the developer", "Your feedback shapes the roadmap"],
     founder: {
       name: "Joseph Bouqdib",
@@ -181,6 +181,7 @@ export const coach: CoachContent = {
       messageTooLong: "Use up to 2,000 characters for your message.",
       network: "Could not reach the server. Check your connection and try again, or email coach@musclequest.app.",
       server: "Something went wrong on our side. Please try again, or email coach@musclequest.app.",
+      rateLimited: "Too many requests from this connection. Try again in an hour, or email coach@musclequest.app.",
       turnstile: "The security check did not finish. Reload the page and try again, or email coach@musclequest.app.",
     },
     noScript: "This form needs JavaScript. Turn it on, or email coach@musclequest.app.",
@@ -194,18 +195,18 @@ export const coach: CoachContent = {
       { question: "Where is the data stored?", answer: "Training data lives on your client's phone. What they share with you is stored in the EU (Supabase, Ireland) and shown to you in the browser. Exercise animations come from Cloudflare." },
       {
         question: "Is it GDPR-compliant? Do you sign a data processing agreement?",
-        answer: "You are the controller of your clients' data, and MuscleQuest acts as your processor under a data processing agreement (DPA). The DPA is part of the pilot terms you accept at your first sign-in. Shared data is stored in the EU, and your clients choose what they share.",
+        answer: "You are the controller of your clients' data, and MuscleQuest acts as your processor under a data processing agreement (DPA). The DPA is part of the pilot terms you accept at your first sign-in. Training data lives on your client's phone. What they share is stored in the EU (Supabase, Ireland); encrypted backups are kept for 30 days in the UK, which the EU recognises as adequate. Your clients agree to sharing in the app and can pause it or disconnect at any time.",
         link: { label: "Read the DPA and the pilot terms.", href: "https://coach.musclequest.app/legal" },
       },
       { question: "Can I bring my existing plans?", answer: "You rebuild them in the builder for now, once, as templates. There is no spreadsheet import yet." },
       { question: "Can I export my clients' data?", answer: "Not from a button yet. You can print any plan or template. If you leave the pilot, you get an export of your plans and templates on request within 30 days, and your clients' data is returned or deleted as the data processing agreement says. Your clients can export their own training history from the MuscleQuest app at any time." },
       { question: "Can I add my logo?", answer: "Not yet. Your own logo is planned for a later update." },
       { question: "Can clients message me?", answer: "Not yet. Messages between you and your clients are planned for a later update. Clients can already leave a note on a session or on a single set, and you see it in their history." },
-      { question: "What happens when a client stops working with me?", answer: "You choose per organisation whether their trainer plans stay on their phone as their own plans or are removed. Their training history always stays with them. Your record of the coaching stays with you." },
+      { question: "What happens when a client stops working with me?", answer: "You choose per organisation whether their trainer plans stay on their phone as their own plans or are removed. Their training history always stays with them. Your record of the coaching stays with you unless the client asks for it to be erased." },
       { question: "What will it cost after the pilot?", answer: "Nothing until the general launch. The paid plans and their prices are in the price table above. Prices, the launch date and what the free plan includes reach you by email at least 30 days before launch, and nothing switches to a paid plan by itself. After launch every trainer can coach up to 5 clients free. Pilot trainers lock in a founding price of half the launch price of the paid plan they first choose, and it never goes up while the paid subscription continues without a break. If you move to another paid plan, you pay half that plan\'s price on the day you move, fixed the same way. The founding price ends if the subscription ends.", link: { label: "Read the pilot terms.", href: "https://coach.musclequest.app/legal" } },
-      { question: "How do I get access?", answer: "Fill in the form. Joseph sets up your organisation himself, emails you within two days and books a 20-minute call to build your first template with you." },
+      { question: "How do I request access?", answer: "Fill in the form. Joseph sets up your organisation himself, emails you within two days and books a 20-minute call to build your first template with you." },
     ],
   },
-  closing: { title: "Ready to see every set they log?", text: "Join the pilot: free until launch, set up with you on a call.", button: "Request early access" },
+  closing: { title: "Ready to see every set they log?", text: "Free until launch, set up with you on a call.", button: "Request access" },
   config,
 };
