@@ -1,0 +1,136 @@
+[
+ {
+  "id": null,
+  "app_plan_id": 2,
+  "name": "4-Day Upper/Lower Split",
+  "image_url": "x",
+  "is_active": false,
+  "is_deleted": false,
+  "workouts": [
+   {
+    "id": null,
+    "name": "Upper 1",
+    "is_deleted": false,
+    "exercises": [
+     {
+      "id": null,
+      "workout_id": null,
+      "exercise_id": 11,
+      "exercise_name": "Barbell Bench Press",
+      "sets": [
+       {
+        "repsMin": 8,
+        "repsMax": 8,
+        "restMinutes": 1,
+        "restSeconds": 0,
+        "isWarmup": true
+       },
+       {
+        "repsMin": 6,
+        "repsMax": 6,
+        "restMinutes": 1,
+        "restSeconds": 30,
+        "isWarmup": true
+       },
+       {
+        "repsMin": 6,
+        "repsMax": 8,
+        "restMinutes": 2,
+        "restSeconds": 30
+       },
+       {
+        "repsMin": 6,
+        "repsMax": 8,
+        "restMinutes": 2,
+        "restSeconds": 30
+       },
+       {
+        "repsMin": 6,
+        "repsMax": 8,
+        "restMinutes": 3,
+        "restSeconds": 0
+       }
+      ],
+      "exercise_order": 1,
+      "is_deleted": false
+     },
+     {
+      "id": null,
+      "workout_id": null,
+      "exercise_id": 12,
+      "exercise_name": "Pull-up",
+      "sets": [
+       {
+        "repsMin": 5,
+        "repsMax": 5,
+        "restMinutes": 2,
+        "restSeconds": 0
+       },
+       {
+        "repsMin": 5,
+        "repsMax": 5,
+        "restMinutes": 2,
+        "restSeconds": 0
+       },
+       {
+        "repsMin": 5,
+        "repsMax": 5,
+        "restMinutes": 2,
+        "restSeconds": 0
+       }
+      ],
+      "exercise_order": 1,
+      "is_deleted": false
+     }
+    ]
+   },
+   {
+    "id": null,
+    "name": "Lower 1",
+    "is_deleted": false,
+    "exercises": [
+     {
+      "id": null,
+      "workout_id": null,
+      "exercise_id": 33,
+      "exercise_name": "Barbell Back Squat",
+      "sets": [
+       {
+        "repsMin": 5,
+        "repsMax": 5,
+        "restMinutes": 3,
+        "restSeconds": 0
+       },
+       {
+        "repsMin": 5,
+        "repsMax": 5,
+        "restMinutes": 3,
+        "restSeconds": 0
+       },
+       {
+        "repsMin": 5,
+        "repsMax": 5,
+        "restMinutes": 3,
+        "restSeconds": 0
+       },
+       {
+        "repsMin": 5,
+        "repsMax": 5,
+        "restMinutes": 3,
+        "restSeconds": 0
+       }
+      ],
+      "exercise_order": 1,
+      "is_deleted": false
+     }
+    ]
+   },
+   {
+    "id": null,
+    "name": "Upper 1",
+    "is_deleted": true,
+    "exercises": []
+   }
+  ]
+ }
+]

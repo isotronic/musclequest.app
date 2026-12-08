@@ -52,6 +52,7 @@ export const home: HomeContent = {
     tiles: [
       {
         id: "plans",
+        href: "/plans/",
         title: "A plan for the days you have",
         text: "Start from one of eleven premade plans for 2 to 6 days a week, bodyweight and dumbbell-only included, or build your own from over 1,200 exercises.",
         size: "large",

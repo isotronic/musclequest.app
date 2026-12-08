@@ -26,3 +26,15 @@ msgstr ""
 
 msgid "Rest Timer"
 msgstr ""
+
+msgid "4-Day Upper/Lower Split"
+msgstr "4-Tage-Split Oberkörper/Unterkörper"
+
+msgid "Upper 1"
+msgstr "Oberkörper 1"
+
+msgid "Lower 1"
+msgstr ""
+
+msgid "Workout A"
+msgstr "Training A"

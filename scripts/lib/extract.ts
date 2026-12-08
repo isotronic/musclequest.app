@@ -144,3 +144,68 @@ export function extractWhatsNew(source: string, file: string): { releases: RawRe
   }));
   return { releases, entries };
 }
+
+export type RawPlanMeta = { level: string; goal: string; equipment: string; daysPerWeek: number; sessionMinutes: number };
+
+/** `PREMADE_PLAN_META` in constants/premadePlanMeta.ts: the facts per premade plan, keyed by `app_plan_id`. */
+export function extractPlanMeta(source: string, file: string): Map<number, RawPlanMeta> {
+  const r = new Reader(file);
+  const sf = parse(source, file);
+  const out = new Map<number, RawPlanMeta>();
+  for (const stmt of sf.statements) {
+    if (!ts.isVariableStatement(stmt)) continue;
+    for (const decl of stmt.declarationList.declarations) {
+      if (!ts.isIdentifier(decl.name) || decl.name.text !== "PREMADE_PLAN_META" || !decl.initializer) continue;
+      const init = decl.initializer;
+      if (!ts.isObjectLiteralExpression(init)) return r.fail("PREMADE_PLAN_META is not an object literal", init);
+      for (const p of init.properties) {
+        if (!ts.isPropertyAssignment(p) || !ts.isNumericLiteral(p.name) || !ts.isObjectLiteralExpression(p.initializer)) {
+          return r.fail("PREMADE_PLAN_META entry is not `<id>: { ... }`", p);
+        }
+        const o = p.initializer;
+        out.set(Number(p.name.text), {
+          level: r.string(o, "level"),
+          goal: r.string(o, "goal"),
+          equipment: r.string(o, "equipment"),
+          daysPerWeek: r.number(o, "daysPerWeek"),
+          sessionMinutes: r.number(o, "sessionMinutes"),
+        });
+      }
+    }
+  }
+  if (out.size === 0) r.fail("PREMADE_PLAN_META not found");
+  return out;
+}
+
+/**
+ * A `Record<string, MessageDescriptor>` export of `msg` templates in constants/premadeNames.ts: the stored English
+ * name (the key) to the message the app translates. Workout names have a spaced en dash in the key and a comma in
+ * the message.
+ */
+export function extractNameMessages(source: string, file: string, exportName: string): Map<string, string> {
+  const r = new Reader(file);
+  const sf = parse(source, file);
+  const out = new Map<string, string>();
+  for (const stmt of sf.statements) {
+    if (!ts.isVariableStatement(stmt)) continue;
+    for (const decl of stmt.declarationList.declarations) {
+      if (!ts.isIdentifier(decl.name) || decl.name.text !== exportName || !decl.initializer) continue;
+      const init = decl.initializer;
+      if (!ts.isObjectLiteralExpression(init)) return r.fail(`${exportName} is not an object literal`, init);
+      for (const p of init.properties) {
+        if (!ts.isPropertyAssignment(p) || !(ts.isStringLiteral(p.name) || ts.isIdentifier(p.name))) {
+          return r.fail(`${exportName} entry is not \`"name": msg\`\``, p);
+        }
+        out.set(p.name.text, r.msg(p.initializer, `${exportName} message`));
+      }
+      return out;
+    }
+  }
+  return r.fail(`export ${exportName} not found`);
+}
+
+/** The plan files `utils/loadPremadePlans.ts` bundles: every `require("@/assets/data/<file>.json")`, in order. */
+export function extractPremadePlanFiles(source: string): string[] {
+  const files = [...source.matchAll(/require\(\s*["']@\/assets\/data\/([\w-]+\.json)["']\s*\)/g)].map((m) => m[1]!);
+  return [...new Set(files)];
+}

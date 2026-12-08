@@ -1,0 +1,9 @@
+---
+import PlanPage from "../../views/PlanPage.astro";
+import { allPlans } from "../../lib/plans";
+export function getStaticPaths() {
+  return allPlans().map((plan) => ({ params: { slug: plan.slug }, props: { plan } }));
+}
+const { plan } = Astro.props;
+---
+<PlanPage locale="en" plan={plan} />

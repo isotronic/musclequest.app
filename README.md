@@ -123,7 +123,13 @@ npm run sync-content                       # expects the app at ../MuscleQuest
 npm run sync-content -- --app-dir <path>   # or MUSCLEQUEST_APP_DIR=<path>
 ```
 
-Commit the updated `src/content/help.json` and `src/content/changelog.json`.
+Commit the updated `src/content/help.json`, `changelog.json` and `plans.json`.
+
+### Premade plan pages
+
+`plans.json` holds the premade plans the app offers today: the files `utils/loadPremadePlans.ts` bundles from `assets/data/` (gitignored in the app; templates and the mobility routines are left out, since the routines are timed holds, not training plans), with the level, goal, days a week, session minutes and equipment from `constants/premadePlanMeta.ts`, and the plan and workout names through `constants/premadeNames.ts` and the German catalogue. Exercise names come from the exercise library (`assets/db/<APP_DATA_DB>`, read with `node:sqlite`, Node 22.13+), because the app shows the library's name for an exercise id and the plan files' own `exercise_name` can be older. **The app does not translate exercise names, so German pages show the English ones** (they say so). Working sets are written "3 × 8–10" (the rep range across the working sets), warm-ups as a count, rest as the most common rest between working sets. The slug comes from the English plan name.
+
+One page per plan: `/plans/<slug>/` and `/de/plaene/<slug>/`, an index at `/plans/` and `/de/plaene/`, all paired in the sitemap (`astro.config.mjs` builds the pairs from `plans.json`). The introduction per plan is written by hand in `src/content/plans/intro.en.ts` and `intro.de.ts`; a test fails when a synced plan has none, so a new premade plan in the app needs two intros before the site builds with it. The Play button on a plan page uses `utm_campaign=plan-<slug>`.
 
 ## Screenshots
 

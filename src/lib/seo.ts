@@ -6,7 +6,8 @@ export const AUTHOR_URL = "https://joseph.bouqdib.com";
 
 const AUTHOR = { "@type": "Person", name: "Joseph Bouqdib", url: AUTHOR_URL };
 
-export type Placement = "hero" | "nav" | "cta" | "footer" | "404" | "coach";
+// `plan-<slug>`: the button on a premade plan page.
+export type Placement = "hero" | "nav" | "cta" | "footer" | "404" | "coach" | `plan-${string}`;
 
 export function absoluteUrl(path: string): string {
   return new URL(path, SITE_URL).toString();
@@ -78,5 +79,18 @@ export function breadcrumbJsonLd(items: { name: string; path: string }[]): objec
     "@context": "https://schema.org",
     "@type": "BreadcrumbList",
     itemListElement: items.map((i, idx) => ({ "@type": "ListItem", position: idx + 1, name: i.name, item: absoluteUrl(i.path) })),
+  };
+}
+
+// A plain page that sits under others: pairs with a BreadcrumbList. (Not HowTo or FAQPage: the page is a plan, not steps or Q&A.)
+export function webPageJsonLd(page: { name: string; description: string; path: string; inLanguage: string }): object {
+  return {
+    "@context": "https://schema.org",
+    "@type": "WebPage",
+    name: page.name,
+    description: page.description,
+    url: absoluteUrl(page.path),
+    inLanguage: page.inLanguage,
+    isPartOf: { "@type": "WebSite", name: "MuscleQuest", url: SITE_URL },
   };
 }

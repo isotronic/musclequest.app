@@ -1,0 +1,59 @@
+[
+ {
+  "id": null,
+  "app_plan_id": 9,
+  "name": "Classic 5x5",
+  "image_url": "x",
+  "is_active": false,
+  "is_deleted": false,
+  "workouts": [
+   {
+    "id": null,
+    "name": "Workout A",
+    "is_deleted": false,
+    "exercises": [
+     {
+      "id": null,
+      "workout_id": null,
+      "exercise_id": 33,
+      "exercise_name": "Barbell Back Squat",
+      "sets": [
+       {
+        "repsMin": 5,
+        "repsMax": 5,
+        "restMinutes": 3,
+        "restSeconds": 0
+       },
+       {
+        "repsMin": 5,
+        "repsMax": 5,
+        "restMinutes": 3,
+        "restSeconds": 0
+       },
+       {
+        "repsMin": 5,
+        "repsMax": 5,
+        "restMinutes": 3,
+        "restSeconds": 0
+       },
+       {
+        "repsMin": 5,
+        "repsMax": 5,
+        "restMinutes": 3,
+        "restSeconds": 0
+       },
+       {
+        "repsMin": 5,
+        "repsMax": 5,
+        "restMinutes": 3,
+        "restSeconds": 0
+       }
+      ],
+      "exercise_order": 1,
+      "is_deleted": false
+     }
+    ]
+   }
+  ]
+ }
+]

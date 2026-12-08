@@ -1,0 +1,39 @@
+---
+import BaseLayout from "../layouts/BaseLayout.astro";
+import SectionHeading from "../components/SectionHeading.astro";
+import { allPlans, plansIndexDescription, plansIndexIntro, equipmentLabel } from "../lib/plans";
+import { localePath, planPath, plansPath, t, type SiteLocale } from "../i18n/ui";
+import { breadcrumbJsonLd, webPageJsonLd } from "../lib/seo";
+import { htmlLang } from "../i18n/ui";
+// The index of the premade plan pages, in the order the app lists them: easiest first.
+interface Props { locale: SiteLocale }
+const { locale } = Astro.props;
+const plans = allPlans();
+const title = t(locale, "plans.metaTitle");
+const description = plansIndexDescription(locale);
+---
+<BaseLayout locale={locale} title={title} description={description} path="/plans/"
+  pagePaths={{ en: plansPath("en"), de: plansPath("de") }}
+  jsonLd={[
+    webPageJsonLd({ name: title, description, path: plansPath(locale), inLanguage: htmlLang(locale) }),
+    breadcrumbJsonLd([
+      { name: t(locale, "breadcrumb.home"), path: localePath(locale, "/") },
+      { name: t(locale, "plans.title"), path: plansPath(locale) },
+    ]),
+  ]}>
+  <div class="mx-auto max-w-6xl px-4 py-14 sm:px-6 md:py-20">
+    <SectionHeading as="h1" align="left" title={t(locale, "plans.title")} intro={plansIndexIntro(locale)} />
+    <ul class="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+      {plans.map((p) => (
+        <li class="relative flex flex-col rounded-3xl border border-surface-2/70 bg-surface p-6 hover:border-accent">
+          <h2 class="text-xl font-bold tracking-tight text-balance">
+            <a href={planPath(locale, p.slug)} class="after:absolute after:inset-0 after:rounded-3xl hover:text-accent-text">{p.name[locale]}</a>
+          </h2>
+          <p class="mt-2 text-sm text-muted">{t(locale, `plans.level.${p.level}`)} · {t(locale, `plans.goal.${p.goal}`)}</p>
+          <p class="mt-1 text-sm text-muted">{t(locale, "plans.card.days").replace("{n}", String(p.daysPerWeek))} · {t(locale, "plans.card.minutes").replace("{n}", String(p.sessionMinutes))}</p>
+          <p class="mt-1 text-sm text-muted">{equipmentLabel(p, locale)}</p>
+        </li>
+      ))}
+    </ul>
+  </div>
+</BaseLayout>

@@ -7,7 +7,7 @@ export type FaqContent = { title: string; items: { question: string; answer: str
 export type LoopId = "log-set" | "pr-chart";
 
 /** A bento tile: the large one carries a screenshot that bleeds off the tile's bottom edge. */
-export type BentoTileContent = { id: string; title: string; text: string; size: "small" | "wide" | "large"; /** A wide tile that still pairs up with another on a phone. */ phoneHalf?: boolean; screenshot?: ScreenshotId; screenshotAlt?: string };
+export type BentoTileContent = { id: string; title: string; text: string; size: "small" | "wide" | "large"; /** A page the tile links to; "/plans/" resolves to the language's plan index. */ href?: string; /** A wide tile that still pairs up with another on a phone. */ phoneHalf?: boolean; screenshot?: ScreenshotId; screenshotAlt?: string };
 
 export type HomeContent = {
   meta: { title: string; description: string };

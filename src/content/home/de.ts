@@ -54,6 +54,7 @@ export const home: HomeContent = {
     tiles: [
       {
         id: "plans",
+        href: "/plans/",
         title: "Ein Plan für die Tage, die du hast",
         text: "Starte mit einem von elf fertigen Plänen für 2 bis 6 Tage pro Woche, auch mit Körpergewicht oder nur Kurzhanteln, oder stell dir aus über 1.200 Übungen deinen eigenen zusammen.",
         size: "large",
