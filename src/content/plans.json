@@ -20,28 +20,40 @@
           },
           "exercises": [
             {
-              "name": "Barbell Back Squat",
+              "name": {
+                "en": "Barbell Back Squat",
+                "de": "Langhantel-Kniebeuge"
+              },
               "warmupSets": 3,
               "workingSets": 3,
               "reps": "8–10",
               "restSeconds": 150
             },
             {
-              "name": "Barbell Bench Press",
+              "name": {
+                "en": "Barbell Bench Press",
+                "de": "Langhantel-Bankdrücken"
+              },
               "warmupSets": 2,
               "workingSets": 3,
               "reps": "8–10",
               "restSeconds": 120
             },
             {
-              "name": "Barbell Bent Over Row",
+              "name": {
+                "en": "Barbell Bent Over Row",
+                "de": "Langhantel-Rudern vorgebeugt"
+              },
               "warmupSets": 1,
               "workingSets": 3,
               "reps": "8–10",
               "restSeconds": 120
             },
             {
-              "name": "Barbell Straight Leg Deadlift",
+              "name": {
+                "en": "Barbell Straight Leg Deadlift",
+                "de": "Langhantel-Kreuzheben mit gestreckten Beinen"
+              },
               "warmupSets": 1,
               "workingSets": 3,
               "reps": "10–12",
@@ -56,28 +68,40 @@
           },
           "exercises": [
             {
-              "name": "Barbell Deadlift",
+              "name": {
+                "en": "Barbell Deadlift",
+                "de": "Langhantel-Kreuzheben"
+              },
               "warmupSets": 3,
               "workingSets": 3,
               "reps": "6–8",
               "restSeconds": 180
             },
             {
-              "name": "Barbell Standing Close Grip Military Press",
+              "name": {
+                "en": "Barbell Standing Close Grip Military Press",
+                "de": "Langhantel-Military-Press stehend, enger Griff"
+              },
               "warmupSets": 2,
               "workingSets": 3,
               "reps": "8–10",
               "restSeconds": 120
             },
             {
-              "name": "Pull-up",
+              "name": {
+                "en": "Pull-up",
+                "de": "Klimmzug"
+              },
               "warmupSets": 0,
               "workingSets": 3,
               "reps": "6–10",
               "restSeconds": 120
             },
             {
-              "name": "Barbell Incline Bench Press",
+              "name": {
+                "en": "Barbell Incline Bench Press",
+                "de": "Langhantel-Schrägbankdrücken"
+              },
               "warmupSets": 1,
               "workingSets": 3,
               "reps": "8–10",
@@ -92,35 +116,50 @@
           },
           "exercises": [
             {
-              "name": "Barbell Back Squat",
+              "name": {
+                "en": "Barbell Back Squat",
+                "de": "Langhantel-Kniebeuge"
+              },
               "warmupSets": 2,
               "workingSets": 3,
               "reps": "10–12",
               "restSeconds": 150
             },
             {
-              "name": "Barbell Incline Bench Press",
+              "name": {
+                "en": "Barbell Incline Bench Press",
+                "de": "Langhantel-Schrägbankdrücken"
+              },
               "warmupSets": 1,
               "workingSets": 3,
               "reps": "10–12",
               "restSeconds": 120
             },
             {
-              "name": "Pull-up",
+              "name": {
+                "en": "Pull-up",
+                "de": "Klimmzug"
+              },
               "warmupSets": 0,
               "workingSets": 3,
               "reps": "6–10",
               "restSeconds": 120
             },
             {
-              "name": "Barbell Bent Over Row",
+              "name": {
+                "en": "Barbell Bent Over Row",
+                "de": "Langhantel-Rudern vorgebeugt"
+              },
               "warmupSets": 1,
               "workingSets": 3,
               "reps": "10–12",
               "restSeconds": 120
             },
             {
-              "name": "Barbell Standing Close Grip Military Press",
+              "name": {
+                "en": "Barbell Standing Close Grip Military Press",
+                "de": "Langhantel-Military-Press stehend, enger Griff"
+              },
               "warmupSets": 1,
               "workingSets": 2,
               "reps": "10–12",
@@ -150,21 +189,30 @@
           },
           "exercises": [
             {
-              "name": "Barbell Back Squat",
+              "name": {
+                "en": "Barbell Back Squat",
+                "de": "Langhantel-Kniebeuge"
+              },
               "warmupSets": 3,
               "workingSets": 5,
               "reps": "5",
               "restSeconds": 180
             },
             {
-              "name": "Barbell Bench Press",
+              "name": {
+                "en": "Barbell Bench Press",
+                "de": "Langhantel-Bankdrücken"
+              },
               "warmupSets": 2,
               "workingSets": 5,
               "reps": "5",
               "restSeconds": 180
             },
             {
-              "name": "Barbell Bent Over Row",
+              "name": {
+                "en": "Barbell Bent Over Row",
+                "de": "Langhantel-Rudern vorgebeugt"
+              },
               "warmupSets": 2,
               "workingSets": 5,
               "reps": "5",
@@ -179,21 +227,30 @@
           },
           "exercises": [
             {
-              "name": "Barbell Back Squat",
+              "name": {
+                "en": "Barbell Back Squat",
+                "de": "Langhantel-Kniebeuge"
+              },
               "warmupSets": 3,
               "workingSets": 5,
               "reps": "5",
               "restSeconds": 180
             },
             {
-              "name": "Barbell Standing Close Grip Military Press",
+              "name": {
+                "en": "Barbell Standing Close Grip Military Press",
+                "de": "Langhantel-Military-Press stehend, enger Griff"
+              },
               "warmupSets": 2,
               "workingSets": 5,
               "reps": "5",
               "restSeconds": 180
             },
             {
-              "name": "Barbell Deadlift",
+              "name": {
+                "en": "Barbell Deadlift",
+                "de": "Langhantel-Kreuzheben"
+              },
               "warmupSets": 3,
               "workingSets": 1,
               "reps": "5",
@@ -223,28 +280,40 @@
           },
           "exercises": [
             {
-              "name": "Kneeling Push-up",
+              "name": {
+                "en": "Kneeling Push-up",
+                "de": "Liegestütz auf den Knien"
+              },
               "warmupSets": 0,
               "workingSets": 3,
               "reps": "8–12",
               "restSeconds": 90
             },
             {
-              "name": "Close-grip Push-up (On Knees)",
+              "name": {
+                "en": "Close-grip Push-up (On Knees)",
+                "de": "Enge Liegestütze (auf den Knien)"
+              },
               "warmupSets": 0,
               "workingSets": 2,
               "reps": "8–12",
               "restSeconds": 90
             },
             {
-              "name": "Kneeling Plank Shoulder Tap",
+              "name": {
+                "en": "Kneeling Plank Shoulder Tap",
+                "de": "Schulter-Tap im Unterarmstütz kniend"
+              },
               "warmupSets": 0,
               "workingSets": 2,
               "reps": "10–16",
               "restSeconds": 60
             },
             {
-              "name": "Dead Bug",
+              "name": {
+                "en": "Dead Bug",
+                "de": "Dead Bug"
+              },
               "warmupSets": 0,
               "workingSets": 3,
               "reps": "8–10",
@@ -259,35 +328,50 @@
           },
           "exercises": [
             {
-              "name": "Bodyweight Squat",
+              "name": {
+                "en": "Bodyweight Squat",
+                "de": "Kniebeuge (Körpergewicht)"
+              },
               "warmupSets": 0,
               "workingSets": 3,
               "reps": "10–15",
               "restSeconds": 90
             },
             {
-              "name": "Split Squat",
+              "name": {
+                "en": "Split Squat",
+                "de": "Split Squat"
+              },
               "warmupSets": 0,
               "workingSets": 2,
               "reps": "8–10",
               "restSeconds": 90
             },
             {
-              "name": "Glute Bridge",
+              "name": {
+                "en": "Glute Bridge",
+                "de": "Glute Bridge"
+              },
               "warmupSets": 0,
               "workingSets": 3,
               "reps": "12–15",
               "restSeconds": 60
             },
             {
-              "name": "One Leg Floor Calf Raise",
+              "name": {
+                "en": "One Leg Floor Calf Raise",
+                "de": "Wadenheben am Boden, einbeinig"
+              },
               "warmupSets": 0,
               "workingSets": 2,
               "reps": "10–15",
               "restSeconds": 60
             },
             {
-              "name": "Crunch",
+              "name": {
+                "en": "Crunch",
+                "de": "Crunch"
+              },
               "warmupSets": 0,
               "workingSets": 2,
               "reps": "10–15",
@@ -302,35 +386,50 @@
           },
           "exercises": [
             {
-              "name": "Inverted Row (Bent Knees)",
+              "name": {
+                "en": "Inverted Row (Bent Knees)",
+                "de": "Umgekehrtes Rudern (Knie gebeugt)"
+              },
               "warmupSets": 0,
               "workingSets": 3,
               "reps": "6–10",
               "restSeconds": 90
             },
             {
-              "name": "Bodyweight Squat",
+              "name": {
+                "en": "Bodyweight Squat",
+                "de": "Kniebeuge (Körpergewicht)"
+              },
               "warmupSets": 0,
               "workingSets": 2,
               "reps": "12–15",
               "restSeconds": 90
             },
             {
-              "name": "Kneeling Push-up",
+              "name": {
+                "en": "Kneeling Push-up",
+                "de": "Liegestütz auf den Knien"
+              },
               "warmupSets": 0,
               "workingSets": 2,
               "reps": "8–12",
               "restSeconds": 90
             },
             {
-              "name": "Glute Bridge",
+              "name": {
+                "en": "Glute Bridge",
+                "de": "Glute Bridge"
+              },
               "warmupSets": 0,
               "workingSets": 2,
               "reps": "12–15",
               "restSeconds": 60
             },
             {
-              "name": "Dead Bug",
+              "name": {
+                "en": "Dead Bug",
+                "de": "Dead Bug"
+              },
               "warmupSets": 0,
               "workingSets": 2,
               "reps": "8–10",
@@ -360,35 +459,50 @@
           },
           "exercises": [
             {
-              "name": "Barbell Back Squat",
+              "name": {
+                "en": "Barbell Back Squat",
+                "de": "Langhantel-Kniebeuge"
+              },
               "warmupSets": 3,
               "workingSets": 4,
               "reps": "6–8",
               "restSeconds": 150
             },
             {
-              "name": "Barbell Bench Press",
+              "name": {
+                "en": "Barbell Bench Press",
+                "de": "Langhantel-Bankdrücken"
+              },
               "warmupSets": 2,
               "workingSets": 4,
               "reps": "6–8",
               "restSeconds": 150
             },
             {
-              "name": "Cable Lat Pulldown",
+              "name": {
+                "en": "Cable Lat Pulldown",
+                "de": "Kabel-Latzug"
+              },
               "warmupSets": 1,
               "workingSets": 3,
               "reps": "8–10",
               "restSeconds": 120
             },
             {
-              "name": "Barbell Romanian Deadlift",
+              "name": {
+                "en": "Barbell Romanian Deadlift",
+                "de": "Rumänisches Kreuzheben mit Langhantel"
+              },
               "warmupSets": 1,
               "workingSets": 3,
               "reps": "8–10",
               "restSeconds": 120
             },
             {
-              "name": "Dumbbell Lateral Raise",
+              "name": {
+                "en": "Dumbbell Lateral Raise",
+                "de": "Kurzhantel-Seitheben"
+              },
               "warmupSets": 0,
               "workingSets": 3,
               "reps": "12–15",
@@ -403,42 +517,60 @@
           },
           "exercises": [
             {
-              "name": "Barbell Deadlift",
+              "name": {
+                "en": "Barbell Deadlift",
+                "de": "Langhantel-Kreuzheben"
+              },
               "warmupSets": 3,
               "workingSets": 3,
               "reps": "5–6",
               "restSeconds": 180
             },
             {
-              "name": "Dumbbell Incline Bench Press",
+              "name": {
+                "en": "Dumbbell Incline Bench Press",
+                "de": "Kurzhantel-Schrägbankdrücken"
+              },
               "warmupSets": 1,
               "workingSets": 3,
               "reps": "8–10",
               "restSeconds": 120
             },
             {
-              "name": "Cable Seated Row",
+              "name": {
+                "en": "Cable Seated Row",
+                "de": "Kabel-Rudern sitzend"
+              },
               "warmupSets": 1,
               "workingSets": 3,
               "reps": "8–10",
               "restSeconds": 120
             },
             {
-              "name": "Sled Leg Press",
+              "name": {
+                "en": "Sled Leg Press",
+                "de": "Beinpresse"
+              },
               "warmupSets": 1,
               "workingSets": 3,
               "reps": "10–12",
               "restSeconds": 120
             },
             {
-              "name": "Dumbbell Seated Shoulder Press",
+              "name": {
+                "en": "Dumbbell Seated Shoulder Press",
+                "de": "Kurzhantel-Schulterdrücken sitzend"
+              },
               "warmupSets": 1,
               "workingSets": 3,
               "reps": "8–10",
               "restSeconds": 120
             },
             {
-              "name": "EZ-Bar Curl",
+              "name": {
+                "en": "EZ-Bar Curl",
+                "de": "SZ-Stangen-Curl"
+              },
               "warmupSets": 0,
               "workingSets": 3,
               "reps": "10–12",
@@ -468,49 +600,70 @@
           },
           "exercises": [
             {
-              "name": "Barbell Bench Press",
+              "name": {
+                "en": "Barbell Bench Press",
+                "de": "Langhantel-Bankdrücken"
+              },
               "warmupSets": 3,
               "workingSets": 3,
               "reps": "6–8",
               "restSeconds": 180
             },
             {
-              "name": "Assisted Pull-up",
+              "name": {
+                "en": "Assisted Pull-up",
+                "de": "Unterstützter Klimmzug"
+              },
               "warmupSets": 1,
               "workingSets": 3,
               "reps": "8–10",
               "restSeconds": 120
             },
             {
-              "name": "Barbell Back Squat",
+              "name": {
+                "en": "Barbell Back Squat",
+                "de": "Langhantel-Kniebeuge"
+              },
               "warmupSets": 3,
               "workingSets": 4,
               "reps": "6–8",
               "restSeconds": 180
             },
             {
-              "name": "Dumbbell Seated Shoulder Press",
+              "name": {
+                "en": "Dumbbell Seated Shoulder Press",
+                "de": "Kurzhantel-Schulterdrücken sitzend"
+              },
               "warmupSets": 1,
               "workingSets": 3,
               "reps": "8–10",
               "restSeconds": 120
             },
             {
-              "name": "EZ-Bar Curl",
+              "name": {
+                "en": "EZ-Bar Curl",
+                "de": "SZ-Stangen-Curl"
+              },
               "warmupSets": 1,
               "workingSets": 3,
               "reps": "10–12",
               "restSeconds": 120
             },
             {
-              "name": "Cable Triceps Pushdown",
+              "name": {
+                "en": "Cable Triceps Pushdown",
+                "de": "Trizepsdrücken am Kabel"
+              },
               "warmupSets": 1,
               "workingSets": 3,
               "reps": "10–12",
               "restSeconds": 120
             },
             {
-              "name": "Lever Standing Calf Raise",
+              "name": {
+                "en": "Lever Standing Calf Raise",
+                "de": "Maschinen-Wadenheben stehend"
+              },
               "warmupSets": 1,
               "workingSets": 3,
               "reps": "12–15",
@@ -525,49 +678,70 @@
           },
           "exercises": [
             {
-              "name": "Dumbbell Incline Bench Press",
+              "name": {
+                "en": "Dumbbell Incline Bench Press",
+                "de": "Kurzhantel-Schrägbankdrücken"
+              },
               "warmupSets": 1,
               "workingSets": 3,
               "reps": "8–10",
               "restSeconds": 120
             },
             {
-              "name": "Barbell Bent Over Row",
+              "name": {
+                "en": "Barbell Bent Over Row",
+                "de": "Langhantel-Rudern vorgebeugt"
+              },
               "warmupSets": 1,
               "workingSets": 3,
               "reps": "8–10",
               "restSeconds": 120
             },
             {
-              "name": "Barbell Deadlift",
+              "name": {
+                "en": "Barbell Deadlift",
+                "de": "Langhantel-Kreuzheben"
+              },
               "warmupSets": 3,
               "workingSets": 4,
               "reps": "4–6",
               "restSeconds": 180
             },
             {
-              "name": "Dumbbell Lateral Raise",
+              "name": {
+                "en": "Dumbbell Lateral Raise",
+                "de": "Kurzhantel-Seitheben"
+              },
               "warmupSets": 1,
               "workingSets": 3,
               "reps": "12–15",
               "restSeconds": 90
             },
             {
-              "name": "Dumbbell Hammer Curl V. 2",
+              "name": {
+                "en": "Dumbbell Hammer Curl V. 2",
+                "de": "Kurzhantel-Hammercurl V. 2"
+              },
               "warmupSets": 1,
               "workingSets": 3,
               "reps": "12–15",
               "restSeconds": 120
             },
             {
-              "name": "Cable Overhead Triceps Extension (Rope Attachment)",
+              "name": {
+                "en": "Cable Overhead Triceps Extension (Rope Attachment)",
+                "de": "Kabel-Trizepsdrücken über Kopf (mit Seil)"
+              },
               "warmupSets": 1,
               "workingSets": 3,
               "reps": "10–12",
               "restSeconds": 120
             },
             {
-              "name": "Lever Seated Calf Raise",
+              "name": {
+                "en": "Lever Seated Calf Raise",
+                "de": "Maschinen-Wadenheben sitzend"
+              },
               "warmupSets": 1,
               "workingSets": 3,
               "reps": "12–15",
@@ -582,49 +756,70 @@
           },
           "exercises": [
             {
-              "name": "Cable Middle Fly",
+              "name": {
+                "en": "Cable Middle Fly",
+                "de": "Kabel-Fliegende mittig"
+              },
               "warmupSets": 1,
               "workingSets": 3,
               "reps": "12–15",
               "restSeconds": 120
             },
             {
-              "name": "Cable Lat Pulldown",
+              "name": {
+                "en": "Cable Lat Pulldown",
+                "de": "Kabel-Latzug"
+              },
               "warmupSets": 1,
               "workingSets": 3,
               "reps": "8–10",
               "restSeconds": 120
             },
             {
-              "name": "Sled Leg Press",
+              "name": {
+                "en": "Sled Leg Press",
+                "de": "Beinpresse"
+              },
               "warmupSets": 2,
               "workingSets": 4,
               "reps": "8–10",
               "restSeconds": 120
             },
             {
-              "name": "Dumbbell Arnold Press",
+              "name": {
+                "en": "Dumbbell Arnold Press",
+                "de": "Kurzhantel-Arnold-Press"
+              },
               "warmupSets": 1,
               "workingSets": 3,
               "reps": "8–10",
               "restSeconds": 120
             },
             {
-              "name": "Cable Curl",
+              "name": {
+                "en": "Cable Curl",
+                "de": "Kabel-Curl"
+              },
               "warmupSets": 1,
               "workingSets": 3,
               "reps": "10–12",
               "restSeconds": 120
             },
             {
-              "name": "Assisted Triceps Dip (Kneeling)",
+              "name": {
+                "en": "Assisted Triceps Dip (Kneeling)",
+                "de": "Unterstützte Trizeps-Dips (kniend)"
+              },
               "warmupSets": 1,
               "workingSets": 3,
               "reps": "10–12",
               "restSeconds": 120
             },
             {
-              "name": "Lever Seated Calf Raise",
+              "name": {
+                "en": "Lever Seated Calf Raise",
+                "de": "Maschinen-Wadenheben sitzend"
+              },
               "warmupSets": 1,
               "workingSets": 3,
               "reps": "12–15",
@@ -654,49 +849,70 @@
           },
           "exercises": [
             {
-              "name": "Push-up",
+              "name": {
+                "en": "Push-up",
+                "de": "Liegestütz"
+              },
               "warmupSets": 1,
               "workingSets": 4,
               "reps": "10–15",
               "restSeconds": 90
             },
             {
-              "name": "Wide Grip Push-up",
+              "name": {
+                "en": "Wide Grip Push-up",
+                "de": "Liegestütz, weiter Griff"
+              },
               "warmupSets": 0,
               "workingSets": 3,
               "reps": "10–15",
               "restSeconds": 90
             },
             {
-              "name": "Decline Push-up",
+              "name": {
+                "en": "Decline Push-up",
+                "de": "Liegestütz mit erhöhten Füßen"
+              },
               "warmupSets": 0,
               "workingSets": 3,
               "reps": "10–12",
               "restSeconds": 90
             },
             {
-              "name": "Diamond Push-up",
+              "name": {
+                "en": "Diamond Push-up",
+                "de": "Diamant-Liegestütz"
+              },
               "warmupSets": 0,
               "workingSets": 3,
               "reps": "10–12",
               "restSeconds": 90
             },
             {
-              "name": "Chest Dip",
+              "name": {
+                "en": "Chest Dip",
+                "de": "Brust-Dips"
+              },
               "warmupSets": 1,
               "workingSets": 3,
               "reps": "8–12",
               "restSeconds": 120
             },
             {
-              "name": "Power Point Plank",
+              "name": {
+                "en": "Power Point Plank",
+                "de": "Power-Point-Plank"
+              },
               "warmupSets": 0,
               "workingSets": 3,
               "reps": "30",
               "restSeconds": 30
             },
             {
-              "name": "Mountain Climber",
+              "name": {
+                "en": "Mountain Climber",
+                "de": "Mountain Climber"
+              },
               "warmupSets": 0,
               "workingSets": 3,
               "reps": "20",
@@ -711,42 +927,60 @@
           },
           "exercises": [
             {
-              "name": "Jump Squat",
+              "name": {
+                "en": "Jump Squat",
+                "de": "Sprungkniebeuge"
+              },
               "warmupSets": 0,
               "workingSets": 3,
               "reps": "15–20",
               "restSeconds": 90
             },
             {
-              "name": "Split Squat",
+              "name": {
+                "en": "Split Squat",
+                "de": "Split Squat"
+              },
               "warmupSets": 1,
               "workingSets": 4,
               "reps": "10–12",
               "restSeconds": 120
             },
             {
-              "name": "Forward Lunge",
+              "name": {
+                "en": "Forward Lunge",
+                "de": "Ausfallschritt vorwärts"
+              },
               "warmupSets": 0,
               "workingSets": 3,
               "reps": "10–12",
               "restSeconds": 90
             },
             {
-              "name": "Low Glute Bridge On Floor",
+              "name": {
+                "en": "Low Glute Bridge On Floor",
+                "de": "Tiefe Glute Bridge am Boden"
+              },
               "warmupSets": 0,
               "workingSets": 3,
               "reps": "15–20",
               "restSeconds": 60
             },
             {
-              "name": "One Leg Floor Calf Raise",
+              "name": {
+                "en": "One Leg Floor Calf Raise",
+                "de": "Wadenheben am Boden, einbeinig"
+              },
               "warmupSets": 0,
               "workingSets": 3,
               "reps": "15–20",
               "restSeconds": 60
             },
             {
-              "name": "Crunch",
+              "name": {
+                "en": "Crunch",
+                "de": "Crunch"
+              },
               "warmupSets": 0,
               "workingSets": 3,
               "reps": "15–20",
@@ -761,42 +995,60 @@
           },
           "exercises": [
             {
-              "name": "Pull-up",
+              "name": {
+                "en": "Pull-up",
+                "de": "Klimmzug"
+              },
               "warmupSets": 1,
               "workingSets": 4,
               "reps": "5–8",
               "restSeconds": 150
             },
             {
-              "name": "Chin-up",
+              "name": {
+                "en": "Chin-up",
+                "de": "Klimmzug im Untergriff"
+              },
               "warmupSets": 0,
               "workingSets": 3,
               "reps": "6–10",
               "restSeconds": 120
             },
             {
-              "name": "Inverted Row",
+              "name": {
+                "en": "Inverted Row",
+                "de": "Umgekehrtes Rudern"
+              },
               "warmupSets": 0,
               "workingSets": 3,
               "reps": "10–12",
               "restSeconds": 120
             },
             {
-              "name": "Burpee",
+              "name": {
+                "en": "Burpee",
+                "de": "Burpee"
+              },
               "warmupSets": 0,
               "workingSets": 3,
               "reps": "10–15",
               "restSeconds": 90
             },
             {
-              "name": "Power Point Plank",
+              "name": {
+                "en": "Power Point Plank",
+                "de": "Power-Point-Plank"
+              },
               "warmupSets": 0,
               "workingSets": 3,
               "reps": "30",
               "restSeconds": 30
             },
             {
-              "name": "Mountain Climber",
+              "name": {
+                "en": "Mountain Climber",
+                "de": "Mountain Climber"
+              },
               "warmupSets": 0,
               "workingSets": 3,
               "reps": "20",
@@ -826,49 +1078,70 @@
           },
           "exercises": [
             {
-              "name": "Barbell Bench Press",
+              "name": {
+                "en": "Barbell Bench Press",
+                "de": "Langhantel-Bankdrücken"
+              },
               "warmupSets": 3,
               "workingSets": 3,
               "reps": "6–8",
               "restSeconds": 150
             },
             {
-              "name": "Dumbbell Incline Bench Press",
+              "name": {
+                "en": "Dumbbell Incline Bench Press",
+                "de": "Kurzhantel-Schrägbankdrücken"
+              },
               "warmupSets": 1,
               "workingSets": 3,
               "reps": "8–10",
               "restSeconds": 120
             },
             {
-              "name": "Dumbbell Seated Bench Extension",
+              "name": {
+                "en": "Dumbbell Seated Bench Extension",
+                "de": "Kurzhantel-Trizepsdrücken sitzend auf der Bank"
+              },
               "warmupSets": 1,
               "workingSets": 3,
               "reps": "10–12",
               "restSeconds": 120
             },
             {
-              "name": "Cable Lat Pulldown",
+              "name": {
+                "en": "Cable Lat Pulldown",
+                "de": "Kabel-Latzug"
+              },
               "warmupSets": 1,
               "workingSets": 3,
               "reps": "6–8",
               "restSeconds": 120
             },
             {
-              "name": "Barbell Bent Over Row",
+              "name": {
+                "en": "Barbell Bent Over Row",
+                "de": "Langhantel-Rudern vorgebeugt"
+              },
               "warmupSets": 1,
               "workingSets": 4,
               "reps": "8–10",
               "restSeconds": 120
             },
             {
-              "name": "EZ-Bar Curl",
+              "name": {
+                "en": "EZ-Bar Curl",
+                "de": "SZ-Stangen-Curl"
+              },
               "warmupSets": 1,
               "workingSets": 3,
               "reps": "10–12",
               "restSeconds": 120
             },
             {
-              "name": "Dumbbell Seated Shoulder Press",
+              "name": {
+                "en": "Dumbbell Seated Shoulder Press",
+                "de": "Kurzhantel-Schulterdrücken sitzend"
+              },
               "warmupSets": 1,
               "workingSets": 3,
               "reps": "8–10",
@@ -883,35 +1156,50 @@
           },
           "exercises": [
             {
-              "name": "Barbell Back Squat",
+              "name": {
+                "en": "Barbell Back Squat",
+                "de": "Langhantel-Kniebeuge"
+              },
               "warmupSets": 3,
               "workingSets": 4,
               "reps": "6–8",
               "restSeconds": 180
             },
             {
-              "name": "Lever Leg Extension",
+              "name": {
+                "en": "Lever Leg Extension",
+                "de": "Beinstrecker"
+              },
               "warmupSets": 1,
               "workingSets": 3,
               "reps": "10–12",
               "restSeconds": 120
             },
             {
-              "name": "Barbell Hip Thrust",
+              "name": {
+                "en": "Barbell Hip Thrust",
+                "de": "Langhantel-Hip-Thrust"
+              },
               "warmupSets": 1,
               "workingSets": 3,
               "reps": "8–10",
               "restSeconds": 120
             },
             {
-              "name": "Lever Seated Leg Curl",
+              "name": {
+                "en": "Lever Seated Leg Curl",
+                "de": "Beinbeuger sitzend"
+              },
               "warmupSets": 1,
               "workingSets": 3,
               "reps": "8–10",
               "restSeconds": 120
             },
             {
-              "name": "Lever Standing Calf Raise",
+              "name": {
+                "en": "Lever Standing Calf Raise",
+                "de": "Maschinen-Wadenheben stehend"
+              },
               "warmupSets": 1,
               "workingSets": 4,
               "reps": "12–15",
@@ -926,49 +1214,70 @@
           },
           "exercises": [
             {
-              "name": "Barbell Standing Wide Military Press",
+              "name": {
+                "en": "Barbell Standing Wide Military Press",
+                "de": "Langhantel-Military-Press stehend, weiter Griff"
+              },
               "warmupSets": 2,
               "workingSets": 3,
               "reps": "6–8",
               "restSeconds": 150
             },
             {
-              "name": "Cable Hammer Curl (With Rope)",
+              "name": {
+                "en": "Cable Hammer Curl (With Rope)",
+                "de": "Kabel-Hammercurl (mit Seil)"
+              },
               "warmupSets": 1,
               "workingSets": 3,
               "reps": "12–15",
               "restSeconds": 90
             },
             {
-              "name": "Cable Reverse Curl",
+              "name": {
+                "en": "Cable Reverse Curl",
+                "de": "Kabel-Reverse-Curl"
+              },
               "warmupSets": 0,
               "workingSets": 3,
               "reps": "10–12",
               "restSeconds": 90
             },
             {
-              "name": "Assisted Pull-up",
+              "name": {
+                "en": "Assisted Pull-up",
+                "de": "Unterstützter Klimmzug"
+              },
               "warmupSets": 1,
               "workingSets": 3,
               "reps": "8–10",
               "restSeconds": 120
             },
             {
-              "name": "Cable Overhead Triceps Extension (Rope Attachment)",
+              "name": {
+                "en": "Cable Overhead Triceps Extension (Rope Attachment)",
+                "de": "Kabel-Trizepsdrücken über Kopf (mit Seil)"
+              },
               "warmupSets": 1,
               "workingSets": 3,
               "reps": "10–12",
               "restSeconds": 90
             },
             {
-              "name": "Cable Triceps Pushdown",
+              "name": {
+                "en": "Cable Triceps Pushdown",
+                "de": "Trizepsdrücken am Kabel"
+              },
               "warmupSets": 0,
               "workingSets": 3,
               "reps": "12–15",
               "restSeconds": 90
             },
             {
-              "name": "Lever Seated Fly (Pec Deck)",
+              "name": {
+                "en": "Lever Seated Fly (Pec Deck)",
+                "de": "Butterfly (Pec Deck)"
+              },
               "warmupSets": 1,
               "workingSets": 3,
               "reps": "12–15",
@@ -983,35 +1292,50 @@
           },
           "exercises": [
             {
-              "name": "Lever Lying Leg Curl",
+              "name": {
+                "en": "Lever Lying Leg Curl",
+                "de": "Beinbeuger liegend"
+              },
               "warmupSets": 1,
               "workingSets": 3,
               "reps": "10–12",
               "restSeconds": 120
             },
             {
-              "name": "Lever Seated Hip Adduction",
+              "name": {
+                "en": "Lever Seated Hip Adduction",
+                "de": "Adduktorenmaschine sitzend"
+              },
               "warmupSets": 1,
               "workingSets": 3,
               "reps": "10–12",
               "restSeconds": 120
             },
             {
-              "name": "Barbell Romanian Deadlift",
+              "name": {
+                "en": "Barbell Romanian Deadlift",
+                "de": "Rumänisches Kreuzheben mit Langhantel"
+              },
               "warmupSets": 1,
               "workingSets": 3,
               "reps": "8",
               "restSeconds": 150
             },
             {
-              "name": "Sled Leg Press",
+              "name": {
+                "en": "Sled Leg Press",
+                "de": "Beinpresse"
+              },
               "warmupSets": 1,
               "workingSets": 3,
               "reps": "8–10",
               "restSeconds": 150
             },
             {
-              "name": "Lever Seated Calf Press",
+              "name": {
+                "en": "Lever Seated Calf Press",
+                "de": "Maschinen-Wadendrücken sitzend"
+              },
               "warmupSets": 1,
               "workingSets": 4,
               "reps": "12–15",
@@ -1041,49 +1365,70 @@
           },
           "exercises": [
             {
-              "name": "Dumbbell Bench Press",
+              "name": {
+                "en": "Dumbbell Bench Press",
+                "de": "Kurzhantel-Bankdrücken"
+              },
               "warmupSets": 1,
               "workingSets": 4,
               "reps": "8–10",
               "restSeconds": 150
             },
             {
-              "name": "Dumbbell Incline Bench Press",
+              "name": {
+                "en": "Dumbbell Incline Bench Press",
+                "de": "Kurzhantel-Schrägbankdrücken"
+              },
               "warmupSets": 1,
               "workingSets": 3,
               "reps": "8–10",
               "restSeconds": 120
             },
             {
-              "name": "Dumbbell Fly",
+              "name": {
+                "en": "Dumbbell Fly",
+                "de": "Kurzhantel-Fliegende"
+              },
               "warmupSets": 0,
               "workingSets": 3,
               "reps": "12–15",
               "restSeconds": 90
             },
             {
-              "name": "Dumbbell Incline Fly",
+              "name": {
+                "en": "Dumbbell Incline Fly",
+                "de": "Kurzhantel-Fliegende schräg"
+              },
               "warmupSets": 0,
               "workingSets": 3,
               "reps": "12–15",
               "restSeconds": 90
             },
             {
-              "name": "Dumbbell Lying Triceps Extension",
+              "name": {
+                "en": "Dumbbell Lying Triceps Extension",
+                "de": "Kurzhantel-Trizepsdrücken liegend"
+              },
               "warmupSets": 1,
               "workingSets": 3,
               "reps": "10–12",
               "restSeconds": 90
             },
             {
-              "name": "Dumbbell Seated Bench Extension",
+              "name": {
+                "en": "Dumbbell Seated Bench Extension",
+                "de": "Kurzhantel-Trizepsdrücken sitzend auf der Bank"
+              },
               "warmupSets": 0,
               "workingSets": 3,
               "reps": "10–12",
               "restSeconds": 90
             },
             {
-              "name": "Dumbbell Kickback",
+              "name": {
+                "en": "Dumbbell Kickback",
+                "de": "Kurzhantel-Kickback"
+              },
               "warmupSets": 0,
               "workingSets": 3,
               "reps": "12–15",
@@ -1098,49 +1443,70 @@
           },
           "exercises": [
             {
-              "name": "Dumbbell One Arm Bent-over Row",
+              "name": {
+                "en": "Dumbbell One Arm Bent-over Row",
+                "de": "Kurzhantel-Rudern vorgebeugt einarmig"
+              },
               "warmupSets": 1,
               "workingSets": 4,
               "reps": "8–10",
               "restSeconds": 120
             },
             {
-              "name": "Dumbbell Bent Over Row",
+              "name": {
+                "en": "Dumbbell Bent Over Row",
+                "de": "Kurzhantel-Rudern vorgebeugt"
+              },
               "warmupSets": 0,
               "workingSets": 3,
               "reps": "8–10",
               "restSeconds": 120
             },
             {
-              "name": "Dumbbell Pullover",
+              "name": {
+                "en": "Dumbbell Pullover",
+                "de": "Kurzhantel-Überzüge"
+              },
               "warmupSets": 0,
               "workingSets": 3,
               "reps": "12–15",
               "restSeconds": 90
             },
             {
-              "name": "Dumbbell Biceps Curl",
+              "name": {
+                "en": "Dumbbell Biceps Curl",
+                "de": "Kurzhantel-Bizepscurl"
+              },
               "warmupSets": 1,
               "workingSets": 4,
               "reps": "10–12",
               "restSeconds": 90
             },
             {
-              "name": "Dumbbell Hammer Curl V. 2",
+              "name": {
+                "en": "Dumbbell Hammer Curl V. 2",
+                "de": "Kurzhantel-Hammercurl V. 2"
+              },
               "warmupSets": 0,
               "workingSets": 3,
               "reps": "10–12",
               "restSeconds": 90
             },
             {
-              "name": "Dumbbell Concentration Curl",
+              "name": {
+                "en": "Dumbbell Concentration Curl",
+                "de": "Kurzhantel-Konzentrationscurl"
+              },
               "warmupSets": 0,
               "workingSets": 3,
               "reps": "12–15",
               "restSeconds": 90
             },
             {
-              "name": "Dumbbell Incline Alternate Curl",
+              "name": {
+                "en": "Dumbbell Incline Alternate Curl",
+                "de": "Kurzhantel-Curl auf der Schrägbank, alternierend"
+              },
               "warmupSets": 0,
               "workingSets": 3,
               "reps": "10–12",
@@ -1155,42 +1521,60 @@
           },
           "exercises": [
             {
-              "name": "Dumbbell Goblet Squat",
+              "name": {
+                "en": "Dumbbell Goblet Squat",
+                "de": "Kurzhantel-Goblet-Squat"
+              },
               "warmupSets": 1,
               "workingSets": 4,
               "reps": "8–12",
               "restSeconds": 120
             },
             {
-              "name": "Dumbbell Romanian Deadlift",
+              "name": {
+                "en": "Dumbbell Romanian Deadlift",
+                "de": "Rumänisches Kreuzheben mit Kurzhanteln"
+              },
               "warmupSets": 1,
               "workingSets": 4,
               "reps": "8–10",
               "restSeconds": 150
             },
             {
-              "name": "Dumbbell Lunge",
+              "name": {
+                "en": "Dumbbell Lunge",
+                "de": "Kurzhantel-Ausfallschritt"
+              },
               "warmupSets": 0,
               "workingSets": 3,
               "reps": "10–12",
               "restSeconds": 90
             },
             {
-              "name": "Dumbbell Step-up",
+              "name": {
+                "en": "Dumbbell Step-up",
+                "de": "Kurzhantel-Step-up"
+              },
               "warmupSets": 0,
               "workingSets": 3,
               "reps": "10–12",
               "restSeconds": 90
             },
             {
-              "name": "Dumbbell Bulgarian Split Squat",
+              "name": {
+                "en": "Dumbbell Bulgarian Split Squat",
+                "de": "Kurzhantel-Bulgarian-Split-Squat"
+              },
               "warmupSets": 0,
               "workingSets": 3,
               "reps": "10–12",
               "restSeconds": 120
             },
             {
-              "name": "Dumbbell Standing Calf Raise",
+              "name": {
+                "en": "Dumbbell Standing Calf Raise",
+                "de": "Kurzhantel-Wadenheben stehend"
+              },
               "warmupSets": 1,
               "workingSets": 3,
               "reps": "15–20",
@@ -1205,56 +1589,80 @@
           },
           "exercises": [
             {
-              "name": "Dumbbell Arnold Press",
+              "name": {
+                "en": "Dumbbell Arnold Press",
+                "de": "Kurzhantel-Arnold-Press"
+              },
               "warmupSets": 1,
               "workingSets": 4,
               "reps": "10–12",
               "restSeconds": 120
             },
             {
-              "name": "Dumbbell Seated Shoulder Press",
+              "name": {
+                "en": "Dumbbell Seated Shoulder Press",
+                "de": "Kurzhantel-Schulterdrücken sitzend"
+              },
               "warmupSets": 1,
               "workingSets": 3,
               "reps": "10–12",
               "restSeconds": 120
             },
             {
-              "name": "Dumbbell Lateral Raise",
+              "name": {
+                "en": "Dumbbell Lateral Raise",
+                "de": "Kurzhantel-Seitheben"
+              },
               "warmupSets": 0,
               "workingSets": 3,
               "reps": "12–15",
               "restSeconds": 90
             },
             {
-              "name": "Dumbbell Front Raise",
+              "name": {
+                "en": "Dumbbell Front Raise",
+                "de": "Kurzhantel-Frontheben"
+              },
               "warmupSets": 0,
               "workingSets": 3,
               "reps": "12–15",
               "restSeconds": 90
             },
             {
-              "name": "Dumbbell Rear Delt Raise",
+              "name": {
+                "en": "Dumbbell Rear Delt Raise",
+                "de": "Kurzhantel-Heben für die hintere Schulter"
+              },
               "warmupSets": 0,
               "workingSets": 3,
               "reps": "12–15",
               "restSeconds": 90
             },
             {
-              "name": "Dumbbell Shrug",
+              "name": {
+                "en": "Dumbbell Shrug",
+                "de": "Kurzhantel-Schulterheben"
+              },
               "warmupSets": 1,
               "workingSets": 4,
               "reps": "12–15",
               "restSeconds": 90
             },
             {
-              "name": "Dumbbell Biceps Curl",
+              "name": {
+                "en": "Dumbbell Biceps Curl",
+                "de": "Kurzhantel-Bizepscurl"
+              },
               "warmupSets": 0,
               "workingSets": 3,
               "reps": "10–12",
               "restSeconds": 90
             },
             {
-              "name": "Dumbbell Lying Triceps Extension",
+              "name": {
+                "en": "Dumbbell Lying Triceps Extension",
+                "de": "Kurzhantel-Trizepsdrücken liegend"
+              },
               "warmupSets": 0,
               "workingSets": 3,
               "reps": "10–12",
@@ -1284,35 +1692,50 @@
           },
           "exercises": [
             {
-              "name": "Barbell Bench Press",
+              "name": {
+                "en": "Barbell Bench Press",
+                "de": "Langhantel-Bankdrücken"
+              },
               "warmupSets": 3,
               "workingSets": 4,
               "reps": "6–8",
               "restSeconds": 180
             },
             {
-              "name": "Barbell Incline Bench Press",
+              "name": {
+                "en": "Barbell Incline Bench Press",
+                "de": "Langhantel-Schrägbankdrücken"
+              },
               "warmupSets": 1,
               "workingSets": 3,
               "reps": "8–10",
               "restSeconds": 150
             },
             {
-              "name": "Lever Seated Fly (Pec Deck)",
+              "name": {
+                "en": "Lever Seated Fly (Pec Deck)",
+                "de": "Butterfly (Pec Deck)"
+              },
               "warmupSets": 1,
               "workingSets": 3,
               "reps": "12–15",
               "restSeconds": 90
             },
             {
-              "name": "Cable Middle Fly",
+              "name": {
+                "en": "Cable Middle Fly",
+                "de": "Kabel-Fliegende mittig"
+              },
               "warmupSets": 0,
               "workingSets": 3,
               "reps": "12–15",
               "restSeconds": 90
             },
             {
-              "name": "Assisted Triceps Dip (Kneeling)",
+              "name": {
+                "en": "Assisted Triceps Dip (Kneeling)",
+                "de": "Unterstützte Trizeps-Dips (kniend)"
+              },
               "warmupSets": 1,
               "workingSets": 3,
               "reps": "8–12",
@@ -1327,35 +1750,50 @@
           },
           "exercises": [
             {
-              "name": "Barbell Deadlift",
+              "name": {
+                "en": "Barbell Deadlift",
+                "de": "Langhantel-Kreuzheben"
+              },
               "warmupSets": 3,
               "workingSets": 4,
               "reps": "4–6",
               "restSeconds": 210
             },
             {
-              "name": "Barbell Bent Over Row",
+              "name": {
+                "en": "Barbell Bent Over Row",
+                "de": "Langhantel-Rudern vorgebeugt"
+              },
               "warmupSets": 1,
               "workingSets": 4,
               "reps": "6–8",
               "restSeconds": 150
             },
             {
-              "name": "Cable Lat Pulldown",
+              "name": {
+                "en": "Cable Lat Pulldown",
+                "de": "Kabel-Latzug"
+              },
               "warmupSets": 1,
               "workingSets": 3,
               "reps": "8–10",
               "restSeconds": 120
             },
             {
-              "name": "Cable Face Pull",
+              "name": {
+                "en": "Cable Face Pull",
+                "de": "Kabel-Face-Pull"
+              },
               "warmupSets": 0,
               "workingSets": 3,
               "reps": "12–15",
               "restSeconds": 90
             },
             {
-              "name": "Barbell Shrug",
+              "name": {
+                "en": "Barbell Shrug",
+                "de": "Langhantel-Schulterheben"
+              },
               "warmupSets": 1,
               "workingSets": 4,
               "reps": "10–12",
@@ -1370,35 +1808,50 @@
           },
           "exercises": [
             {
-              "name": "Barbell Standing Wide Military Press",
+              "name": {
+                "en": "Barbell Standing Wide Military Press",
+                "de": "Langhantel-Military-Press stehend, weiter Griff"
+              },
               "warmupSets": 2,
               "workingSets": 4,
               "reps": "6–8",
               "restSeconds": 180
             },
             {
-              "name": "Dumbbell Lateral Raise",
+              "name": {
+                "en": "Dumbbell Lateral Raise",
+                "de": "Kurzhantel-Seitheben"
+              },
               "warmupSets": 1,
               "workingSets": 4,
               "reps": "12–15",
               "restSeconds": 90
             },
             {
-              "name": "Dumbbell Front Raise",
+              "name": {
+                "en": "Dumbbell Front Raise",
+                "de": "Kurzhantel-Frontheben"
+              },
               "warmupSets": 0,
               "workingSets": 3,
               "reps": "12–15",
               "restSeconds": 90
             },
             {
-              "name": "Dumbbell Rear Delt Raise",
+              "name": {
+                "en": "Dumbbell Rear Delt Raise",
+                "de": "Kurzhantel-Heben für die hintere Schulter"
+              },
               "warmupSets": 0,
               "workingSets": 3,
               "reps": "12–15",
               "restSeconds": 90
             },
             {
-              "name": "Dumbbell Shrug",
+              "name": {
+                "en": "Dumbbell Shrug",
+                "de": "Kurzhantel-Schulterheben"
+              },
               "warmupSets": 1,
               "workingSets": 4,
               "reps": "10–12",
@@ -1413,49 +1866,70 @@
           },
           "exercises": [
             {
-              "name": "Barbell Curl",
+              "name": {
+                "en": "Barbell Curl",
+                "de": "Langhantel-Curl"
+              },
               "warmupSets": 1,
               "workingSets": 4,
               "reps": "8–10",
               "restSeconds": 120
             },
             {
-              "name": "Dumbbell Incline Alternate Curl",
+              "name": {
+                "en": "Dumbbell Incline Alternate Curl",
+                "de": "Kurzhantel-Curl auf der Schrägbank, alternierend"
+              },
               "warmupSets": 0,
               "workingSets": 3,
               "reps": "10–12",
               "restSeconds": 90
             },
             {
-              "name": "Dumbbell Concentration Curl",
+              "name": {
+                "en": "Dumbbell Concentration Curl",
+                "de": "Kurzhantel-Konzentrationscurl"
+              },
               "warmupSets": 0,
               "workingSets": 3,
               "reps": "12–15",
               "restSeconds": 90
             },
             {
-              "name": "Barbell Preacher Curl",
+              "name": {
+                "en": "Barbell Preacher Curl",
+                "de": "Langhantel-Scottcurl"
+              },
               "warmupSets": 0,
               "workingSets": 3,
               "reps": "10–12",
               "restSeconds": 90
             },
             {
-              "name": "Cable Triceps Pushdown",
+              "name": {
+                "en": "Cable Triceps Pushdown",
+                "de": "Trizepsdrücken am Kabel"
+              },
               "warmupSets": 1,
               "workingSets": 4,
               "reps": "10–12",
               "restSeconds": 90
             },
             {
-              "name": "Cable Overhead Triceps Extension (Rope Attachment)",
+              "name": {
+                "en": "Cable Overhead Triceps Extension (Rope Attachment)",
+                "de": "Kabel-Trizepsdrücken über Kopf (mit Seil)"
+              },
               "warmupSets": 0,
               "workingSets": 3,
               "reps": "10–12",
               "restSeconds": 90
             },
             {
-              "name": "Dumbbell Lying Triceps Extension",
+              "name": {
+                "en": "Dumbbell Lying Triceps Extension",
+                "de": "Kurzhantel-Trizepsdrücken liegend"
+              },
               "warmupSets": 0,
               "workingSets": 3,
               "reps": "10–12",
@@ -1470,49 +1944,70 @@
           },
           "exercises": [
             {
-              "name": "Barbell Back Squat",
+              "name": {
+                "en": "Barbell Back Squat",
+                "de": "Langhantel-Kniebeuge"
+              },
               "warmupSets": 3,
               "workingSets": 4,
               "reps": "6–8",
               "restSeconds": 180
             },
             {
-              "name": "Sled Leg Press",
+              "name": {
+                "en": "Sled Leg Press",
+                "de": "Beinpresse"
+              },
               "warmupSets": 1,
               "workingSets": 4,
               "reps": "8–10",
               "restSeconds": 150
             },
             {
-              "name": "Lever Leg Extension",
+              "name": {
+                "en": "Lever Leg Extension",
+                "de": "Beinstrecker"
+              },
               "warmupSets": 1,
               "workingSets": 3,
               "reps": "12–15",
               "restSeconds": 90
             },
             {
-              "name": "Barbell Romanian Deadlift",
+              "name": {
+                "en": "Barbell Romanian Deadlift",
+                "de": "Rumänisches Kreuzheben mit Langhantel"
+              },
               "warmupSets": 1,
               "workingSets": 3,
               "reps": "8–10",
               "restSeconds": 150
             },
             {
-              "name": "Lever Lying Leg Curl",
+              "name": {
+                "en": "Lever Lying Leg Curl",
+                "de": "Beinbeuger liegend"
+              },
               "warmupSets": 1,
               "workingSets": 3,
               "reps": "10–12",
               "restSeconds": 90
             },
             {
-              "name": "Lever Standing Calf Raise",
+              "name": {
+                "en": "Lever Standing Calf Raise",
+                "de": "Maschinen-Wadenheben stehend"
+              },
               "warmupSets": 1,
               "workingSets": 4,
               "reps": "12–15",
               "restSeconds": 90
             },
             {
-              "name": "Lever Seated Calf Press",
+              "name": {
+                "en": "Lever Seated Calf Press",
+                "de": "Maschinen-Wadendrücken sitzend"
+              },
               "warmupSets": 0,
               "workingSets": 3,
               "reps": "15–20",
@@ -1542,49 +2037,70 @@
           },
           "exercises": [
             {
-              "name": "Barbell Incline Bench Press",
+              "name": {
+                "en": "Barbell Incline Bench Press",
+                "de": "Langhantel-Schrägbankdrücken"
+              },
               "warmupSets": 2,
               "workingSets": 4,
               "reps": "6–8",
               "restSeconds": 180
             },
             {
-              "name": "Dumbbell Bench Press",
+              "name": {
+                "en": "Dumbbell Bench Press",
+                "de": "Kurzhantel-Bankdrücken"
+              },
               "warmupSets": 1,
               "workingSets": 3,
               "reps": "8–10",
               "restSeconds": 120
             },
             {
-              "name": "Cable Standing Fly",
+              "name": {
+                "en": "Cable Standing Fly",
+                "de": "Kabel-Fliegende stehend"
+              },
               "warmupSets": 0,
               "workingSets": 3,
               "reps": "12–15",
               "restSeconds": 90
             },
             {
-              "name": "Barbell Standing Wide Military Press",
+              "name": {
+                "en": "Barbell Standing Wide Military Press",
+                "de": "Langhantel-Military-Press stehend, weiter Griff"
+              },
               "warmupSets": 1,
               "workingSets": 3,
               "reps": "8–10",
               "restSeconds": 120
             },
             {
-              "name": "Cable Lateral Raise",
+              "name": {
+                "en": "Cable Lateral Raise",
+                "de": "Kabel-Seitheben"
+              },
               "warmupSets": 0,
               "workingSets": 3,
               "reps": "12–15",
               "restSeconds": 90
             },
             {
-              "name": "Cable Triceps Pushdown",
+              "name": {
+                "en": "Cable Triceps Pushdown",
+                "de": "Trizepsdrücken am Kabel"
+              },
               "warmupSets": 1,
               "workingSets": 3,
               "reps": "10–12",
               "restSeconds": 90
             },
             {
-              "name": "Cable Overhead Triceps Extension (Rope Attachment)",
+              "name": {
+                "en": "Cable Overhead Triceps Extension (Rope Attachment)",
+                "de": "Kabel-Trizepsdrücken über Kopf (mit Seil)"
+              },
               "warmupSets": 0,
               "workingSets": 3,
               "reps": "10–12",
@@ -1599,42 +2115,60 @@
           },
           "exercises": [
             {
-              "name": "Barbell Deadlift",
+              "name": {
+                "en": "Barbell Deadlift",
+                "de": "Langhantel-Kreuzheben"
+              },
               "warmupSets": 3,
               "workingSets": 4,
               "reps": "4–6",
               "restSeconds": 210
             },
             {
-              "name": "Assisted Pull-up",
+              "name": {
+                "en": "Assisted Pull-up",
+                "de": "Unterstützter Klimmzug"
+              },
               "warmupSets": 1,
               "workingSets": 4,
               "reps": "6–10",
               "restSeconds": 150
             },
             {
-              "name": "Cable Seated Row",
+              "name": {
+                "en": "Cable Seated Row",
+                "de": "Kabel-Rudern sitzend"
+              },
               "warmupSets": 1,
               "workingSets": 3,
               "reps": "8–10",
               "restSeconds": 120
             },
             {
-              "name": "Cable Face Pull",
+              "name": {
+                "en": "Cable Face Pull",
+                "de": "Kabel-Face-Pull"
+              },
               "warmupSets": 0,
               "workingSets": 3,
               "reps": "12–15",
               "restSeconds": 90
             },
             {
-              "name": "Barbell Curl",
+              "name": {
+                "en": "Barbell Curl",
+                "de": "Langhantel-Curl"
+              },
               "warmupSets": 1,
               "workingSets": 3,
               "reps": "8–10",
               "restSeconds": 90
             },
             {
-              "name": "Dumbbell Hammer Curl V. 2",
+              "name": {
+                "en": "Dumbbell Hammer Curl V. 2",
+                "de": "Kurzhantel-Hammercurl V. 2"
+              },
               "warmupSets": 0,
               "workingSets": 3,
               "reps": "10–12",
@@ -1649,42 +2183,60 @@
           },
           "exercises": [
             {
-              "name": "Barbell Back Squat",
+              "name": {
+                "en": "Barbell Back Squat",
+                "de": "Langhantel-Kniebeuge"
+              },
               "warmupSets": 3,
               "workingSets": 4,
               "reps": "6–8",
               "restSeconds": 180
             },
             {
-              "name": "Barbell Romanian Deadlift",
+              "name": {
+                "en": "Barbell Romanian Deadlift",
+                "de": "Rumänisches Kreuzheben mit Langhantel"
+              },
               "warmupSets": 1,
               "workingSets": 3,
               "reps": "8–10",
               "restSeconds": 150
             },
             {
-              "name": "Sled Leg Press",
+              "name": {
+                "en": "Sled Leg Press",
+                "de": "Beinpresse"
+              },
               "warmupSets": 1,
               "workingSets": 3,
               "reps": "8–10",
               "restSeconds": 150
             },
             {
-              "name": "Lever Leg Extension",
+              "name": {
+                "en": "Lever Leg Extension",
+                "de": "Beinstrecker"
+              },
               "warmupSets": 1,
               "workingSets": 3,
               "reps": "12–15",
               "restSeconds": 90
             },
             {
-              "name": "Lever Lying Leg Curl",
+              "name": {
+                "en": "Lever Lying Leg Curl",
+                "de": "Beinbeuger liegend"
+              },
               "warmupSets": 1,
               "workingSets": 3,
               "reps": "10–12",
               "restSeconds": 90
             },
             {
-              "name": "Lever Standing Calf Raise",
+              "name": {
+                "en": "Lever Standing Calf Raise",
+                "de": "Maschinen-Wadenheben stehend"
+              },
               "warmupSets": 1,
               "workingSets": 4,
               "reps": "12–15",
@@ -1699,49 +2251,70 @@
           },
           "exercises": [
             {
-              "name": "Dumbbell Bench Press",
+              "name": {
+                "en": "Dumbbell Bench Press",
+                "de": "Kurzhantel-Bankdrücken"
+              },
               "warmupSets": 1,
               "workingSets": 3,
               "reps": "8–10",
               "restSeconds": 120
             },
             {
-              "name": "Dumbbell Incline Bench Press",
+              "name": {
+                "en": "Dumbbell Incline Bench Press",
+                "de": "Kurzhantel-Schrägbankdrücken"
+              },
               "warmupSets": 1,
               "workingSets": 3,
               "reps": "8–10",
               "restSeconds": 120
             },
             {
-              "name": "Lever Seated Fly (Pec Deck)",
+              "name": {
+                "en": "Lever Seated Fly (Pec Deck)",
+                "de": "Butterfly (Pec Deck)"
+              },
               "warmupSets": 0,
               "workingSets": 3,
               "reps": "12–15",
               "restSeconds": 90
             },
             {
-              "name": "Dumbbell Arnold Press",
+              "name": {
+                "en": "Dumbbell Arnold Press",
+                "de": "Kurzhantel-Arnold-Press"
+              },
               "warmupSets": 1,
               "workingSets": 3,
               "reps": "10–12",
               "restSeconds": 120
             },
             {
-              "name": "Cable Lateral Raise",
+              "name": {
+                "en": "Cable Lateral Raise",
+                "de": "Kabel-Seitheben"
+              },
               "warmupSets": 0,
               "workingSets": 3,
               "reps": "12–15",
               "restSeconds": 90
             },
             {
-              "name": "EZ-Bar Curl",
+              "name": {
+                "en": "EZ-Bar Curl",
+                "de": "SZ-Stangen-Curl"
+              },
               "warmupSets": 1,
               "workingSets": 3,
               "reps": "10–12",
               "restSeconds": 90
             },
             {
-              "name": "Dumbbell Lying Triceps Extension",
+              "name": {
+                "en": "Dumbbell Lying Triceps Extension",
+                "de": "Kurzhantel-Trizepsdrücken liegend"
+              },
               "warmupSets": 0,
               "workingSets": 3,
               "reps": "10–12",
@@ -1756,42 +2329,60 @@
           },
           "exercises": [
             {
-              "name": "Barbell Glute Bridge",
+              "name": {
+                "en": "Barbell Glute Bridge",
+                "de": "Langhantel-Glute-Bridge"
+              },
               "warmupSets": 1,
               "workingSets": 4,
               "reps": "8–10",
               "restSeconds": 150
             },
             {
-              "name": "Barbell Bulgarian Split Squat",
+              "name": {
+                "en": "Barbell Bulgarian Split Squat",
+                "de": "Langhantel-Bulgarian-Split-Squat"
+              },
               "warmupSets": 1,
               "workingSets": 3,
               "reps": "8–10",
               "restSeconds": 150
             },
             {
-              "name": "Sled Leg Press",
+              "name": {
+                "en": "Sled Leg Press",
+                "de": "Beinpresse"
+              },
               "warmupSets": 1,
               "workingSets": 4,
               "reps": "10–12",
               "restSeconds": 120
             },
             {
-              "name": "Lever Seated Leg Curl",
+              "name": {
+                "en": "Lever Seated Leg Curl",
+                "de": "Beinbeuger sitzend"
+              },
               "warmupSets": 1,
               "workingSets": 3,
               "reps": "10–12",
               "restSeconds": 90
             },
             {
-              "name": "Lever Seated Hip Adduction",
+              "name": {
+                "en": "Lever Seated Hip Adduction",
+                "de": "Adduktorenmaschine sitzend"
+              },
               "warmupSets": 0,
               "workingSets": 3,
               "reps": "12–15",
               "restSeconds": 90
             },
             {
-              "name": "Lever Seated Calf Press",
+              "name": {
+                "en": "Lever Seated Calf Press",
+                "de": "Maschinen-Wadendrücken sitzend"
+              },
               "warmupSets": 1,
               "workingSets": 4,
               "reps": "12–15",
@@ -1821,42 +2412,60 @@
           },
           "exercises": [
             {
-              "name": "Barbell Bench Press",
+              "name": {
+                "en": "Barbell Bench Press",
+                "de": "Langhantel-Bankdrücken"
+              },
               "warmupSets": 3,
               "workingSets": 4,
               "reps": "6–8",
               "restSeconds": 180
             },
             {
-              "name": "Dumbbell Incline Bench Press",
+              "name": {
+                "en": "Dumbbell Incline Bench Press",
+                "de": "Kurzhantel-Schrägbankdrücken"
+              },
               "warmupSets": 1,
               "workingSets": 3,
               "reps": "8–10",
               "restSeconds": 150
             },
             {
-              "name": "Lever Seated Fly (Pec Deck)",
+              "name": {
+                "en": "Lever Seated Fly (Pec Deck)",
+                "de": "Butterfly (Pec Deck)"
+              },
               "warmupSets": 0,
               "workingSets": 3,
               "reps": "12–15",
               "restSeconds": 90
             },
             {
-              "name": "Barbell Standing Wide Military Press",
+              "name": {
+                "en": "Barbell Standing Wide Military Press",
+                "de": "Langhantel-Military-Press stehend, weiter Griff"
+              },
               "warmupSets": 1,
               "workingSets": 3,
               "reps": "8–10",
               "restSeconds": 150
             },
             {
-              "name": "Dumbbell Lateral Raise",
+              "name": {
+                "en": "Dumbbell Lateral Raise",
+                "de": "Kurzhantel-Seitheben"
+              },
               "warmupSets": 0,
               "workingSets": 3,
               "reps": "12–15",
               "restSeconds": 90
             },
             {
-              "name": "Cable Triceps Pushdown",
+              "name": {
+                "en": "Cable Triceps Pushdown",
+                "de": "Trizepsdrücken am Kabel"
+              },
               "warmupSets": 1,
               "workingSets": 3,
               "reps": "10–12",
@@ -1871,42 +2480,60 @@
           },
           "exercises": [
             {
-              "name": "Barbell Deadlift",
+              "name": {
+                "en": "Barbell Deadlift",
+                "de": "Langhantel-Kreuzheben"
+              },
               "warmupSets": 3,
               "workingSets": 4,
               "reps": "4–6",
               "restSeconds": 210
             },
             {
-              "name": "Barbell Bent Over Row",
+              "name": {
+                "en": "Barbell Bent Over Row",
+                "de": "Langhantel-Rudern vorgebeugt"
+              },
               "warmupSets": 1,
               "workingSets": 4,
               "reps": "6–8",
               "restSeconds": 150
             },
             {
-              "name": "Cable Lat Pulldown",
+              "name": {
+                "en": "Cable Lat Pulldown",
+                "de": "Kabel-Latzug"
+              },
               "warmupSets": 1,
               "workingSets": 3,
               "reps": "8–10",
               "restSeconds": 120
             },
             {
-              "name": "Cable Face Pull",
+              "name": {
+                "en": "Cable Face Pull",
+                "de": "Kabel-Face-Pull"
+              },
               "warmupSets": 0,
               "workingSets": 3,
               "reps": "12–15",
               "restSeconds": 90
             },
             {
-              "name": "Barbell Curl",
+              "name": {
+                "en": "Barbell Curl",
+                "de": "Langhantel-Curl"
+              },
               "warmupSets": 1,
               "workingSets": 3,
               "reps": "8–10",
               "restSeconds": 90
             },
             {
-              "name": "Dumbbell Hammer Curl V. 2",
+              "name": {
+                "en": "Dumbbell Hammer Curl V. 2",
+                "de": "Kurzhantel-Hammercurl V. 2"
+              },
               "warmupSets": 0,
               "workingSets": 3,
               "reps": "10–12",
@@ -1921,35 +2548,50 @@
           },
           "exercises": [
             {
-              "name": "Barbell Back Squat",
+              "name": {
+                "en": "Barbell Back Squat",
+                "de": "Langhantel-Kniebeuge"
+              },
               "warmupSets": 3,
               "workingSets": 4,
               "reps": "6–8",
               "restSeconds": 180
             },
             {
-              "name": "Sled Leg Press",
+              "name": {
+                "en": "Sled Leg Press",
+                "de": "Beinpresse"
+              },
               "warmupSets": 1,
               "workingSets": 4,
               "reps": "8–10",
               "restSeconds": 150
             },
             {
-              "name": "Lever Leg Extension",
+              "name": {
+                "en": "Lever Leg Extension",
+                "de": "Beinstrecker"
+              },
               "warmupSets": 1,
               "workingSets": 3,
               "reps": "12–15",
               "restSeconds": 90
             },
             {
-              "name": "Barbell Romanian Deadlift",
+              "name": {
+                "en": "Barbell Romanian Deadlift",
+                "de": "Rumänisches Kreuzheben mit Langhantel"
+              },
               "warmupSets": 1,
               "workingSets": 3,
               "reps": "8–10",
               "restSeconds": 150
             },
             {
-              "name": "Lever Standing Calf Raise",
+              "name": {
+                "en": "Lever Standing Calf Raise",
+                "de": "Maschinen-Wadenheben stehend"
+              },
               "warmupSets": 1,
               "workingSets": 4,
               "reps": "12–15",
@@ -1964,42 +2606,60 @@
           },
           "exercises": [
             {
-              "name": "Barbell Incline Bench Press",
+              "name": {
+                "en": "Barbell Incline Bench Press",
+                "de": "Langhantel-Schrägbankdrücken"
+              },
               "warmupSets": 2,
               "workingSets": 3,
               "reps": "6–8",
               "restSeconds": 150
             },
             {
-              "name": "Dumbbell Fly",
+              "name": {
+                "en": "Dumbbell Fly",
+                "de": "Kurzhantel-Fliegende"
+              },
               "warmupSets": 0,
               "workingSets": 3,
               "reps": "12–15",
               "restSeconds": 90
             },
             {
-              "name": "Dumbbell Seated Shoulder Press",
+              "name": {
+                "en": "Dumbbell Seated Shoulder Press",
+                "de": "Kurzhantel-Schulterdrücken sitzend"
+              },
               "warmupSets": 1,
               "workingSets": 3,
               "reps": "10–12",
               "restSeconds": 120
             },
             {
-              "name": "Cable Lateral Raise",
+              "name": {
+                "en": "Cable Lateral Raise",
+                "de": "Kabel-Seitheben"
+              },
               "warmupSets": 0,
               "workingSets": 3,
               "reps": "12–15",
               "restSeconds": 90
             },
             {
-              "name": "Cable Overhead Triceps Extension (Rope Attachment)",
+              "name": {
+                "en": "Cable Overhead Triceps Extension (Rope Attachment)",
+                "de": "Kabel-Trizepsdrücken über Kopf (mit Seil)"
+              },
               "warmupSets": 0,
               "workingSets": 3,
               "reps": "10–12",
               "restSeconds": 90
             },
             {
-              "name": "Dumbbell Lying Triceps Extension",
+              "name": {
+                "en": "Dumbbell Lying Triceps Extension",
+                "de": "Kurzhantel-Trizepsdrücken liegend"
+              },
               "warmupSets": 0,
               "workingSets": 3,
               "reps": "10–12",
@@ -2014,35 +2674,50 @@
           },
           "exercises": [
             {
-              "name": "Assisted Pull-up",
+              "name": {
+                "en": "Assisted Pull-up",
+                "de": "Unterstützter Klimmzug"
+              },
               "warmupSets": 1,
               "workingSets": 4,
               "reps": "6–10",
               "restSeconds": 150
             },
             {
-              "name": "Cable Seated Row",
+              "name": {
+                "en": "Cable Seated Row",
+                "de": "Kabel-Rudern sitzend"
+              },
               "warmupSets": 1,
               "workingSets": 3,
               "reps": "8–10",
               "restSeconds": 120
             },
             {
-              "name": "Cable Straight Arm Pulldown",
+              "name": {
+                "en": "Cable Straight Arm Pulldown",
+                "de": "Kabel-Überzug mit gestreckten Armen"
+              },
               "warmupSets": 0,
               "workingSets": 3,
               "reps": "12–15",
               "restSeconds": 90
             },
             {
-              "name": "EZ-Bar Curl",
+              "name": {
+                "en": "EZ-Bar Curl",
+                "de": "SZ-Stangen-Curl"
+              },
               "warmupSets": 1,
               "workingSets": 3,
               "reps": "10–12",
               "restSeconds": 90
             },
             {
-              "name": "Cable Reverse Curl",
+              "name": {
+                "en": "Cable Reverse Curl",
+                "de": "Kabel-Reverse-Curl"
+              },
               "warmupSets": 0,
               "workingSets": 3,
               "reps": "10–12",
@@ -2057,35 +2732,50 @@
           },
           "exercises": [
             {
-              "name": "Barbell Glute Bridge",
+              "name": {
+                "en": "Barbell Glute Bridge",
+                "de": "Langhantel-Glute-Bridge"
+              },
               "warmupSets": 1,
               "workingSets": 4,
               "reps": "8–10",
               "restSeconds": 150
             },
             {
-              "name": "Barbell Bulgarian Split Squat",
+              "name": {
+                "en": "Barbell Bulgarian Split Squat",
+                "de": "Langhantel-Bulgarian-Split-Squat"
+              },
               "warmupSets": 1,
               "workingSets": 3,
               "reps": "8–10",
               "restSeconds": 150
             },
             {
-              "name": "Lever Lying Leg Curl",
+              "name": {
+                "en": "Lever Lying Leg Curl",
+                "de": "Beinbeuger liegend"
+              },
               "warmupSets": 1,
               "workingSets": 4,
               "reps": "10–12",
               "restSeconds": 90
             },
             {
-              "name": "Lever Seated Hip Adduction",
+              "name": {
+                "en": "Lever Seated Hip Adduction",
+                "de": "Adduktorenmaschine sitzend"
+              },
               "warmupSets": 0,
               "workingSets": 3,
               "reps": "12–15",
               "restSeconds": 90
             },
             {
-              "name": "Lever Seated Calf Press",
+              "name": {
+                "en": "Lever Seated Calf Press",
+                "de": "Maschinen-Wadendrücken sitzend"
+              },
               "warmupSets": 1,
               "workingSets": 4,
               "reps": "12–15",

@@ -19,8 +19,8 @@ export type PlanLevel = "beginner" | "intermediate" | "advanced";
 export type PlanGoal = "strength" | "muscle" | "general";
 export type PlanEquipment = "none" | "dumbbells" | "gym";
 export type PlanExercise = {
-  /** English only: the app does not translate exercise names. */
-  name: string;
+  /** The library's name, and its German translation (exercise_translations); English where a row is missing. */
+  name: PlanLocalized;
   warmupSets: number;
   workingSets: number;
   /** "8", or "8–10" for a range. */

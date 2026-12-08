@@ -19,6 +19,7 @@ try {
   console.log(`  help: ${content.help.groups.length} groups, ${sections} sections`);
   console.log(`  changelog: ${content.changelog.releases.length} releases, ${entries} entries`);
   console.log(`  plans: ${content.plans.plans.length} premade plans`);
+  console.log(`  German exercise names missing (kept English): ${content.germanNameMisses.length}${content.germanNameMisses.length ? ` (ids ${content.germanNameMisses.join(", ")})` : ""}`);
   console.log(`  missing translations (fell back to English): ${JSON.stringify(content.missing)}`);
 } catch (err) {
   if (err instanceof SyncError) {

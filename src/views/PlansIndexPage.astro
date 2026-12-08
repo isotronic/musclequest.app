@@ -26,7 +26,7 @@ const description = plansIndexDescription(locale);
     <ul class="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
       {plans.map((p) => (
         <li class="relative flex flex-col rounded-3xl border border-surface-2/70 bg-surface p-6 hover:border-accent">
-          <h2 class="text-xl font-bold tracking-tight text-balance">
+          <h2 class="text-xl font-bold tracking-tight text-balance break-words">
             <a href={planPath(locale, p.slug)} class="after:absolute after:inset-0 after:rounded-3xl hover:text-accent-text">{p.name[locale]}</a>
           </h2>
           <p class="mt-2 text-sm text-muted">{t(locale, `plans.level.${p.level}`)} · {t(locale, `plans.goal.${p.goal}`)}</p>

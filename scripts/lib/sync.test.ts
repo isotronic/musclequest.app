@@ -100,14 +100,18 @@ describe("premade plans", () => {
 
   test("writes working sets, warm-up count, a rep range, and the most common rest", () => {
     const bench = buildContent(FIXTURE).plans.plans[1]!.workouts[0]!.exercises[0]!;
-    expect(bench).toEqual({ name: "Barbell Bench Press", warmupSets: 2, workingSets: 3, reps: "6–8", restSeconds: 150 });
+    expect(bench).toEqual({ name: { en: "Barbell Bench Press", de: "Langhantel-Bankdrücken" }, warmupSets: 2, workingSets: 3, reps: "6–8", restSeconds: 150 });
     const squat = buildContent(FIXTURE).plans.plans[0]!.workouts[0]!.exercises[0]!;
     expect(squat).toMatchObject({ warmupSets: 0, workingSets: 5, reps: "5", restSeconds: 180 });
   });
 
-  test("exercise names come from the exercise library, not the plan file", () => {
+  test("exercise names come from the exercise library, German from exercise_translations and English where a row is missing", () => {
     const split = buildContent(FIXTURE).plans.plans[1]!;
-    expect(split.workouts[0]!.exercises.map((e) => e.name)).toEqual(["Barbell Bench Press", "Pull-up (library name)"]);
+    expect(split.workouts[0]!.exercises.map((e) => e.name)).toEqual([
+      { en: "Barbell Bench Press", de: "Langhantel-Bankdrücken" },
+      { en: "Pull-up (library name)", de: "Pull-up (library name)" },
+    ]);
+    expect(buildContent(FIXTURE).germanNameMisses).toEqual([12]);
   });
 
   test("fails on an exercise id the library does not have", () => {
@@ -116,6 +120,19 @@ describe("premade plans", () => {
     const f = join(dir, "assets/data/classic-5x5.json");
     writeFileSync(f, readFileSync(f, "utf8").replace('"exercise_id": 33', '"exercise_id": 34'));
     expect(() => buildContent(dir)).toThrow(/exercise 34/);
+  });
+
+  test("fails with a named error when sets or exercises are not arrays", () => {
+    for (const [from, to, what] of [[/"sets"/, '"setz"', /no sets array/], [/"exercises"/, '"exercisez"', /no exercises array/]] as const) {
+      const dir = tempDir();
+      cpSync(FIXTURE, dir, { recursive: true });
+      const f = join(dir, "assets/data/classic-5x5.json");
+      const text = readFileSync(f, "utf8");
+      const edited = text.replace(from, to);
+      expect(edited).not.toBe(text);
+      writeFileSync(f, edited);
+      expect(() => buildContent(dir)).toThrow(what);
+    }
   });
 
   test("leaves out deleted workouts", () => {

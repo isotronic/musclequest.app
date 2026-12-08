@@ -22,7 +22,7 @@ const planSchema = z.object({
         exercises: z
           .array(
             z.object({
-              name: z.string().min(1),
+              name: localized,
               warmupSets: z.number().int().min(0),
               workingSets: z.number().int().positive(),
               reps: z.string().regex(/^\d+(–\d+)?$/),

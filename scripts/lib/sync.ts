@@ -26,7 +26,7 @@ function read(path: string): string {
   return readFileSync(path, "utf8");
 }
 
-export function buildContent(appDir: string): { help: HelpJson; changelog: ChangelogJson; plans: PlansJson; missing: Record<Locale, number> } {
+export function buildContent(appDir: string): { help: HelpJson; changelog: ChangelogJson; plans: PlansJson; germanNameMisses: number[]; missing: Record<Locale, number> } {
   if (!existsSync(appDir)) throw new SyncError(`App repo not found at ${appDir} (set --app-dir or MUSCLEQUEST_APP_DIR)`);
 
   const catalogs = Object.fromEntries(
@@ -75,9 +75,9 @@ export function buildContent(appDir: string): { help: HelpJson; changelog: Chang
       .filter((r) => r.entries.length > 0),
   };
 
-  const plans = buildPlans(appDir, localize);
+  const { plans, germanNameMisses } = buildPlans(appDir, localize);
 
-  return { help, changelog, plans, missing };
+  return { help, changelog, plans, germanNameMisses, missing };
 }
 
 const LEVELS: PlanLevel[] = ["beginner", "intermediate", "advanced"];
@@ -104,7 +104,7 @@ type RawPlan = {
 
 // The exercise library the app copies from (APP_DATA_DB in utils/db/appDataFile.ts). The app shows the library's name for
 // an exercise id, not the plan file's `exercise_name`, which can be older, so the pages use the library's.
-function readLibraryNames(appDir: string): Map<number, string> {
+function readLibraryNames(appDir: string): { names: Map<number, string>; german: Map<number, string> } {
   const fileName = /APP_DATA_DB\s*=\s*"([\w.-]+\.db)"/.exec(read(join(appDir, "utils", "db", "appDataFile.ts")))?.[1];
   if (!fileName) throw new SyncError("utils/db/appDataFile.ts: APP_DATA_DB not found");
   const path = join(appDir, "assets", "db", fileName);
@@ -113,15 +113,24 @@ function readLibraryNames(appDir: string): Map<number, string> {
   const db = new DatabaseSync(path, { readOnly: true });
   try {
     const rows = db.prepare("SELECT exercise_id, name FROM exercises").all() as { exercise_id: number; name: string }[];
-    return new Map(rows.map((r) => [r.exercise_id, r.name]));
+    const de = db.prepare("SELECT exercise_id, name FROM exercise_translations WHERE locale = 'de'").all() as { exercise_id: number; name: string }[];
+    return { names: new Map(rows.map((r) => [r.exercise_id, r.name])), german: new Map(de.map((r) => [r.exercise_id, r.name])) };
   } finally {
     db.close();
   }
 }
 
-function planExercise(plan: string, e: RawPlan["workouts"][number]["exercises"][number], libraryName: string | undefined): PlanExercise {
+function planExercise(
+  plan: string,
+  e: RawPlan["workouts"][number]["exercises"][number],
+  libraryName: string | undefined,
+  germanName: string | undefined,
+  misses: number[],
+): PlanExercise {
+  if (!Array.isArray(e.sets)) throw new SyncError(`${plan}: exercise ${e.exercise_id} has no sets array`);
   if (!libraryName) throw new SyncError(`${plan}: exercise ${e.exercise_id} "${e.exercise_name}" is not in the exercise library`);
   const where = `${plan}, ${libraryName}`;
+  if (!germanName) misses.push(e.exercise_id);
   const working = e.sets.filter((s) => !s.isWarmup);
   if (working.length === 0) throw new SyncError(`${where}: no working sets`);
   const mins = working.map((s) => s.repsMin);
@@ -137,7 +146,7 @@ function planExercise(plan: string, e: RawPlan["workouts"][number]["exercises"][
   }
   const restSeconds = [...counts.entries()].reduce((best, c) => (c[1] > best[1] ? c : best))[0];
   return {
-    name: libraryName,
+    name: { en: libraryName, de: germanName || libraryName },
     warmupSets: e.sets.length - working.length,
     workingSets: working.length,
     reps: lo === hi ? String(lo) : `${lo}\u2013${hi}`,
@@ -145,10 +154,12 @@ function planExercise(plan: string, e: RawPlan["workouts"][number]["exercises"][
   };
 }
 
+// German exercise names come from the library file's exercise_translations (utils/db/exerciseNames.ts); an exercise
+// without a row keeps its English name and its id is returned in germanNameMisses.
 // The premade plans the app offers: the files utils/loadPremadePlans.ts bundles, with the facts of
 // constants/premadePlanMeta.ts and the names of constants/premadeNames.ts (English and German through the catalogue).
 // Ordered as the app's Premade plans screen does: level, then days a week, then app id.
-function buildPlans(appDir: string, localize: (source: string) => Localized): PlansJson {
+function buildPlans(appDir: string, localize: (source: string) => Localized): { plans: PlansJson; germanNameMisses: number[] } {
   const loader = read(join(appDir, "utils", "loadPremadePlans.ts"));
   const meta = extractPlanMeta(read(join(appDir, "constants", "premadePlanMeta.ts")), "constants/premadePlanMeta.ts");
   const namesSource = read(join(appDir, "constants", "premadeNames.ts"));
@@ -160,6 +171,7 @@ function buildPlans(appDir: string, localize: (source: string) => Localized): Pl
   };
 
   const library = readLibraryNames(appDir);
+  const misses: number[] = [];
   const files = extractPremadePlanFiles(loader);
   if (files.length === 0) throw new SyncError("utils/loadPremadePlans.ts: no plan files found");
   const plans: PlanRecord[] = [];
@@ -179,12 +191,16 @@ function buildPlans(appDir: string, localize: (source: string) => Localized): Pl
       }
       const planName = planNames.get(p.name);
       if (!planName) throw new SyncError(`${file}: plan name "${p.name}" is not in premadePlanNames`);
+      if (!Array.isArray(p.workouts)) throw new SyncError(`${file}: plan "${p.name}" has no workouts array`);
+      for (const w of p.workouts) {
+        if (!Array.isArray(w.exercises)) throw new SyncError(`${file}: workout "${w.name}" in "${p.name}" has no exercises array`);
+      }
       const workouts = p.workouts
         .filter((w) => !w.is_deleted)
         .map((w) => {
           const wn = workoutNames.get(w.name);
           if (!wn) throw new SyncError(`${file}: workout name "${w.name}" is not in premadeWorkoutNames`);
-          return { name: both(wn), exercises: w.exercises.filter((e) => !e.is_deleted).map((e) => planExercise(p.name, e, library.get(e.exercise_id))) };
+          return { name: both(wn), exercises: w.exercises.filter((e) => !e.is_deleted).map((e) => planExercise(p.name, e, library.names.get(e.exercise_id), library.german.get(e.exercise_id), misses)) };
         });
       plans.push({
         appPlanId: p.app_plan_id,
@@ -207,7 +223,7 @@ function buildPlans(appDir: string, localize: (source: string) => Localized): Pl
   plans.sort(
     (a, b) => LEVELS.indexOf(a.level) - LEVELS.indexOf(b.level) || a.daysPerWeek - b.daysPerWeek || a.appPlanId - b.appPlanId,
   );
-  return { plans };
+  return { plans: { plans }, germanNameMisses: [...new Set(misses)] };
 }
 
 function localizeBody(body: RawHelpBody, localize: (s: string) => Localized): HelpBody {
