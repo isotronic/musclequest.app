@@ -1,0 +1,59 @@
+---
+import BaseLayout from "../layouts/BaseLayout.astro";
+import Section from "../components/Section.astro";
+import SectionHeading from "../components/SectionHeading.astro";
+import PlayBadge from "../components/PlayBadge.astro";
+import FounderStrip from "../components/FounderStrip.astro";
+import PrivacySection from "../components/PrivacySection.astro";
+import Faq from "../components/Faq.astro";
+import DownloadCta from "../components/DownloadCta.astro";
+import { FREE_TRACKER_PATHS, getFreeTracker } from "../content/freeTracker";
+import { faqJsonLd, mobileAppJsonLd } from "../lib/seo";
+import type { SiteLocale } from "../i18n/ui";
+// The landing page for "free workout tracker, no ads" searches (plan 162, Task 5, audit idea 9): what free means,
+// why it is free, what you get, the privacy band, a short FAQ and the closing card. Every badge is tagged free-tracker.
+interface Props { locale: SiteLocale }
+const { locale } = Astro.props;
+const page = getFreeTracker(locale);
+---
+<BaseLayout locale={locale} title={page.meta.title} description={page.meta.description} path={FREE_TRACKER_PATHS.en}
+  pagePaths={FREE_TRACKER_PATHS} jsonLd={[mobileAppJsonLd(), faqJsonLd(page.faq.items)]}>
+  <section class="px-4 pt-14 pb-10 sm:px-6 md:pt-24 md:pb-16">
+    <div class="mx-auto max-w-6xl">
+      <h1 class="max-w-4xl text-4xl font-bold tracking-tight text-balance hyphens-auto md:text-6xl md:leading-[1.05]">{page.hero.title}</h1>
+      <p class="mt-6 max-w-2xl text-lg text-muted text-pretty md:text-xl">{page.hero.lede}</p>
+      <div class="mt-8"><PlayBadge placement="free-tracker" locale={locale} /></div>
+      <p class="mt-3 text-sm text-muted">{page.hero.platformNote}</p>
+    </div>
+  </section>
+
+  <Section id="free" class="pt-6 md:pt-10">
+    <SectionHeading title={page.free.title} align="left" />
+    <ul class="grid gap-x-10 gap-y-8 sm:grid-cols-2 lg:grid-cols-4">
+      {page.free.points.map((p) => (
+        <li class="border-l-2 border-accent pl-4">
+          <h3 class="text-lg font-semibold">{p.title}</h3>
+          <p class="mt-2 text-muted text-pretty">{p.text}</p>
+        </li>
+      ))}
+    </ul>
+  </Section>
+
+  <FounderStrip content={page.founder} locale={locale} />
+
+  <Section id="features">
+    <SectionHeading title={page.features.title} align="left" />
+    <dl class="max-w-3xl divide-y divide-surface-2 border-y border-surface-2">
+      {page.features.items.map((f) => (
+        <div class="grid gap-1 py-5 sm:grid-cols-[14rem_1fr] sm:gap-6">
+          <dt class="font-semibold text-pretty">{f.title}</dt>
+          <dd class="text-muted text-pretty">{f.text}</dd>
+        </div>
+      ))}
+    </dl>
+  </Section>
+
+  <PrivacySection content={page.privacy} locale={locale} placement="free-tracker" />
+  <Faq content={page.faq} locale={locale} />
+  <DownloadCta content={page.download} locale={locale} placement="free-tracker" />
+</BaseLayout>
