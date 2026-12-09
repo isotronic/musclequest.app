@@ -19,6 +19,7 @@ const ROUTES: Route[] = [
     sources: ["src/views/PrivacyPage.astro", "src/content/privacy"],
   },
   { pattern: /^\/(terms|de\/nutzungsbedingungen)\/$/, sources: ["src/views/TermsPage.astro", "src/content/terms"] },
+  { pattern: /^\/(free-workout-tracker|de\/kostenloser-trainingstracker)\/$/, sources: ["src/views/FreeTrackerPage.astro", "src/content/freeTracker", "src/content/home"] },
   { pattern: /^\/(plans|de\/plaene)\/$/, sources: ["src/views/PlansIndexPage.astro", ...PLAN_COPY] },
   { pattern: /^\/(plans|de\/plaene)\/[a-z0-9-]+\/$/, sources: ["src/views/PlanPage.astro", ...PLAN_COPY] },
 ];
