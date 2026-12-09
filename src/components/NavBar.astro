@@ -125,7 +125,7 @@ const linkAttrs = (l: (typeof links)[number]) => ({
 
   // On the home and coach pages, highlight the section link while its section is being read.
   import { activeId, navSection } from "../lib/scrollspy";
-  const sections = ["how", "features", "privacy", "more", "clients", "pricing", "request", "faq", "download"].flatMap((id) => document.getElementById(id) ?? []);
+  const sections = ["how", "features", "privacy", "more", "pricing", "request", "faq", "download"].flatMap((id) => document.getElementById(id) ?? []);
   if (sections.length) {
     const links = [...document.querySelectorAll<HTMLAnchorElement>("a[data-nav-section]")];
     let current: string | undefined;

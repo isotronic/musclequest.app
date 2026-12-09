@@ -19,7 +19,7 @@ const { content, locale } = Astro.props;
 ---
 <Section id="how" rhythm>
   <SectionHeading title={content.title} intro={content.intro} />
-  <LoopSteps stills={content.stills} label={content.video.label} locale={locale} class="md:hidden" />
+  <LoopSteps stills={content.stills} label={content.title} locale={locale} class="md:hidden" />
   <VideoLoop minWidth="48rem" class="hidden md:block" poster={poster} webm={COACH_DEMO.webm} mp4={COACH_DEMO.mp4} alt={content.video.label}
     locale={locale} toggle="below" track={COACH_DEMO.track}
     frame="app" sizes="(min-width: 1200px) 1152px, calc(100vw - 2rem)">

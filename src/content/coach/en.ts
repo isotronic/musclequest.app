@@ -44,7 +44,7 @@ export const coach: CoachContent = {
     stills: [
       { shot: "builder", caption: "You set 102.5 kg", alt: "The plan builder in MuscleQuest Coach: the Upper workout with the barbell bench press at 3 sets of 6 to 8 at 102.5 kg" },
       { shot: "workout", caption: "Jamie logs it", alt: "A set on the client's phone in the MuscleQuest app: 102.5 kg and 8 reps filled in from the target" },
-      { shot: "session", caption: "You see the set", alt: "The client's completed Lower session in MuscleQuest Coach: their note, and the back squat set by set with weight, reps and effort" },
+      { shot: "session", caption: "You see the set", alt: "The client's completed Lower session in MuscleQuest Coach: no changes from the plan, and the back squat set by set with weight, reps and effort" },
     ],
   },
   why: {

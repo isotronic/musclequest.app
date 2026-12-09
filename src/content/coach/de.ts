@@ -46,7 +46,7 @@ export const coach: CoachContent = {
     stills: [
       { shot: "builder", caption: "Sie setzen 102,5 kg", alt: "Der Planeditor in MuscleQuest Coach, auf Englisch: das Training Upper mit Bankdrücken, 3 Sätze zu 6 bis 8 Wiederholungen mit 102,5 kg" },
       { shot: "workout", caption: "Jamie trägt ihn ein", alt: "Ein Satz auf dem Handy des Klienten in der MuscleQuest-App: 102,5 kg und 8 Wiederholungen aus dem Ziel vorausgefüllt" },
-      { shot: "session", caption: "Sie sehen den Satz", alt: "Die abgeschlossene Einheit Lower des Klienten in MuscleQuest Coach, auf Englisch: seine Notiz und die Kniebeuge Satz für Satz mit Gewicht, Wiederholungen und Anstrengung" },
+      { shot: "session", caption: "Sie sehen den Satz", alt: "Die abgeschlossene Einheit Lower des Klienten in MuscleQuest Coach, auf Englisch: keine Änderungen am Plan und die Kniebeuge Satz für Satz mit Gewicht, Wiederholungen und Anstrengung" },
     ],
   },
   why: {

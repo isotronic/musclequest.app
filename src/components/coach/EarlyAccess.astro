@@ -7,7 +7,7 @@ import type { SiteLocale } from "../../i18n/ui";
 interface Props { form: CoachContent["form"]; config: CoachContent["config"]; locale: SiteLocale }
 const { form, config, locale } = Astro.props;
 ---
-<section id="request" class="px-4 py-section sm:px-6">
+<section id="request" class="px-4 py-section sm:px-6" aria-labelledby="rf-title">
   <div class="mx-auto max-w-2xl rounded-3xl border border-surface-2 bg-surface px-6 py-10 sm:px-10 md:p-14">
     <RequestAccessForm content={form} config={config} locale={locale} />
   </div>

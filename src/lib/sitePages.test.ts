@@ -24,3 +24,8 @@ test("the privacy policy links the live Fider and EDPB pages (TECH-02)", () => {
 test("no page can be framed (TECH-01, half)", () => {
   expect(read("public/_headers")).toMatch(/\/\*\n(  .+\n)*  Content-Security-Policy: frame-ancestors 'none'/);
 });
+
+test("the form section is labelled by its own h2 now that the offer card is separate (plan 160 review)", () => {
+  expect(read("src/components/coach/RequestAccessForm.astro")).toMatch(/<h2 id="rf-title"/);
+  expect(read("src/components/coach/EarlyAccess.astro")).toMatch(/<section id="request"[^>]*aria-labelledby="rf-title"/);
+});
