@@ -69,15 +69,12 @@ export const home: HomeContent = {
       { id: "measurements", title: "Mehr messen als die Hantel", text: "Körpergewicht, Körperfett, Umfänge oder eigene Messwerte, jeder mit seinem Diagramm.", size: "large", screenshot: "measurements", screenshotAlt: "Messwerte-Bildschirm mit einem Körpergewichts-Diagramm über 90 Tage, von 84,6 auf 82,5 kg fallend, und dem Eingabeformular für Körpergewicht, Körperfett, Taille und Hüfte" },
       { id: "friends", title: "Trainiere mit Freunden", text: "Sieh, was Freunde teilen, und übernimm ihre Pläne. Was du teilst, wählst du selbst.", size: "large", screenshot: "friendProfile", screenshotAlt: "Ein Freundesprofil mit 23 Rekorden, 45 Trainings und 1 geteilten Eintrag, dazu eine Liste der neuesten Kraftrekorde" },
       { id: "coaching", link: { label: "Du bist Trainer? MuscleQuest Coach ansehen", href: "/coach/?src=home" }, title: "Trainiere mit deinem Trainer", text: "Mit dem Code deines Trainers landet sein Plan in der App, mit seinen Hinweisen zu jeder Übung. Deine Einheiten sieht er, sobald du zustimmst.", size: "large", screenshot: "coachPlan", screenshotAlt: "Ein Plan vom Trainer: Strength Block, Woche 1 von 4, mit dem Hinweis, dass der Trainer ihn verwaltet, den Trainings Upper und Lower und einer Schaltfläche Start Upper" },
+      { id: "gym-floor", title: "Gemacht für den Kraftraum", text: "Funktioniert ohne Empfang, im Kellergym, in der Garage oder im Park. Ein Tippen pro Satz, und der Pausen-Countdown steht auf dem Sperrbildschirm.", size: "wide" },
       { id: "exercises", title: "Über 1.200 Übungen", text: "Animierte Demos und eine Suche, die RDL, OHP und Tippfehler versteht.", size: "small" },
       { id: "reminders", title: "Trainings\u00ADerinnerungen", text: "An den Trainingstagen deines Plans, mit dem Namen des Trainings.", size: "small" },
-      { id: "languages", title: "Vier Sprachen", text: "Deutsch, English, Español und Français, dazu kg oder lbs.", size: "small" },
-      { id: "accessible", title: "Barrierefrei", text: "TalkBack, große Schrift, vorgelesene Diagramm\u00ADzusammen\u00ADfassungen und reduzierte Bewegung.", size: "small" },
+      { id: "languages", title: "Vier Sprachen", text: "Deutsch, English, Español und Français, dazu kg oder lbs.", size: "wide" },
+      { id: "accessible", title: "Barrierefrei", text: "TalkBack, große Schrift, vorgelesene Diagramm\u00ADzusammen\u00ADfassungen und reduzierte Bewegung.", size: "wide" },
     ],
-  },
-  photo: {
-    title: "Gemacht für den Kraftraum",
-    text: "Funktioniert ohne Empfang, im Kellergym, in der Garage oder im Park. Ein Tippen pro Satz, und der Pausen-Countdown steht auf dem Sperrbildschirm.",
   },
   faq: {
     title: "Fragen",

@@ -165,7 +165,6 @@ How each asset was made is under "Capturing the redesign media" below; the scrip
 | Coach crops | `src/assets/screenshots/coach-crops/<name>.<light or dark>.png` (2x), `<name>.full.<light or dark>.webp` (1440 by 900, lightbox, with the coach app's gold logo since plan 160) | `builder` (hero), `block-weeks`, `session`, `suggestion`, `library`: the coach app's own elements; light and dark follow the page theme; English only | `node scripts/capture/coach-crops.mjs` (Playwright `locator.screenshot()` against the local stack's demo organisation); the numbered callouts are HTML over the image, not baked in |
 | Coach video | English: `public/media/coach-demo.v3.mp4`, `.webm`, `coach-demo.v3.en.vtt`; German: `public/media/de/coach-demo.v3.mp4`, `.webm`, `coach-demo.v3.de.vtt` (47.8 s, silent, under 800 KB each, captions burnt in and as VTT) | Target set in the coach app (dark theme), the client's phone logs it, the session comes back. The German cut has German captions and the phone app in German; the coach app is English in both | `coach-video.mjs` (browser parts) plus `phone-media.sh rec` (emulator parts) joined by `coach-video-cut.sh`, once per language |
 | Coach video posters | `src/assets/media/coach-demo-poster.jpg` and `de/` | The builder just after "Saved" (11.5 s into the cut) | From the cut's work folder (`coach-demo-poster-<lang>.jpg`) |
-| Photo band | `src/assets/photos/barbell-pull.jpg` (2400 by 1600) | The photo behind "Made for the gym floor" | "Person holding black barbell" by Victor Freitas, https://unsplash.com/photos/person-holding-black-barbell-nA0UDNDbxys, Unsplash License (free for commercial use, no attribution required, credited here anyway); no face visible. Details under "Home page media" |
 | Founder photo | `src/assets/photos/joseph.jpg` | Joseph Bouqdib, beside the founding-trainer offer on the coach page | Supplied by the owner (857 px square original), cropped and re-encoded |
 | Social previews | `public/og-image.png`, `public/og-coach.png` (1200 by 630) | Home: `home.jpg` on the brand background; coach: `coach-crops/builder.light.png` | Headless Chrome on `scripts/og/og-image.html` and `og-coach.html` (commands below) |
 
@@ -185,9 +184,9 @@ google-chrome --headless=new --hide-scrollbars --allow-file-access-from-files --
 
 ### Home page media
 
-Since plan 157 the home page shows the two phone loops (Logging: `log-set`, Progress: `pr-chart`, German under `de/`), the recap share image in the closing card (`src/assets/media/recap-share.webp`), `home.jpg` in the hero and `plan.jpg` in the Plans tile.
+Since plan 157 the home page shows the two phone loops (Logging: `log-set`, Progress: `pr-chart`, German under `de/`), the recap share image in the closing card (`src/assets/media/recap-share.webp`), `home.jpg` in the hero (with the week it shows, 3 of 4, as a stat) and `plan.jpg` in the Plans tile.
 
-The photo band uses `src/assets/photos/barbell-pull.jpg` (2400 by 1600, re-encoded at quality 76; Astro serves 640 to 2400 px AVIF and WebP, loaded lazily): "person holding black barbell" by Victor Freitas, https://unsplash.com/photos/person-holding-black-barbell-nA0UDNDbxys, under the Unsplash License (https://unsplash.com/license: free for commercial use, no attribution required, credited here anyway). It shows legs, hands and a barbell, no face; the only mark is a small logo on a sock. The band uses `scrim="text"`: the scrim sits at `--band-scrim-alpha` only behind the text (bottom on a phone, left from md) and fades out over the rest of the photo. Replace it with another photo of the same kind (no recognisable person, no prominent brand marks, the subject away from the text side) and record the new source here.
+The photo band was removed in plan 161 (its point, made for the gym floor, is a small bento tile); `Band` still supports `tone="photo"` for a later photo.
 
 ### Capturing the redesign media
 
