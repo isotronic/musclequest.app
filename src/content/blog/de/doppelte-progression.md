@@ -3,7 +3,7 @@ title: "Doppelte Progression: Wann du mehr Gewicht auflegen solltest"
 description: "Wiederholungsbereiche, die Regel vom oberen Ende und kleine Scheiben: So entscheidest du, wann du bei einer Übung Gewicht draufpackst und wann nicht."
 date: 2026-12-09
 translationOf: double-progression
-draft: true
+draft: false
 ---
 
 Die schwierigste Frage im Trainingstagebuch ist nicht, was du heute machst. Sondern was du beim nächsten Mal machst. Du hast 80 kg für 8, 8 und 7 Wiederholungen gekniebeugt. Legst du drauf? Bleibst du beim Gewicht? Gehst du zurück?
