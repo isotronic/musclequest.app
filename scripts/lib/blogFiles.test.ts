@@ -32,3 +32,14 @@ test("pairs posts only through translationOf, and gives an English-only post no 
   expect(links.get(`${S}/de/blog/deloads-de/`)).toEqual([]);
   expect(links.has(`${S}/blog/deloads/`)).toBe(false);
 });
+
+test("reads front matter with Windows line endings and trailing comments", () => {
+  dir = mkdtempSync(join(tmpdir(), "mq-blog-"));
+  mkdirSync(join(dir, "en"), { recursive: true });
+  writeFileSync(join(dir, "en", "crlf-draft.md"), "---\r\ntitle: T\r\ndraft: true # until the owner reads it\r\n---\r\n\r\nBody\r\n");
+  mkdirSync(join(dir, "de"), { recursive: true });
+  writeFileSync(join(dir, "de", "x.md"), "---\r\ntitle: T\r\ntranslationOf: crlf-draft # pair\r\n---\r\n");
+  const links = blogSitemapLinks(dir);
+  expect(links.has("https://musclequest.app/blog/crlf-draft/")).toBe(false);
+  expect(links.get("https://musclequest.app/de/blog/x/")).toEqual([]);
+});

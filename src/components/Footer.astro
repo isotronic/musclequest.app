@@ -1,17 +1,16 @@
 ---
-import { LOCALE_NAMES, SITE_LOCALES, htmlLang, imprintPath, localePath, plansPath, privacyPath, termsPath, t, type Locale } from "../i18n/ui";
+import { LOCALE_NAMES, SITE_LOCALES, blogPath, htmlLang, imprintPath, localePath, plansPath, privacyPath, termsPath, t, type Locale } from "../i18n/ui";
 import { AUTHOR_URL, INSTAGRAM_URL, SUPPORT_EMAIL, playUrl } from "../lib/seo";
 import { config as coachConfig } from "../content/coach/config";
 import { FREE_TRACKER_PATHS } from "../content/freeTracker";
-import { allPosts } from "../lib/blogPosts";
-import { blogPath } from "../i18n/ui";
+import { indexPosts } from "../lib/blogPosts";
 interface Props { locale: Locale; path: string; translated: boolean; variant?: "app" | "coach"; pagePaths?: Partial<Record<Locale, string>>; anchor?: boolean }
 const { locale, path, translated, variant = "app", pagePaths, anchor = true } = Astro.props;
 // An English-only page switches to the other language's home page.
 const languages = SITE_LOCALES.map((l) => ({ locale: l, name: LOCALE_NAMES[l], href: translated ? (pagePaths?.[l] ?? localePath(l, path)) : localePath(l, "/") }));
 const year = new Date().getFullYear();
-// The blog link shows once a post is published (drafts count in dev only).
-const hasBlog = (await allPosts()).length > 0;
+// The blog link shows once this language has a published post (drafts count in dev only).
+const hasBlog = (locale === "en" || locale === "de") && (await indexPosts(locale)).length > 0;
 const cols = [
   { title: t(locale, "footer.product"), links: variant === "coach"
       ? [

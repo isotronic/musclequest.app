@@ -9,7 +9,7 @@ type Link = { url: string; lang: string };
 type File = { locale: "en" | "de"; slug: string; translationOf?: string; draft: boolean };
 
 function field(front: string, name: string): string | undefined {
-  return new RegExp(`^${name}:\\s*["']?([^"'\\n]+?)["']?\\s*$`, "m").exec(front)?.[1];
+  return new RegExp(`^${name}:\\s*["']?([^"'#\\n]+?)["']?\\s*(?:#.*)?$`, "m").exec(front)?.[1];
 }
 
 function readPosts(dir: string): File[] {
@@ -19,12 +19,12 @@ function readPosts(dir: string): File[] {
     return readdirSync(folder)
       .filter((f) => f.endsWith(".md"))
       .map((f) => {
-        const front = /^---\n([\s\S]*?)\n---/.exec(readFileSync(join(folder, f), "utf8"))?.[1] ?? "";
+        const front = /^---\n([\s\S]*?)\n---/.exec(readFileSync(join(folder, f), "utf8").replace(/\r\n/g, "\n"))?.[1] ?? "";
         return {
           locale,
           slug: f.replace(/\.md$/, ""),
           translationOf: field(front, "translationOf"),
-          draft: field(front, "draft") === "true",
+          draft: field(front, "draft")?.toLowerCase() === "true",
         };
       });
   });

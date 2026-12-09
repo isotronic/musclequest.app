@@ -17,7 +17,7 @@ A split decides which muscles you train on which day. Whatever split you pick, i
 
 Two numbers matter more than the split's name:
 
-- **How often each muscle is trained.** For most people, twice a week works better than once, because you get more good-quality sets in without any single session becoming a marathon.
+- **How often each muscle is trained.** For most people, twice a week tends to work better than once, because you get more good-quality sets in without any single session becoming a marathon.
 - **How many hard sets each muscle gets per week.** Around 10 is a sensible starting point for most muscles; more experienced lifters often need more.
 
 Every split below is a different way of fitting those sets into the days you have.
@@ -26,7 +26,7 @@ Every split below is a different way of fitting those sets into the days you hav
 
 With two days, train everything both times. Each session covers a squat or leg press, a hinge like a deadlift or Romanian deadlift, a press, a pull, and a few smaller lifts if there is time.
 
-Two sessions is enough to get stronger for a long time, especially if you have trained before. The sessions are longer, about an hour, because they carry the whole week.
+Two sessions are enough to keep getting stronger for the first year or so of training. The sessions are longer, about an hour, because they carry the whole week.
 
 On this site: the [2-Day Full Body](/plans/2-day-full-body/) plan.
 
@@ -41,7 +41,7 @@ On this site:
 - [Beginner Growth (3 Days)](/plans/beginner-growth-3-days/) for building muscle with a barbell.
 - [Classic 5x5](/plans/classic-5x5/) for pure strength on the big lifts.
 - [3-Day Full Body](/plans/3-day-full-body/), with longer sessions, if you have some experience.
-- [Bodyweight Basics (3 Days)](/plans/bodyweight-basics-3-days/) and [Bodyweight (3 Days)](/plans/bodyweight-3-days/) if you train at home.
+- [Bodyweight Basics (3 Days)](/plans/bodyweight-basics-3-days/) if you train at home with no equipment, or [Bodyweight (3 Days)](/plans/bodyweight-3-days/) if you have a pull-up bar and parallel bars.
 
 ## Four days a week: upper/lower
 
@@ -49,21 +49,21 @@ At four days, full body sessions start to overlap too much. Split the body in ha
 
 Each muscle is still trained twice a week, but each session only has to cover half the body, so you can give every lift more sets without the session dragging on. Upper/lower is the most common next step after a beginner full body plan, and many lifters never need anything else.
 
-On this site: the [4-Day Upper/Lower Split](/plans/4-day-upper-lower-split/), or [Dumbbell Only (4 Days)](/plans/dumbbell-only-4-days/) if dumbbells are all you have.
+On this site: the [4-Day Upper/Lower Split](/plans/4-day-upper-lower-split/). If dumbbells are all you have, [Dumbbell Only (4 Days)](/plans/dumbbell-only-4-days/) splits the four days by body part instead (chest and triceps, back and biceps, legs, shoulders and arms), so each muscle gets one main day a week.
 
 ## Five days a week: push pull legs, or a body part split
 
 With five days you have two good options.
 
-**Push, pull, legs, then upper and lower.** Push day trains chest, shoulders and triceps; pull day trains back and biceps; leg day trains legs. Days four and five repeat the week as an upper and a lower day, so everything is trained close to twice. This is the better choice if your goal is muscle and you recover well.
+**Push, pull, legs, then upper and lower.** Push day trains chest, shoulders and triceps; pull day trains back and biceps; leg day trains legs. Days four and five repeat the week as an upper and a lower day, so everything is trained close to twice. This is a good choice if your goal is muscle and you recover well.
 
-**A body part split.** One day each for chest, back, shoulders, arms and legs. Each muscle is trained hard once a week with a lot of sets. It gets mocked as a "bro split", but plenty of people grow on it, and some simply enjoy focusing on one area a day. The weakness is frequency: once a week is less than most muscles can handle.
+**A body part split.** One day each for chest, back, shoulders, arms and legs. Each muscle is trained hard once a week with a lot of sets. It gets mocked as a "bro split", but plenty of people grow on it, and some simply enjoy focusing on one area a day. The weakness is frequency: training a muscle once a week tends to be less efficient than spreading the same sets over two days.
 
 On this site: [5-Day Push/Pull/Legs](/plans/5-day-push-pull-legs/) and [5-Day Bro Split](/plans/5-day-bro-split/).
 
 ## Six days a week: push pull legs, twice
 
-Six days runs push, pull and legs twice, often with a different set of exercises the second time round. Each muscle gets two dedicated days, and the total weekly volume is the highest of any split here.
+Six days runs push, pull and legs twice, often with a different set of exercises the second time round. Each muscle gets two dedicated days, and it can carry the most weekly sets of any split here.
 
 It works well for experienced lifters who recover well and genuinely enjoy training most days. It is a poor fit if your sleep, work or life outside the gym is unpredictable: one missed day pushes the whole week around.
 

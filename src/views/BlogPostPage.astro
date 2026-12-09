@@ -16,10 +16,12 @@ const path = postPath(post);
 const alternate = alternateFor(post, await allPosts());
 // The post's own path always comes from pagePaths: a German post's path already carries /de/.
 const pagePaths = { [locale]: path, ...(alternate ? { [postLocale(alternate)]: postPath(alternate) } : {}) };
+// The brand suffix only where the title stays within 60 characters.
+const pageTitle = `${post.data.title} | MuscleQuest`.length <= 60 ? `${post.data.title} | MuscleQuest` : post.data.title;
 const { Content } = await render(post as Parameters<typeof render>[0]);
 const date = (d: Date) => new Intl.DateTimeFormat(htmlLang(locale), { dateStyle: "long", timeZone: "UTC" }).format(d);
 ---
-<BaseLayout locale={locale} title={`${post.data.title} | MuscleQuest`} description={post.data.description}
+<BaseLayout locale={locale} title={pageTitle} description={post.data.description}
   path={path} translated={Boolean(alternate)} pagePaths={pagePaths}
   noindex={post.data.draft}
   jsonLd={[
@@ -32,7 +34,11 @@ const date = (d: Date) => new Intl.DateTimeFormat(htmlLang(locale), { dateStyle:
   ]}>
   <Prose>
     <nav aria-label={t(locale, "breadcrumb.label")} class="mb-6 text-sm text-muted">
-      <a href={blogPath(locale)} class="hover:text-accent-text">{t(locale, "blog.title")}</a>
+      <ol class="flex flex-wrap gap-x-2">
+        <li><a href={blogPath(locale)}>{t(locale, "blog.title")}</a></li>
+        <li aria-hidden="true">/</li>
+        <li aria-current="page" class="text-pretty">{post.data.title}</li>
+      </ol>
     </nav>
     <h1>{post.data.title}</h1>
     <p class="text-sm text-muted">

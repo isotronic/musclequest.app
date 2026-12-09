@@ -79,9 +79,9 @@ You do not need to overthink this. A good default:
 - **Other compound lifts and machines:** 8 to 10 or 8 to 12.
 - **Small isolation lifts** (curls, raises, calf work): 10 to 15 or 12 to 15.
 
-Wider ranges, like 6 to 10, mean longer stretches at one weight but smaller jumps in difficulty. Narrow ranges, like 5 to 6, mean you add weight more often. Either works, as long as you apply the rule the same way every time.
+Wider ranges, like 6 to 10, mean longer stretches at one weight, and each step up is a smaller jump compared with where you finished. Narrow ranges, like 5 to 6, mean you add weight more often. Either works, as long as you apply the rule the same way every time.
 
-The [premade plans](/plans/) on this site all come with ranges set this way, and each plan page shows how its ranges progress.
+Most of the [premade plans](/plans/) on this site use ranges like these.
 
 ## Bodyweight exercises
 
@@ -91,6 +91,6 @@ When you cannot add weight, the second step changes. Once you reach the top of t
 
 Double progression is easy to describe and annoying to track. You need to remember, for every exercise, what you lifted last time, how many reps you got on each set, and whether you were at the top of the range.
 
-That is the part I wanted MuscleQuest to do for me. Every set starts pre-filled with what you did last time, so you can see at a glance whether you are beating it. If you turn on weight suggestions in the app, it applies the rule above after each exercise: it suggests one more rep while you are working through the range, and the next weight step once your first two sets reach the top. Nothing changes without your OK.
+That is the part I wanted MuscleQuest to do for me. Every set starts pre-filled with what you did last time, so you can see at a glance whether you are beating it. If you turn on weight suggestions in the app, it applies the rule above after each exercise you finish on target: it suggests more reps while you are working through the range, and the next weight step once your first two sets reach the top. If you report pain or soreness, it holds instead. Nothing changes without your OK.
 
 MuscleQuest is free on Android, with no ads and no account needed.
