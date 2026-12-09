@@ -2,7 +2,7 @@
 title: "Double progression: how to know when to add weight"
 description: "Rep ranges, the top-of-the-range rule and small plates: a simple way to decide when to add weight to a lift, and when to keep it the same."
 date: 2026-12-09
-draft: true
+draft: false
 ---
 
 The hardest question in a training log is not what to do today. It is what to do next time. You squatted 80 kg for 8, 8 and 7. Do you add weight? Stay where you are? Drop back?
