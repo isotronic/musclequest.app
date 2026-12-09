@@ -5,10 +5,13 @@ import { allPlans, plansIndexDescription, plansIndexIntro, equipmentLabel } from
 import { localePath, planPath, plansPath, t, type SiteLocale } from "../i18n/ui";
 import { breadcrumbJsonLd, webPageJsonLd } from "../lib/seo";
 import { htmlLang } from "../i18n/ui";
-// The index of the premade plan pages, in the order the app lists them: easiest first.
+// The index of the premade plan pages, grouped by days a week (fewest first, a group only where a plan has that many);
+// inside a group, in the order the app lists them: easiest first.
 interface Props { locale: SiteLocale }
 const { locale } = Astro.props;
-const plans = allPlans();
+const groups = [...new Set(allPlans().map((p) => p.daysPerWeek))]
+  .sort((a, b) => a - b)
+  .map((days) => ({ days, plans: allPlans().filter((p) => p.daysPerWeek === days) }));
 const title = t(locale, "plans.metaTitle");
 const description = plansIndexDescription(locale);
 ---
@@ -23,17 +26,22 @@ const description = plansIndexDescription(locale);
   ]}>
   <div class="mx-auto max-w-[74rem] px-4 py-14 sm:max-w-[75rem] sm:px-6 md:py-20">
     <SectionHeading as="h1" align="left" title={t(locale, "plans.title")} intro={plansIndexIntro(locale)} />
+    {groups.map((g) => (
+    <section aria-labelledby={`days-${g.days}`} class="mt-10 first-of-type:mt-0">
+    <h2 id={`days-${g.days}`} class="mb-4 text-2xl font-bold tracking-tight">{t(locale, "plans.group.days").replace("{n}", String(g.days))}</h2>
     <ul class="grid grid-cols-1 gap-4 break-words hyphens-auto sm:grid-cols-2 lg:grid-cols-3">
-      {plans.map((p) => (
+      {g.plans.map((p) => (
         <li class="relative flex flex-col rounded-3xl border border-surface-2/70 bg-surface p-6 hover:border-accent">
-          <h2 class="text-xl font-bold tracking-tight text-balance break-words">
+          <h3 class="text-xl font-bold tracking-tight text-balance break-words">
             <a href={planPath(locale, p.slug)} class="after:absolute after:inset-0 after:rounded-3xl hover:text-accent-text">{p.name[locale]}</a>
-          </h2>
+          </h3>
           <p class="mt-2 text-sm text-muted">{t(locale, `plans.level.${p.level}`)} · {t(locale, `plans.goal.${p.goal}`)}</p>
-          <p class="mt-1 text-sm text-muted">{t(locale, "plans.card.days").replace("{n}", String(p.daysPerWeek))} · {t(locale, "plans.card.minutes").replace("{n}", String(p.sessionMinutes))}</p>
+          <p class="mt-1 text-sm text-muted">{t(locale, "plans.card.minutes").replace("{n}", String(p.sessionMinutes))}</p>
           <p class="mt-1 text-sm text-muted">{equipmentLabel(p, locale)}</p>
         </li>
       ))}
     </ul>
+    </section>
+    ))}
   </div>
 </BaseLayout>
