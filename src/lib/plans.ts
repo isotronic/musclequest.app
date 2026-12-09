@@ -29,6 +29,7 @@ const planSchema = z.object({
               workingSets: z.number().int().positive(),
               reps: z.string().regex(/^\d+(–\d+)?$/),
               restSeconds: z.number().int().min(0),
+              animation: z.string().startsWith("/").optional(),
             })
           )
           .min(1),

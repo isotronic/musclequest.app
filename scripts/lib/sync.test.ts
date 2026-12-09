@@ -17,7 +17,12 @@ afterEach(() => tmp.splice(0).forEach((d) => rmSync(d, { recursive: true, force:
 test("uses translations where present", () => {
   const { help, changelog } = buildContent(FIXTURE);
   const plate = help.groups[0]!.sections[0]!;
-  expect(plate.title).toEqual({ en: "Plate Calculator", de: "Scheibenrechner", es: "Plate Calculator", fr: "Plate Calculator" });
+  expect(plate.title).toEqual({
+    en: "Plate Calculator",
+    de: "Scheibenrechner",
+    es: "Plate Calculator",
+    fr: "Plate Calculator",
+  });
   const first = changelog.releases.at(-1)!.entries[0]!;
   expect(first.message.de).toContain("MuscleQuest ist da!");
 });
@@ -85,7 +90,13 @@ describe("premade plans", () => {
 
   test("keeps the facts from the app's plan meta", () => {
     const [classic, split] = buildContent(FIXTURE).plans.plans;
-    expect(classic).toMatchObject({ level: "beginner", goal: "strength", equipment: "gym", daysPerWeek: 3, sessionMinutes: 55 });
+    expect(classic).toMatchObject({
+      level: "beginner",
+      goal: "strength",
+      equipment: "gym",
+      daysPerWeek: 3,
+      sessionMinutes: 55,
+    });
     expect(split).toMatchObject({ level: "intermediate", daysPerWeek: 4, sessionMinutes: 60 });
   });
 
@@ -100,7 +111,14 @@ describe("premade plans", () => {
 
   test("writes working sets, warm-up count, a rep range, and the most common rest", () => {
     const bench = buildContent(FIXTURE).plans.plans[1]!.workouts[0]!.exercises[0]!;
-    expect(bench).toEqual({ name: { en: "Barbell Bench Press", de: "Langhantel-Bankdrücken" }, warmupSets: 2, workingSets: 3, reps: "6–8", restSeconds: 150 });
+    expect(bench).toEqual({
+      name: { en: "Barbell Bench Press", de: "Langhantel-Bankdrücken" },
+      warmupSets: 2,
+      workingSets: 3,
+      reps: "6–8",
+      restSeconds: 150,
+      animation: "/exercise-webp/barbell_bench_press.webp",
+    });
     const squat = buildContent(FIXTURE).plans.plans[0]!.workouts[0]!.exercises[0]!;
     expect(squat).toMatchObject({ warmupSets: 0, workingSets: 5, reps: "5", restSeconds: 180 });
   });
@@ -114,6 +132,13 @@ describe("premade plans", () => {
     expect(buildContent(FIXTURE).germanNameMisses).toEqual([12]);
   });
 
+  test("the animation path comes from the library's animated_url, and an exercise without one has none", () => {
+    const split = buildContent(FIXTURE).plans.plans[1]!;
+    const [bench, pullup] = split.workouts[0]!.exercises;
+    expect(bench!.animation).toBe("/exercise-webp/barbell_bench_press.webp");
+    expect(pullup).not.toHaveProperty("animation");
+  });
+
   test("fails on an exercise id the library does not have", () => {
     const dir = tempDir();
     cpSync(FIXTURE, dir, { recursive: true });
@@ -123,7 +148,10 @@ describe("premade plans", () => {
   });
 
   test("fails with a named error when sets or exercises are not arrays", () => {
-    for (const [from, to, what] of [[/"sets"/, '"setz"', /no sets array/], [/"exercises"/, '"exercisez"', /no exercises array/]] as const) {
+    for (const [from, to, what] of [
+      [/"sets"/, '"setz"', /no sets array/],
+      [/"exercises"/, '"exercisez"', /no exercises array/],
+    ] as const) {
       const dir = tempDir();
       cpSync(FIXTURE, dir, { recursive: true });
       const f = join(dir, "assets/data/classic-5x5.json");

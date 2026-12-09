@@ -3,8 +3,7 @@ export type Locale = (typeof LOCALES)[number];
 export type Localized = Record<Locale, string>;
 
 export type HelpBody =
-  | { type: "text"; text: Localized }
-  | { type: "steps"; lead: Localized; steps: Localized[]; ordered: boolean };
+  { type: "text"; text: Localized } | { type: "steps"; lead: Localized; steps: Localized[]; ordered: boolean };
 export type HelpSection = { id: string; title: Localized; body: HelpBody };
 export type HelpGroup = { id: string; title: Localized; sections: HelpSection[] };
 export type HelpJson = { groups: HelpGroup[] };
@@ -27,6 +26,8 @@ export type PlanExercise = {
   reps: string;
   /** The rest between working sets, in seconds (the most common one when sets differ). */
   restSeconds: number;
+  /** The library's animation path ("/exercise-webp/x.webp"); absent when the library has none. */
+  animation?: string;
 };
 export type PlanWorkout = { name: PlanLocalized; exercises: PlanExercise[] };
 export type PlanRecord = {
