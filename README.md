@@ -166,21 +166,17 @@ How each asset was made is under "Capturing the redesign media" below; the scrip
 | Coach video | English: `public/media/coach-demo.v3.mp4`, `.webm`, `coach-demo.v3.en.vtt`; German: `public/media/de/coach-demo.v3.mp4`, `.webm`, `coach-demo.v3.de.vtt` (47.8 s, silent, under 800 KB each, captions burnt in and as VTT) | Target set in the coach app (dark theme), the client's phone logs it, the session comes back. The German cut has German captions and the phone app in German; the coach app is English in both | `coach-video.mjs` (browser parts) plus `phone-media.sh rec` (emulator parts) joined by `coach-video-cut.sh`, once per language |
 | Coach video posters | `src/assets/media/coach-demo-poster.jpg` and `de/` | The builder just after "Saved" (11.5 s into the cut) | From the cut's work folder (`coach-demo-poster-<lang>.jpg`) |
 | Founder photo | `src/assets/photos/joseph.jpg` | Joseph Bouqdib, beside the founding-trainer offer on the coach page | Supplied by the owner (857 px square original), cropped and re-encoded |
-| Social previews | `public/og-image.png`, `public/og-coach.png` (1200 by 630) | Home: `home.jpg` on the brand background; coach: `coach-crops/builder.light.png` | Headless Chrome on `scripts/og/og-image.html` and `og-coach.html` (commands below) |
+| Share images | `public/og-image.png`, `og-image.de.png`, `og-coach.png`, `og-coach.de.png`, `public/og/plans/<slug>.png` and `<slug>.de.png` (1200 by 630, under 300 KB) | Home: the hero lines and the week chain beside `home.jpg` (German beside `de/home.jpg`); coach: the hero lines beside `coach-crops/builder.dark.png`; each plan: its name, equipment and session length, and its days a week as a number and a 7-dot chain | `scripts/og/template.html` rendered by `scripts/og/render.ts` (plan 161, below) |
 
-After replacing `home.jpg`, regenerate the social preview image:
+### Share images
 
-```bash
-google-chrome --headless=new --hide-scrollbars --allow-file-access-from-files --window-size=1200,630 \
-  --virtual-time-budget=4000 --screenshot=public/og-image.png "file://$PWD/scripts/og/og-image.html"
-```
-
-After replacing `coach-crops/builder.light.png`, regenerate the coach page's social preview the same way:
+Every page shares with an image and an `og:image:alt` in its own language: `ogImageFor(page, locale)` (`src/lib/ogImage.ts`) picks them, and `BaseLayout` takes `og` (`"home"`, the default, `"coach"` or `{ plan: slug }`). A plan without a rendered image falls back to the language's home image. After a change to the hero copy, `home.jpg`, `coach-crops/builder.dark.png` or `src/content/plans.json`, render them again and commit the PNGs:
 
 ```bash
-google-chrome --headless=new --hide-scrollbars --allow-file-access-from-files --window-size=1200,630 \
-  --virtual-time-budget=4000 --screenshot=public/og-coach.png "file://$PWD/scripts/og/og-coach.html"
+npx tsx scripts/og/render.ts          # all; ONLY=plans or ONLY=home,coach for some
 ```
+
+The script loads Chromium from the coach repo's Playwright (`COACH_DIR`, default `~/Projects/musclequest-coach`); it is not a dependency of this site.
 
 ### Home page media
 
@@ -198,7 +194,7 @@ Plan 157's loops, coach crops and coach video come from `scripts/capture/` (Dece
 - **Plan 160 re-capture (9 December 2026):** app master 17e9e45c as a local-stack release build (`npm run build:local-e2e:stack`), coach app main 058d632 (gold logo). The data step above was redone by name after a fresh `e2e:seed`, with these differences: that seed's Lower session in block week 3 is on 25 Nov (it carries the notes, efforts and a squat feedback row "hard"; its seeded "skipped couch stretch" deviation was cleared so the crop reads "No changes from the plan"), the seeded 7 Dec Upper was marked deleted as in plan 157, and the seeded Barbell Curl suggestion was pointed at the lateral raise of the 27 Nov Full body session (16 kg, +1 kg) for the `suggestion` crop, which now scrolls its card into view. The phone signed in as the demo client with the emulator clock on Monday 7 Dec (so the schedule's Upper is today's workout) and logged every set, warm-ups included, with no skipped sets. A realistic duration: after the last set but one, the emulator clock moved forward about an hour (`adb root`, `settings put global auto_time 0`, `cmd alarm set-time <ms>`; never `adb shell date`), so the summary reads 1 h 9 min (English) and 1 h 6 min (German) for 17 sets; `auto_time 1` restored it afterwards. The German take was a full second session with the app in German (`cmd locale set-app-locales com.isotronic.musclequest --locales de-DE`), recorded first, then marked deleted on the server and the app data cleared before the English take; the coach History part of the German cut was recorded with that session's duration set to 66 min (the phone floors minutes, the coach app rounds them), then restored. The video is the coach app's dark theme (`THEME=dark`, the default of `coach-video.mjs` now). The builder step types `3x6-8 @102.5kg r150` into the bench press's Quick entry and saves (the same sets as choosing kg per set, without the "Fix 1 problem before saving" flash that choice shows until each value is typed). Cuts: `P_START="1.2 0.8 0.6 0" coach-video-cut.sh <work> public/media en scripts/capture/coach-demo-captions.en.tsv` and `P_START="0.3 0.8 0.6 0" coach-video-cut.sh <work> public/media/de de scripts/capture/coach-demo-captions.de.tsv`; the German caption lines are the German page's transcript, at the English timings. `phone-sharing.png` (and `de/`) is the app's "Sharing with your trainer" screen at 1080 by 2400 (`adb shell wm size 1080x2400`), scrolled to the consent bullets and the two buttons, status bar in demo mode, quantised to 256 colours.
 - **Phone loops:** emulator `maestro-34` with the 2.2 store-capture data and app locale (app repo `docs/store-screenshots/README.md`), `phone-media.sh demo-mode on`, then `loop-log` and `loop-pr` on the right screens (see the script) per language, a screenshot of the recap share screen (`recap-share-<lang>.png`; for a week that is up on the one before, the 26 and 27 Nov sessions were marked deleted in a copy of `userData.db` pushed for the capture only), and `phone-media.sh encode <work> .` writes `public/media/{log-set,pr-chart}.{webm,mp4}` and the posters in `src/assets/media/` (`log-set-poster.jpg`, `pr-chart-poster.jpg`, `recap-share.webp`); German files go under `de/` in both folders and, like the screenshots, fall back to English when missing.
 - **Phone loops, re-recorded 8 December 2026:** an app build with the progress chart fix (app branch `fix/progress-chart-month-labels`, 7235f2bf; 90-day labels show each month once). The set slide after Complete set was invisible in the first take for two reasons, both fixed: set 1 and set 2 pre-filled the same 100 kg × 8, and `screenrecord` dropped the slide's frames. For the take, last time's bench sets 2 and 3 were changed to 102.5 kg × 6 and 105 kg × 6 in the emulator's `userData.db` (restored to 100 kg × 8 afterwards), so set 2 pre-fills 100 kg × 6 (the weight carries over from set 1, the reps come from last time). The emulator ran with `-gpu host` on an otherwise idle machine; `phone-media.sh check <take>` lists the frames that change, and a usable take has 10 to 15 across the slide (the first take had 3 to 5). The `log-set` loop is encoded at 60 fps because the slide lasts about 200 ms. Each take also caught one frame of the next set's page drawn in place before it slides in (an app quirk, 4 to 10 ms long); `encode` leaves it out with a per-language drop window. The `pr-chart` take uses the emulator's own recorder (`adb emu screenrecord`, 24 fps WebM), which keeps recording through the chart animation that stalls `screenrecord`, so no still of the chart is needed any more.
-- **Social previews:** the two `google-chrome` commands above; `og-coach.html` now shows `coach-crops/builder.light.png`.
+- **Share images:** `npx tsx scripts/og/render.ts` (see "Share images").
 
 ## Coach page
 
@@ -219,7 +215,7 @@ The Turnstile script (about 3 MB) is not in the page. `loadTurnstileWhenNeeded` 
 
 The page is indexed and in the sitemap. It went live once a trainer could be onboarded end to end: the coach app on `coach.musclequest.app` and the phone side of coaching in a store release of the app. Done before merging:
 
-1. ~~Placeholder screenshots~~ Done: real `coach-*.png` and `phone-sharing.png` in place, `public/og-coach.png` regenerated (above).
+1. ~~Placeholder screenshots~~ Done: real `coach-*.png` and `phone-sharing.png` in place, `public/og-coach.png` regenerated (now by `scripts/og/render.ts`).
 2. German body copy in `src/content/coach/de.ts` reviewed.
 3. The access request section of the privacy policy is published (`src/content/privacy/`, section 12, "Website"; section 7 covers coach access).
 4. Indexing is on: no `noindex` on `<BaseLayout>` in `src/views/CoachPage.astro`, and the sitemap `filter` in `astro.config.mjs` only excludes the 404 pages.

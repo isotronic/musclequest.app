@@ -1,0 +1,50 @@
+<!doctype html>
+<html><head><meta charset="utf-8" />
+<!-- The share image template (plan 161): 1200 by 630, the dark canvas, the app's gold progress
+     chain, a title and one line, the logo, and a picture or a stat on the right. render.mjs fills
+     it from window.OG and screenshots it; see the README "Share images". -->
+<style>
+  @font-face { font-family: Inter; src: url("../../node_modules/@fontsource-variable/inter/files/inter-latin-wght-normal.woff2") format("woff2"); font-weight: 100 900; }
+  @font-face { font-family: Inter; src: url("../../node_modules/@fontsource-variable/inter/files/inter-latin-ext-wght-normal.woff2") format("woff2"); font-weight: 100 900; unicode-range: U+0100-024F; }
+  * { box-sizing: border-box; }
+  body { margin: 0; width: 1200px; height: 630px; overflow: hidden; background: #22222d; color: #ecedee; font-family: Inter, sans-serif; }
+  .page { display: grid; grid-template-columns: 1fr auto; height: 100%; }
+  .copy { padding: 64px 40px 56px 72px; display: flex; flex-direction: column; }
+  .brand { display: flex; align-items: center; gap: 14px; color: #ebaa39; font-weight: 800; font-size: 34px; }
+  .brand img { width: 58px; height: 58px; }
+  .brand span { color: #ecedee; }
+  .chain { display: flex; align-items: center; margin-top: 44px; }
+  .chain i { display: block; width: 20px; height: 20px; border-radius: 50%; background: #3a3a4a; box-shadow: inset 0 0 0 3px #9ba1a6; }
+  .chain i.on { background: #ebaa39; box-shadow: none; }
+  .chain b { display: block; width: 26px; height: 3px; background: #3a3a4a; }
+  .chain b.on { background: #ebaa39; }
+  h1 { font-size: 72px; line-height: 1.03; font-weight: 800; letter-spacing: -0.03em; margin: 30px 0 22px; text-wrap: balance; }
+  h1.long { font-size: 60px; }
+  p { font-size: 32px; line-height: 1.25; font-weight: 700; color: #ebaa39; margin: 0; letter-spacing: -0.01em; text-wrap: balance; }
+  .url { margin-top: auto; font-size: 26px; font-weight: 600; color: #9ba1a6; }
+  .phone { align-self: start; margin: 64px 72px 0 0; width: 312px; border: 8px solid #000; border-bottom: 0; border-radius: 40px 40px 0 0; overflow: hidden; box-shadow: 0 0 120px rgba(235,170,57,.22); }
+  .phone img { width: 100%; display: block; }
+  .window { align-self: end; margin: 0 0 0 0; width: 470px; height: 520px; border: 1px solid #3a3a4a; border-right: 0; border-bottom: 0; border-radius: 20px 0 0 0; background: #2a2a36; overflow: hidden; box-shadow: 0 0 120px rgba(235,170,57,.18); }
+  .window .bar { height: 34px; border-bottom: 1px solid #3a3a4a; display: flex; gap: 8px; align-items: center; padding: 0 14px; }
+  .window .bar i { width: 11px; height: 11px; border-radius: 50%; background: #3a3a4a; }
+  .window img { display: block; width: 640px; margin: 20px 0 0 22px; }
+  .stat { align-self: center; margin-right: 88px; text-align: left; }
+  .stat .n { font-size: 220px; line-height: .9; font-weight: 800; letter-spacing: -0.05em; font-variant-numeric: tabular-nums; }
+  .stat .l { font-size: 34px; font-weight: 700; color: #9ba1a6; margin-top: 10px; }
+  .stat .lvl { display: inline-block; margin-top: 22px; font-size: 26px; font-weight: 700; padding: 6px 18px; border-radius: 999px; border: 2px solid #3a3a4a; }
+</style></head>
+<body><div class="page" id="page"></div>
+<script>
+  // window.OG = { brand, title, line, chain: [filled, total], kind: "phone"|"window"|"stat", image, stat: { n, label, level } }
+  function render(o) {
+    const chain = Array.from({ length: o.chain[1] }, (_, i) => (i ? `<b class="${i < o.chain[0] ? "on" : ""}"></b>` : "") + `<i class="${i < o.chain[0] ? "on" : ""}"></i>`).join("");
+    const right = o.kind === "phone" ? `<div class="phone"><img src="${o.image}" alt=""></div>`
+      : o.kind === "window" ? `<div class="window"><div class="bar"><i></i><i></i><i></i></div><img src="${o.image}" alt=""></div>`
+      : `<div class="stat"><div class="n">${o.stat.n}</div><div class="l">${o.stat.label}</div><div class="lvl">${o.stat.level}</div></div>`;
+    document.getElementById("page").innerHTML =
+      `<div class="copy"><div class="brand"><img src="../../src/assets/logo.png" alt="">${o.brand}</div>` +
+      `<div class="chain">${chain}</div><h1 class="${o.title.length > 34 ? "long" : ""}">${o.title}</h1><p>${o.line}</p><div class="url">musclequest.app</div></div>${right}`;
+  }
+  if (window.OG) render(window.OG);
+</script>
+</body></html>

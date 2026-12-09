@@ -16,8 +16,10 @@ import { COACH_LIGHT_THEME_AVAILABLE, COACH_THEME_COLOURS, COACH_THEME_KEY } fro
 // Without JavaScript the page stays light and the switch in the header stays hidden.
 // While COACH_LIGHT_THEME_AVAILABLE is false the coach page is dark in the markup: no script, no switch.
 // `footerAnchor` false drops the footer's id="contact" on a page with its own #contact section (privacy policy).
-interface Props { locale?: Locale; title: string; description: string; path: string; translated?: boolean; jsonLd?: object[]; noindex?: boolean; ogImage?: string; variant?: "app" | "coach"; pagePaths?: Partial<Record<Locale, string>>; footerAnchor?: boolean }
-const { locale = "en", title, description, path, translated = true, jsonLd = [], noindex, ogImage, variant = "app", pagePaths, footerAnchor = true } = Astro.props;
+interface Props { locale?: Locale; title: string; description: string; path: string; translated?: boolean; jsonLd?: object[]; noindex?: boolean; og?: OgPage; variant?: "app" | "coach"; pagePaths?: Partial<Record<Locale, string>>; footerAnchor?: boolean }
+const { locale = "en", title, description, path, translated = true, jsonLd = [], noindex, og = "home", variant = "app", pagePaths, footerAnchor = true } = Astro.props;
+// The share image and its alt in the page's language (plan 161); es and fr pages share the English one.
+const share = ogImageFor(og, locale === "de" ? "de" : "en");
 const coachDark = variant === "coach" && !COACH_LIGHT_THEME_AVAILABLE;
 // A page whose slug differs per language (imprint) gives the full path for each locale in `pagePaths`.
 const pathFor = (l: Locale) => pagePaths?.[l] ?? localePath(l, path);
@@ -27,6 +29,7 @@ const alternates = translated
       { hreflang: "x-default", href: pathFor("en") },
     ]
   : [];
+import { ogImageFor, type OgPage } from "../lib/ogImage";
 ---
 <!doctype html>
 <html lang={htmlLang(locale)} data-theme={coachDark ? "dark" : undefined}>
@@ -34,7 +37,7 @@ const alternates = translated
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <Seo title={title} description={description} path={pathFor(locale)} locale={locale} alternates={alternates}
-      jsonLd={[organizationJsonLd(), ...jsonLd]} noindex={noindex} ogImage={ogImage}
+      jsonLd={[organizationJsonLd(), ...jsonLd]} noindex={noindex} ogImage={share.src} ogImageAlt={share.alt}
       themeColor={variant === "coach" ? COACH_THEME_COLOURS[coachDark ? "dark" : "light"] : undefined} />
     {variant === "coach" && COACH_LIGHT_THEME_AVAILABLE && (
       <script is:inline define:vars={{ key: COACH_THEME_KEY, dark: COACH_THEME_COLOURS.dark }}>
