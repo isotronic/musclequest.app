@@ -3,7 +3,8 @@ export type Locale = (typeof LOCALES)[number];
 export type Localized = Record<Locale, string>;
 
 export type HelpBody =
-  { type: "text"; text: Localized } | { type: "steps"; lead: Localized; steps: Localized[]; ordered: boolean };
+  | { type: "text"; text: Localized }
+  | { type: "steps"; lead: Localized; steps: Localized[]; ordered: boolean };
 export type HelpSection = { id: string; title: Localized; body: HelpBody };
 export type HelpGroup = { id: string; title: Localized; sections: HelpSection[] };
 export type HelpJson = { groups: HelpGroup[] };

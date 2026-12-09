@@ -17,12 +17,7 @@ afterEach(() => tmp.splice(0).forEach((d) => rmSync(d, { recursive: true, force:
 test("uses translations where present", () => {
   const { help, changelog } = buildContent(FIXTURE);
   const plate = help.groups[0]!.sections[0]!;
-  expect(plate.title).toEqual({
-    en: "Plate Calculator",
-    de: "Scheibenrechner",
-    es: "Plate Calculator",
-    fr: "Plate Calculator",
-  });
+  expect(plate.title).toEqual({ en: "Plate Calculator", de: "Scheibenrechner", es: "Plate Calculator", fr: "Plate Calculator" });
   const first = changelog.releases.at(-1)!.entries[0]!;
   expect(first.message.de).toContain("MuscleQuest ist da!");
 });
@@ -90,13 +85,7 @@ describe("premade plans", () => {
 
   test("keeps the facts from the app's plan meta", () => {
     const [classic, split] = buildContent(FIXTURE).plans.plans;
-    expect(classic).toMatchObject({
-      level: "beginner",
-      goal: "strength",
-      equipment: "gym",
-      daysPerWeek: 3,
-      sessionMinutes: 55,
-    });
+    expect(classic).toMatchObject({ level: "beginner", goal: "strength", equipment: "gym", daysPerWeek: 3, sessionMinutes: 55 });
     expect(split).toMatchObject({ level: "intermediate", daysPerWeek: 4, sessionMinutes: 60 });
   });
 
@@ -148,10 +137,7 @@ describe("premade plans", () => {
   });
 
   test("fails with a named error when sets or exercises are not arrays", () => {
-    for (const [from, to, what] of [
-      [/"sets"/, '"setz"', /no sets array/],
-      [/"exercises"/, '"exercisez"', /no exercises array/],
-    ] as const) {
+    for (const [from, to, what] of [[/"sets"/, '"setz"', /no sets array/], [/"exercises"/, '"exercisez"', /no exercises array/]] as const) {
       const dir = tempDir();
       cpSync(FIXTURE, dir, { recursive: true });
       const f = join(dir, "assets/data/classic-5x5.json");
