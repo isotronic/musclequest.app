@@ -27,7 +27,7 @@ export const guides: Record<string, PlanGuide> = {
     ],
   },
   "classic-5x5": {
-    progress: `Every lift is 5 reps: 5 sets on the squat, presses and rows, and 1 set on the deadlift. When you get all 5 reps on every set, add the smallest step next time (2.5 kg on the barbell). If you miss reps, keep the weight and try again. ${SUGGEST}`,
+    progress: `Every lift is 5 reps: 5 sets on the squat, presses and rows, and 1 set on the deadlift. When you get all 5 reps on every set, add the smallest step next time (2.5 kg on the barbell). If you miss reps, keep the weight and try again. With weight suggestions turned on, MuscleQuest suggests that step once your first two sets reach 5 reps and the session did not feel like your limit.`,
     duration:
       "Run it for 8 to 12 weeks, as long as you can add weight most sessions. When you miss reps at the same weight several sessions running, the plan has done its job: move to a plan with rep ranges and more days.",
     next: "4-day-upper-lower-split",
@@ -79,7 +79,7 @@ export const guides: Record<string, PlanGuide> = {
     ],
   },
   "dumbbell-only-4-days": {
-    progress: `Every exercise has a range, from 8 to 10 on the presses and rows to 15 to 20 on calf raises. Add reps until your working sets reach the top of the range, then pick up the next dumbbells, usually 2 kg heavier. ${SUGGEST}`,
+    progress: `Every exercise has a range, from 8 to 10 on the bench press and rows to 15 to 20 on calf raises. Add reps until your working sets reach the top of the range, then pick up the next dumbbells, usually 2 kg heavier. ${SUGGEST}`,
     duration:
       "Run it for 8 to 12 weeks. When the heaviest dumbbells you have stop being heavy enough for the presses and leg work, a gym plan lets you keep adding weight.",
     next: "4-day-upper-lower-split",
@@ -95,7 +95,7 @@ export const guides: Record<string, PlanGuide> = {
     ],
   },
   "5-day-push-pull-legs": {
-    progress: `The first lift each day is the heaviest, mostly 4 to 6 or 6 to 8 reps; the rest run 8 to 10 up to 12 to 15. Add reps until your working sets reach the top of the range, then add the smallest step: 2.5 kg on the barbell, cables and machines, 2 kg on dumbbells. ${SUGGEST}`,
+    progress: `The main lift of each day comes first, mostly 4 to 6 or 6 to 8 reps and up to 8 to 10 on the lighter days; the rest run 8 to 10 up to 12 to 15. Add reps until your working sets reach the top of the range, then add the smallest step: 2.5 kg on the barbell, cables and machines, 2 kg on dumbbells. ${SUGGEST}`,
     duration:
       "Run it for 8 to 12 weeks. When you recover well across five days and want a second push, pull and legs round, move up to six days.",
     next: "6-day-push-pull-legs",
@@ -105,7 +105,7 @@ export const guides: Record<string, PlanGuide> = {
     ],
   },
   "6-day-push-pull-legs": {
-    progress: `The first lift each day is the heaviest, mostly 4 to 6 or 6 to 8 reps; the rest run 8 to 10 up to 12 to 15. Add reps until your working sets reach the top of the range, then add the smallest step: 2.5 kg on the barbell, cables and machines, 2 kg on dumbbells. ${SUGGEST}`,
+    progress: `The main lift of each day comes first, mostly 4 to 6 or 6 to 8 reps and up to 8 to 10 on the lighter days; the rest run 8 to 10 up to 12 to 15. Add reps until your working sets reach the top of the range, then add the smallest step: 2.5 kg on the barbell, cables and machines, 2 kg on dumbbells. ${SUGGEST}`,
     duration:
       "Run it for 8 to 12 weeks, then take an easier week with lighter weights before you start again from where you finished. This is the hardest premade plan; after a few rounds, the plan editor lets you build your own.",
     swaps: [

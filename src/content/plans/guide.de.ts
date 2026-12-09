@@ -20,7 +20,7 @@ export const guides: Record<string, PlanGuide> = {
     ],
   },
   "classic-5x5": {
-    progress: `Jede Übung hat 5 Wiederholungen: 5 Sätze bei Kniebeuge, Drücken und Rudern und 1 Satz beim Kreuzheben. Wenn du in jedem Satz alle 5 Wiederholungen schaffst, legst du beim nächsten Mal den kleinsten Schritt drauf (2,5 kg an der Langhantel). Fehlen dir Wiederholungen, bleib beim Gewicht und versuch es erneut. ${SUGGEST}`,
+    progress: `Jede Übung hat 5 Wiederholungen: 5 Sätze bei Kniebeuge, Drücken und Rudern und 1 Satz beim Kreuzheben. Wenn du in jedem Satz alle 5 Wiederholungen schaffst, legst du beim nächsten Mal den kleinsten Schritt drauf (2,5 kg an der Langhantel). Fehlen dir Wiederholungen, bleib beim Gewicht und versuch es erneut. Wenn du Gewichtsvorschläge einschaltest, schlägt MuscleQuest diesen Schritt vor, sobald deine ersten beiden Sätze 5 Wiederholungen erreichen und sich das Training nicht nach deinem Limit angefühlt hat.`,
     duration:
       "Bleib 8 bis 12 Wochen dabei, solange du in den meisten Trainings Gewicht draufpacken kannst. Wenn du mehrere Trainings hintereinander beim selben Gewicht Wiederholungen verfehlst, hat der Plan seine Arbeit getan: Wechsle zu einem Plan mit Wiederholungsbereichen und mehr Tagen.",
     next: "4-day-upper-lower-split",
@@ -72,7 +72,7 @@ export const guides: Record<string, PlanGuide> = {
     ],
   },
   "dumbbell-only-4-days": {
-    progress: `Jede Übung hat einen Bereich, von 8 bis 10 beim Drücken und Rudern bis 15 bis 20 beim Wadenheben. Steigere die Wiederholungen, bis deine Arbeitssätze das obere Ende des Bereichs erreichen, dann nimm die nächstschwereren Kurzhanteln, meist 2 kg mehr. ${SUGGEST}`,
+    progress: `Jede Übung hat einen Bereich, von 8 bis 10 beim Bankdrücken und Rudern bis 15 bis 20 beim Wadenheben. Steigere die Wiederholungen, bis deine Arbeitssätze das obere Ende des Bereichs erreichen, dann nimm die nächstschwereren Kurzhanteln, meist 2 kg mehr. ${SUGGEST}`,
     duration:
       "Bleib 8 bis 12 Wochen dabei. Wenn deine schwersten Kurzhanteln für das Drücken und die Beinübungen nicht mehr schwer genug sind, kannst du mit einem Plan fürs Studio weiter Gewicht draufpacken.",
     next: "4-day-upper-lower-split",
@@ -88,7 +88,7 @@ export const guides: Record<string, PlanGuide> = {
     ],
   },
   "5-day-push-pull-legs": {
-    progress: `Die erste Übung jedes Tages ist die schwerste, meist mit 4 bis 6 oder 6 bis 8 Wiederholungen; der Rest liegt bei 8 bis 10 bis hin zu 12 bis 15. Steigere die Wiederholungen, bis deine Arbeitssätze das obere Ende des Bereichs erreichen, dann leg den kleinsten Schritt drauf: 2,5 kg an Langhantel, Kabel und Maschinen, 2 kg bei Kurzhanteln. ${SUGGEST}`,
+    progress: `Die Hauptübung jedes Tages kommt zuerst, meist mit 4 bis 6 oder 6 bis 8 Wiederholungen und an den leichteren Tagen bis 8 bis 10; der Rest liegt bei 8 bis 10 bis hin zu 12 bis 15. Steigere die Wiederholungen, bis deine Arbeitssätze das obere Ende des Bereichs erreichen, dann leg den kleinsten Schritt drauf: 2,5 kg an Langhantel, Kabel und Maschinen, 2 kg bei Kurzhanteln. ${SUGGEST}`,
     duration:
       "Bleib 8 bis 12 Wochen dabei. Wenn du dich über fünf Tage gut erholst und eine zweite Runde Push, Pull und Legs willst, steig auf sechs Tage um.",
     next: "6-day-push-pull-legs",
@@ -98,9 +98,9 @@ export const guides: Record<string, PlanGuide> = {
     ],
   },
   "6-day-push-pull-legs": {
-    progress: `Die erste Übung jedes Tages ist die schwerste, meist mit 4 bis 6 oder 6 bis 8 Wiederholungen; der Rest liegt bei 8 bis 10 bis hin zu 12 bis 15. Steigere die Wiederholungen, bis deine Arbeitssätze das obere Ende des Bereichs erreichen, dann leg den kleinsten Schritt drauf: 2,5 kg an Langhantel, Kabel und Maschinen, 2 kg bei Kurzhanteln. ${SUGGEST}`,
+    progress: `Die Hauptübung jedes Tages kommt zuerst, meist mit 4 bis 6 oder 6 bis 8 Wiederholungen und an den leichteren Tagen bis 8 bis 10; der Rest liegt bei 8 bis 10 bis hin zu 12 bis 15. Steigere die Wiederholungen, bis deine Arbeitssätze das obere Ende des Bereichs erreichen, dann leg den kleinsten Schritt drauf: 2,5 kg an Langhantel, Kabel und Maschinen, 2 kg bei Kurzhanteln. ${SUGGEST}`,
     duration:
-      "Bleib 8 bis 12 Wochen dabei, mach dann eine leichtere Woche mit weniger Gewicht und starte danach von dort, wo du aufgehört hast. Das ist der schwerste vorgefertigte Plan; nach ein paar Runden kannst du mit Plan erstellen deinen eigenen bauen.",
+      "Bleib 8 bis 12 Wochen dabei, mach dann eine leichtere Woche mit weniger Gewicht und starte danach von dort, wo du aufgehört hast. Das ist der schwerste vorgefertigte Plan; nach ein paar Runden kannst du im Planeditor deinen eigenen bauen.",
     swaps: [
       "Bankdrücken: Kurzhantel-Bankdrücken. Rudern vorgebeugt: Kurzhantel-Rudern vorgebeugt einarmig.",
       "Kniebeuge: Beinpresse. Bulgarian Split Squat: Kurzhantel-Bulgarian-Split-Squat.",

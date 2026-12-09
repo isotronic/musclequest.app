@@ -30,6 +30,7 @@ const weekdays = Array.from({ length: 7 }, (_, i) => new Intl.DateTimeFormat(htm
 const week = weekWithWorkouts(plan.daysPerWeek, plan.workouts.map((w) => w.name[locale]));
 const others = allPlans().filter((p) => p.slug !== plan.slug).slice(0, 3);
 const cols = [t(locale, "plans.col.exercise"), t(locale, "plans.col.sets"), t(locale, "plans.col.warmup"), t(locale, "plans.col.rest")];
+const demoCol = t(locale, "plans.col.demo");
 ---
 <BaseLayout locale={locale} title={title} description={description} path={planPath("en", plan.slug)} og={{ plan: plan.slug }}
   pagePaths={{ en: planPath("en", plan.slug), de: planPath("de", plan.slug) }}
@@ -88,24 +89,18 @@ const cols = [t(locale, "plans.col.exercise"), t(locale, "plans.col.sets"), t(lo
           <div>
             <h3 class="text-xl font-semibold text-pretty">{w.name[locale]}</h3>
             <table class="mt-3 w-full border-collapse text-left sm:table-fixed">
-              <colgroup class="max-sm:hidden"><col /><col class="w-28" /><col class="w-32" /><col class="w-36" /></colgroup>
+              <colgroup class="max-sm:hidden"><col /><col class="w-28" /><col class="w-32" /><col class="w-36" /><col class="w-24" /></colgroup>
               <caption class="sr-only">{w.name[locale]}</caption>
               <thead class="max-sm:sr-only">
                 <tr class="border-b border-surface-2 text-sm text-muted">
                   {cols.map((c) => <th scope="col" class="py-2 pr-4 font-medium">{c}</th>)}
+                  <th scope="col" class="py-2"><span class="sr-only">{demoCol}</span></th>
                 </tr>
               </thead>
               <tbody>
                 {w.exercises.map((e) => (
                   <tr class="border-b border-surface-2/70 max-sm:grid max-sm:grid-cols-3 max-sm:gap-x-3 max-sm:py-3">
-                    <th scope="row" class="py-3 pr-4 font-medium text-pretty max-sm:col-span-3 max-sm:py-0 max-sm:pb-1">
-                      {e.name[locale]}
-                      {demoLinkFor(e) && (
-                        <a href={demoLinkFor(e)} rel="noopener" data-lightbox-src={demoLinkFor(e)} data-lightbox-alt={t(locale, "plans.demo.alt").replace("{name}", e.name[locale])}
-                          aria-label={t(locale, "plans.demo.label").replace("{name}", e.name[locale])}
-                          class="ml-2 inline-block text-sm font-normal whitespace-nowrap text-accent-text underline underline-offset-4 hover:no-underline">{t(locale, "plans.demo")}</a>
-                      )}
-                    </th>
+                    <th scope="row" class="py-3 pr-4 font-medium text-pretty max-sm:col-span-3 max-sm:py-0 max-sm:pb-1">{e.name[locale]}</th>
                     <td class="py-3 pr-4 tabular-nums max-sm:py-0 max-sm:pr-0" data-label={cols[1]}>
                       <span class="sm:hidden mb-0.5 block text-xs text-muted">{cols[1]}</span>{setsTimesReps(e)}
                     </td>
@@ -114,6 +109,13 @@ const cols = [t(locale, "plans.col.exercise"), t(locale, "plans.col.sets"), t(lo
                     </td>
                     <td class="py-3 tabular-nums max-sm:py-0" data-label={cols[3]}>
                       <span class="sm:hidden mb-0.5 block text-xs text-muted">{cols[3]}</span>{formatRest(e.restSeconds, locale)}
+                    </td>
+                    <td class="py-3 text-right max-sm:col-span-3 max-sm:py-0 max-sm:pt-1 max-sm:text-left">
+                      {demoLinkFor(e) && (
+                        <a href={demoLinkFor(e)} data-lightbox-src={demoLinkFor(e)} data-lightbox-alt={t(locale, "plans.demo.alt").replace("{name}", e.name[locale])}
+                          aria-label={t(locale, "plans.demo.label").replace("{name}", e.name[locale])}
+                          class="inline-block py-1 text-sm whitespace-nowrap text-accent-text underline underline-offset-4 hover:no-underline">{t(locale, "plans.demo")}</a>
+                      )}
                     </td>
                   </tr>
                 ))}

@@ -18,7 +18,7 @@ const { locale = "en", closeKey = "lightbox.close" } = Astro.props as { locale?:
   document.querySelectorAll<HTMLElement>("[data-lightbox-src]").forEach((btn) =>
     btn.addEventListener("click", (e) => {
       // A link opened in a new tab with a modifier key goes there as usual.
-      if (e.ctrlKey || e.metaKey || e.shiftKey) return;
+      if (btn instanceof HTMLAnchorElement && (e.ctrlKey || e.metaKey || e.shiftKey)) return;
       e.preventDefault();
       // A coach crop has a dark full-window shot too; it opens when the page is dark.
       const dark = document.documentElement.dataset.theme === "dark" ? btn.dataset.lightboxSrcDark : undefined;
@@ -27,6 +27,8 @@ const { locale = "en", closeKey = "lightbox.close" } = Astro.props as { locale?:
       dialog.showModal();
     }),
   );
+  // Clear the image on close, so an animation stops and the next one never flashes the last.
+  dialog.addEventListener("close", () => img.removeAttribute("src"));
   document.getElementById("lightbox-close")!.addEventListener("click", () => dialog.close());
   dialog.addEventListener("click", (e) => {
     if (e.target === dialog) dialog.close();
