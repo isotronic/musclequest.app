@@ -243,6 +243,18 @@ Each campaign gets a short path in `public/_redirects`, one line per campaign:
 
 Requests per campaign come from the `source` column of `coaching.access_requests`, which stores the `src` value. A `/go/` path is a 302 that renders no page, so Cloudflare Web Analytics (a script on the page) most likely does not count it; visits per short link can be read in the zone's HTTP traffic analytics or logs instead (check after the first deploy). A source is lowercase letters, digits and hyphens, at most 40 characters; anything else is dropped by the form. `/de/go/<source>` sends any source to the German page. Point QR codes at the short path, for example `https://musclequest.app/go/flyer`: it is shorter to scan and keeps working if the page moves. `npm test` checks every line: the source must pass the form's rule and must equal the `/go/` path segment (`/go/flyer` sends `src=flyer`), so the short path and the stored source name the same campaign. The link check checks that each target page exists.
 
+## Search (sitemap, Search Console)
+
+`@astrojs/sitemap` writes `sitemap-index.xml`. Each English and German page names the other and the English one as `x-default`, as the pages' own hreflang links do. `<lastmod>` is the date of the last commit to the files a page is built from (its view and its content, not the shared layout), mapped in `scripts/lib/lastmod.ts`; a test fails when a page in `src/pages` has no line there. In a shallow clone every file would carry the newest commit's date, so the sitemap then leaves `<lastmod>` out; check after a deploy that `https://musclequest.app/sitemap-0.xml` has dates, and if it has none, the Pages build clones shallow.
+
+Owner steps (site UX audit SEO-02):
+
+1. Verify musclequest.app in Google Search Console (a DNS TXT record in Cloudflare) and in Bing Webmaster Tools.
+2. Submit `https://musclequest.app/sitemap-index.xml` in both.
+3. Request indexing of `/`, `/help/`, `/delete-account/`, `/plans/` and `/coach/`.
+4. Ask Product Hunt to update the MuscleQuest listing: the tagline, and the GitHub link that points at the private repository.
+5. Two weeks after the redesign went live (2026-12-09), search "MuscleQuest app" and "MuscleQuest delete account" again and note where the site ranks.
+
 ## Deploy (Cloudflare Pages)
 
 - Build command: `npm run build`

@@ -3,6 +3,7 @@ import sitemap from "@astrojs/sitemap";
 import tailwindcss from "@tailwindcss/vite";
 import { existsSync, readFileSync, renameSync, rmdirSync } from "node:fs";
 import { fileURLToPath } from "node:url";
+import { lastmodFor } from "./scripts/lib/lastmod.ts";
 
 // Cloudflare Pages serves the nearest 404.html for a missing path, so /de/... misses need dist/de/404.html.
 // Astro writes non-root 404 pages as de/404/index.html; move them into place.
@@ -49,6 +50,8 @@ export default defineConfig({
       // Adds hreflang links between pages that exist in both languages.
       i18n: { defaultLocale: "en", locales: { en: "en-GB", de: "de" } },
       // The legal notice and the privacy policy have a different slug per language, so the i18n map can't pair them.
+      // Every paired page also names the English one as x-default, as the pages' own hreflang links do (BaseLayout),
+      // and carries the date of the last commit to its sources (scripts/lib/lastmod.ts).
       serialize(item) {
         for (const [en, de] of PAIRED_SLUGS) {
           if (item.url === en || item.url === de) {
@@ -58,6 +61,10 @@ export default defineConfig({
             ];
           }
         }
+        const en = item.links?.find((l) => l.lang === "en-GB");
+        if (en) item.links = [...item.links.filter((l) => l.lang !== "x-default"), { url: en.url, lang: "x-default" }];
+        const lastmod = lastmodFor(item.url);
+        if (lastmod) item.lastmod = lastmod;
         return item;
       },
     }),
