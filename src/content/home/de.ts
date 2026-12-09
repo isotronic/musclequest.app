@@ -13,6 +13,7 @@ export const home: HomeContent = {
     lede: "Dein Training bleibt auf deinem Handy und läuft offline in jedem Studio, mit allen Funktionen kostenlos.",
     platformNote: "Heute für Android. iPhone ist geplant.",
     screenshotAlt: "MuscleQuest-Startseite: drei von vier Trainingstagen in dieser Woche erledigt, das heutige Training Unterkörper 2 mit Start-Button und Deine Lifts mit ihren Steigerungen",
+    stat: { value: "3 von 4", label: "diese Woche", done: 3, total: 4 },
   },
   features: {
     intro: { title: "Gemacht für den nächsten Satz", text: "Schnell erfassen, Fortschritt sehen, Daten auf deinem Handy." },
@@ -38,6 +39,7 @@ export const home: HomeContent = {
   privacy: {
     title: "Deine Daten bleiben deine",
     statement: "Keine Werbung, keine Werbe-ID, kein Konto nötig. Dein Training liegt auf deinem Handy, und du kannst es jederzeit exportieren.",
+    stats: [{ value: "0", label: "Werbung" }, { value: "0", label: "Werbe-IDs" }, { value: "0", label: "Konten nötig" }],
     items: [
       { title: "Funktioniert offline", text: "Alles liegt auf deinem Handy und funktioniert ohne Verbindung." },
       { title: "Sicherungen in deiner Hand", text: "Anmelden nur für Cloud-Sicherungen, und beim Handywechsel stellst du alles wieder her." },
@@ -51,7 +53,7 @@ export const home: HomeContent = {
     link: "Jede Neuerung seit 2024",
   },
   more: {
-    title: "Und alles andere",
+    title: "Mehr in der App",
     tiles: [
       {
         id: "plans",

@@ -97,3 +97,18 @@ describe("home content", () => {
     expect(de.more.tiles.find((x) => x.id === "plans")!.cta).toContain(`${n} Pläne`);
   });
 });
+
+describe("identity numbers (plan 161)", () => {
+  test("the hero stat is the week the home screenshot shows (3 of 4)", () => {
+    expect(en.hero.stat).toEqual({ value: "3 of 4", label: "this week", done: 3, total: 4 });
+    expect(de.hero.stat).toEqual({ value: "3 von 4", label: "diese Woche", done: 3, total: 4 });
+  });
+  test("the privacy band's zeros are literally true", () => {
+    expect(en.privacy.stats).toEqual([{ value: "0", label: "ads" }, { value: "0", label: "advertising IDs" }, { value: "0", label: "accounts needed" }]);
+    expect(de.privacy.stats).toEqual([{ value: "0", label: "Werbung" }, { value: "0", label: "Werbe-IDs" }, { value: "0", label: "Konten nötig" }]);
+  });
+  test("the bento is titled More in the app", () => {
+    expect(en.more.title).toBe("More in the app");
+    expect(de.more.title).toBe("Mehr in der App");
+  });
+});

@@ -39,9 +39,9 @@ export const coach: CoachContent = {
       ],
     },
     steps: [
-      { title: "Plan bauen", text: "Blöcke, Wochen, Sätze und Hinweise. Starten Sie mit einer Ihrer Vorlagen oder bei null, mit über 1.200 Übungen aus der Bibliothek und Ihren eigenen." },
-      { title: "Klient einladen", text: "Schicken Sie einen Code. Ihr Klient gibt ihn in der MuscleQuest-App ein, stimmt dem Teilen zu und wählt, ab wann." },
-      { title: "Daten kommen an", text: "Jeder geloggte Satz erscheint in Ihrer Klientenansicht, und Sie sehen, wie sich die Einheit angefühlt hat. Ändern Sie den Plan, ist die Änderung bei der nächsten Synchronisierung auf dem Handy Ihres Klienten." },
+      { stat: "Sie setzen 102,5 kg", title: "Plan bauen", text: "Blöcke, Wochen, Sätze und Hinweise. Starten Sie mit einer Ihrer Vorlagen oder bei null, mit über 1.200 Übungen aus der Bibliothek und Ihren eigenen." },
+      { stat: "Jamie trägt 102,5 × 8 ein", title: "Klient einladen", text: "Schicken Sie einen Code. Ihr Klient gibt ihn in der MuscleQuest-App ein, stimmt dem Teilen zu und wählt, ab wann." },
+      { stat: "Sie sehen den Satz", title: "Daten kommen an", text: "Jeder geloggte Satz erscheint in Ihrer Klientenansicht, und Sie sehen, wie sich die Einheit angefühlt hat. Ändern Sie den Plan, ist die Änderung bei der nächsten Synchronisierung auf dem Handy Ihres Klienten." },
     ],
     stills: [
       { shot: "builder", caption: "Sie setzen 102,5 kg", alt: "Der Planeditor in MuscleQuest Coach, auf Englisch: das Training Upper mit Bankdrücken, 3 Sätze zu 6 bis 8 Wiederholungen mit 102,5 kg" },

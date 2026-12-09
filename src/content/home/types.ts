@@ -12,11 +12,25 @@ export type BentoTileContent = { id: string; title: string; text: string; size: 
 export type HomeContent = {
   meta: { title: string; description: string };
   /** `platformNote` sits under the Play badge (UI-H9). */
-  hero: { titleLead: string; titleAccent: string; lede: string; platformNote: string; screenshotAlt: string };
+  hero: {
+    titleLead: string;
+    titleAccent: string;
+    lede: string;
+    platformNote: string;
+    screenshotAlt: string;
+    /** The week the home screenshot shows, as a stat beside a progress chain (plan 161): numbers from the screenshot. */
+    stat: { value: string; label: string; done: number; total: number };
+  };
   /** The two big features with a loop. `loopText` is the loop's text equivalent, shown under it. */
   features: { intro: { title: string; text: string }; blocks: { id: string; title: string; text: string; bullets: string[]; loop: LoopId; loopText: string }[] };
   /** The third big feature, said as a statement on the warm band. */
-  privacy: { title: string; statement: string; items: { title: string; text: string }[] };
+  privacy: {
+    title: string;
+    statement: string;
+    /** Literally true zeros, set as stat numerals above the points (plan 161). */
+    stats: { value: string; label: string }[];
+    items: { title: string; text: string }[];
+  };
   /** "Why is it free?" beside the founder's photo (CPY-H8); `link` goes to the changelog. */
   founder: { title: string; text: string; link: string };
   /** Plans, Stats, Measurements, Friends, the trainer, then the small things. */

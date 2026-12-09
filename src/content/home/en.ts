@@ -11,6 +11,7 @@ export const home: HomeContent = {
     lede: "Your training stays on your phone and works offline in any gym, with every feature free.",
     platformNote: "Android today. iPhone is planned.",
     screenshotAlt: "MuscleQuest home screen: three of four training days done this week, today's Lower 2 workout with a Start button, and Your lifts with their gains",
+    stat: { value: "3 of 4", label: "this week", done: 3, total: 4 },
   },
   features: {
     intro: { title: "Built for the set you're about to do", text: "Fast logging, progress you can see, and your data on your phone." },
@@ -36,6 +37,7 @@ export const home: HomeContent = {
   privacy: {
     title: "Your data stays yours",
     statement: "No ads, no advertising ID, no account needed. Your training lives on your phone, and you can export it any time.",
+    stats: [{ value: "0", label: "ads" }, { value: "0", label: "advertising IDs" }, { value: "0", label: "accounts needed" }],
     items: [
       { title: "Works offline", text: "Everything is stored on your phone and works without a connection." },
       { title: "Backups you control", text: "Sign in only if you want cloud backups, and restore when you switch phones." },
@@ -49,7 +51,7 @@ export const home: HomeContent = {
     link: "Every update since 2024",
   },
   more: {
-    title: "And everything else",
+    title: "More in the app",
     tiles: [
       {
         id: "plans",

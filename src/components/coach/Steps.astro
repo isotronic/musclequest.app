@@ -3,6 +3,7 @@ import Section from "../Section.astro";
 import SectionHeading from "../SectionHeading.astro";
 import VideoLoop from "../VideoLoop.astro";
 import LoopSteps from "./LoopSteps.astro";
+import ProgressChain from "../ProgressChain.astro";
 import { coachDemo } from "../../data/media";
 import posterEn from "../../assets/media/coach-demo-poster.jpg";
 import posterDe from "../../assets/media/de/coach-demo-poster.jpg";
@@ -40,8 +41,9 @@ const poster = locale === "de" ? posterDe : posterEn;
   <ol class="mt-10 grid gap-7 md:mt-16 md:grid-cols-3 md:gap-8">
     {content.steps.map((s, i) => (
       <li class="border-t-2 border-surface-2 pt-5">
-        <span aria-hidden="true" class="text-sm font-bold text-accent-text">{i + 1}</span>
-        <h3 class="mt-2 text-xl font-bold tracking-tight">{s.title}</h3>
+        <ProgressChain total={content.steps.length} filled={i + 1} size="sm" />
+        <p class="mt-3 text-2xl font-bold tracking-tight tabular-nums text-balance">{s.stat}</p>
+        <h3 class="mt-2 text-lg font-semibold text-muted">{s.title}</h3>
         <p class="mt-3 text-muted text-pretty">{s.text}</p>
       </li>
     ))}
