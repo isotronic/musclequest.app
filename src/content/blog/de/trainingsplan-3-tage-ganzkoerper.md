@@ -1,5 +1,5 @@
 ---
-title: "Trainingsplan 3 Tage Ganzkörper: kostenlos, mit Fortschrittsregel"
+title: "Trainingsplan 3 Tage Ganzkörper: kostenlos und mit System"
 description: "Zwei kostenlose Ganzkörperpläne für drei Tage pro Woche: Übungen, Sätze und Pausen, wie du dich steigerst, wie lange du dabeibleibst und was danach kommt."
 date: 2026-12-09
 draft: true

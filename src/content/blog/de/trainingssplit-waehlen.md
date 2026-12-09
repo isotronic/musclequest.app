@@ -1,5 +1,5 @@
 ---
-title: "Ganzkörper, Ober-/Unterkörper oder Push/Pull/Legs: welcher Split?"
+title: "Ganzkörper, Ober-/Unterkörper oder Push/Pull/Legs?"
 description: "Wie du einen Trainingssplit für die Tage wählst, die du wirklich hast, von zwei Einheiten pro Woche bis sechs, und wann sich der nächste lohnt."
 date: 2026-12-09
 translationOf: picking-a-split
