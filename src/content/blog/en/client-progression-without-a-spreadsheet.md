@@ -89,6 +89,8 @@ The suggestions follow the double progression rule above: more reps while the cl
 
 **Clients can suggest changes, if you let them.** With the Propose plan changes permission on, a client can suggest a change to the plan after a session. You answer with Accept, which updates the plan, or Keep my plan, which leaves it as it is.
 
+**Conversations stay with the training.** Each client has one message thread with you, beside their plan and history. From a session, an exercise row or a plan, **Message about this** starts a message with a link to it, so "your second set looked slow" arrives attached to the set it is about. Clients can do the same from a past workout in the app, and a message written without signal is sent once the phone is back online. An unread message puts the client in **Needs you**.
+
 **Logging is quick, even offline.** Each set on the client's phone is filled in from your target, and one tap logs it. Clients log offline, and the session reaches you once the phone is back online. Plan changes reach their phone the next time they open the app.
 
 The client side is the free MuscleQuest app on Android, with no ads.

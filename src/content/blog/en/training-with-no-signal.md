@@ -7,9 +7,9 @@ draft: true
 
 Plenty of good gyms are underground. Old warehouses, hotel basements, the room under a leisure centre where the squat racks live. They have heavy dumbbells, chalk and no phone signal at all.
 
-That last part used to bother me more than it should have. I would finish a set, open my log, and watch a loading spinner while my rest ran out. Or I would type everything in, the app would quietly fail to save, and the session would be gone by the time I got upstairs.
+For a training log, no signal is a real test. An app that needs the internet can leave you watching a loading spinner while your rest runs out, or fail to save a set without telling you, so the session is missing by the time you get back upstairs.
 
-When I built MuscleQuest, training without signal was one of the first things I tested. Here is what goes wrong in a gym like that, what the app does about it, and a few habits that help whatever you use.
+When I built MuscleQuest, I wanted it to work the same underground as anywhere else. Here is what goes wrong in a gym like that, what the app does about it, and a few habits that help whatever you use.
 
 ## Why some apps struggle underground
 
