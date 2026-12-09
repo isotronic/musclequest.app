@@ -9,7 +9,8 @@ export const AUTHOR_URL = "https://joseph.bouqdib.com";
 const AUTHOR = { "@type": "Person", name: "Joseph Bouqdib", url: AUTHOR_URL };
 
 // `plan-<slug>`: the button on a premade plan page. `free-tracker`: the no-ads landing page (plan 162), every badge on it.
-export type Placement = "hero" | "nav" | "header-phone" | "privacy" | "cta" | "footer" | "404" | "coach" | "free-tracker" | `plan-${string}`;
+// `blog`: the badge at the foot of a blog post.
+export type Placement = "hero" | "nav" | "header-phone" | "privacy" | "cta" | "footer" | "404" | "coach" | "free-tracker" | "blog" | `plan-${string}`;
 
 export function absoluteUrl(path: string): string {
   return new URL(path, SITE_URL).toString();
@@ -97,5 +98,23 @@ export function webPageJsonLd(page: { name: string; description: string; path: s
     url: absoluteUrl(page.path),
     inLanguage: page.inLanguage,
     isPartOf: { "@type": "WebSite", name: "MuscleQuest", url: SITE_URL },
+  };
+}
+
+// A blog post (plan 162): the author is the founder, the publisher the organisation.
+export function articleJsonLd(a: { headline: string; description: string; path: string; inLanguage: string; datePublished: Date; dateModified?: Date | undefined }): object {
+  return {
+    "@context": "https://schema.org",
+    "@type": "Article",
+    headline: a.headline,
+    description: a.description,
+    url: absoluteUrl(a.path),
+    mainEntityOfPage: absoluteUrl(a.path),
+    inLanguage: a.inLanguage,
+    datePublished: a.datePublished.toISOString(),
+    dateModified: (a.dateModified ?? a.datePublished).toISOString(),
+    author: AUTHOR,
+    publisher: { "@type": "Organization", name: "MuscleQuest", url: SITE_URL, logo: absoluteUrl("/icon-512.png") },
+    image: absoluteUrl("/og-image.png"),
   };
 }

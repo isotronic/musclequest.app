@@ -64,3 +64,8 @@ export function plansPath(locale: Locale): string {
 export function planPath(locale: Locale, slug: string): string {
   return `${plansPath(locale)}${slug}/`;
 }
+
+/** The blog index: /blog/ and /de/blog/ (plan 162). */
+export function blogPath(locale: Locale): string {
+  return localePath(locale === "de" ? "de" : "en", "/blog/");
+}

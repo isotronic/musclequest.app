@@ -4,6 +4,7 @@ import tailwindcss from "@tailwindcss/vite";
 import { existsSync, readFileSync, renameSync, rmdirSync } from "node:fs";
 import { fileURLToPath } from "node:url";
 import { lastmodFor } from "./scripts/lib/lastmod.ts";
+import { blogSitemapLinks } from "./scripts/lib/blogFiles.ts";
 
 // Cloudflare Pages serves the nearest 404.html for a missing path, so /de/... misses need dist/de/404.html.
 // Astro writes non-root 404 pages as de/404/index.html; move them into place.
@@ -35,6 +36,14 @@ const PAIRED_SLUGS = [
   ]),
 ];
 
+// Blog posts pair through `translationOf`, not by slug; a post without a translation has no alternates.
+const BLOG_LINKS = blogSitemapLinks(fileURLToPath(new URL("./src/content/blog", import.meta.url)));
+// A blog index with no published post is noindex (BlogIndexPage), so it stays out of the sitemap too.
+const BLOG_INDEX_EMPTY = {
+  "https://musclequest.app/blog/": ![...BLOG_LINKS.keys()].some((u) => u.startsWith("https://musclequest.app/blog/")),
+  "https://musclequest.app/de/blog/": ![...BLOG_LINKS.keys()].some((u) => u.startsWith("https://musclequest.app/de/blog/")),
+};
+
 export default defineConfig({
   site: "https://musclequest.app",
   trailingSlash: "always",
@@ -47,7 +56,7 @@ export default defineConfig({
   integrations: [
     localized404,
     sitemap({
-      filter: (page) => !page.includes("/404"),
+      filter: (page) => !page.includes("/404") && !BLOG_INDEX_EMPTY[page],
       // Adds hreflang links between pages that exist in both languages.
       i18n: { defaultLocale: "en", locales: { en: "en-GB", de: "de" } },
       // The legal notice and the privacy policy have a different slug per language, so the i18n map can't pair them.
@@ -62,6 +71,8 @@ export default defineConfig({
             ];
           }
         }
+        if (item.url in BLOG_INDEX_EMPTY && Object.values(BLOG_INDEX_EMPTY).some(Boolean)) item.links = undefined;
+        if (BLOG_LINKS.has(item.url)) item.links = BLOG_LINKS.get(item.url).length ? BLOG_LINKS.get(item.url) : undefined;
         const en = item.links?.find((l) => l.lang === "en-GB");
         if (en) item.links = [...item.links.filter((l) => l.lang !== "x-default"), { url: en.url, lang: "x-default" }];
         const lastmod = lastmodFor(item.url);

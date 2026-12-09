@@ -71,6 +71,7 @@
   "proof.quotes": "What people say",
   "footer.plans": "Free workout plans",
   "footer.freeTracker": "Free workout tracker",
+  "footer.blog": "Blog",
   "plans.title": "Free workout plans",
   "plans.intro": "{n} premade plans for 2 to 6 days a week, from bodyweight at home to a six-day split. They come with MuscleQuest: open one in the app, set it as your active plan, or change a copy to suit you.",
   "plans.metaTitle": "Free workout plans for the gym and home | MuscleQuest",
@@ -127,5 +128,12 @@
   "plans.metaTitle.nameOnly": "{name} | MuscleQuest",
   "coach.germanBanner": "This page is also in German.",
   "coach.germanBannerLink": "Read in German",
-  "coach.germanBannerClose": "Close"
+  "coach.germanBannerClose": "Close",
+  "blog.title": "Blog",
+  "blog.intro": "Training questions answered, from the lifter who builds MuscleQuest.",
+  "blog.metaTitle": "Blog: training questions answered | MuscleQuest",
+  "blog.metaDescription": "Articles on progression, training splits and getting stronger, from the lifter who builds the free MuscleQuest workout tracker.",
+  "blog.empty": "No articles in English yet.",
+  "blog.otherLanguage": "Read the German articles",
+  "blog.updated": "Updated"
 }

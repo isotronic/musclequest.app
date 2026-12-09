@@ -1,0 +1,53 @@
+---
+import { render } from "astro:content";
+import BaseLayout from "../layouts/BaseLayout.astro";
+import Prose from "../components/Prose.astro";
+import PlayBadge from "../components/PlayBadge.astro";
+import { allPosts } from "../lib/blogPosts";
+import { alternateFor, postLocale, postPath, type Post } from "../lib/blog";
+import { blogPath, htmlLang, localePath, t } from "../i18n/ui";
+import { articleJsonLd, breadcrumbJsonLd } from "../lib/seo";
+// One blog post in the site's prose style, with its date, and the Play badge at its foot. The other language's
+// version is linked (hreflang and the language switch) only when a published translation exists.
+interface Props { post: Post & { body?: string } }
+const { post } = Astro.props;
+const locale = postLocale(post);
+const path = postPath(post);
+const alternate = alternateFor(post, await allPosts());
+// The post's own path always comes from pagePaths: a German post's path already carries /de/.
+const pagePaths = { [locale]: path, ...(alternate ? { [postLocale(alternate)]: postPath(alternate) } : {}) };
+const { Content } = await render(post as Parameters<typeof render>[0]);
+const date = (d: Date) => new Intl.DateTimeFormat(htmlLang(locale), { dateStyle: "long", timeZone: "UTC" }).format(d);
+---
+<BaseLayout locale={locale} title={`${post.data.title} | MuscleQuest`} description={post.data.description}
+  path={path} translated={Boolean(alternate)} pagePaths={pagePaths}
+  noindex={post.data.draft}
+  jsonLd={[
+    articleJsonLd({ headline: post.data.title, description: post.data.description, path, inLanguage: htmlLang(locale), datePublished: post.data.date, dateModified: post.data.updated }),
+    breadcrumbJsonLd([
+      { name: t(locale, "breadcrumb.home"), path: localePath(locale, "/") },
+      { name: t(locale, "blog.title"), path: blogPath(locale) },
+      { name: post.data.title, path },
+    ]),
+  ]}>
+  <Prose>
+    <nav aria-label={t(locale, "breadcrumb.label")} class="mb-6 text-sm text-muted">
+      <a href={blogPath(locale)} class="hover:text-accent-text">{t(locale, "blog.title")}</a>
+    </nav>
+    <h1>{post.data.title}</h1>
+    <p class="text-sm text-muted">
+      <time datetime={post.data.date.toISOString().slice(0, 10)}>{date(post.data.date)}</time>{" · "}
+      {post.data.updated && <>{t(locale, "blog.updated")} <time datetime={post.data.updated.toISOString().slice(0, 10)}>{date(post.data.updated)}</time>{" · "}</>}
+      Joseph Bouqdib
+    </p>
+    <div class="blog-body"><Content /></div>
+    <div class="mt-10"><PlayBadge placement="blog" locale={locale} /></div>
+  </Prose>
+</BaseLayout>
+
+<style is:global>
+  @reference "../styles/global.css";
+  /* Markdown tables have no .table-wrap, so they size to the column (Prose gives legal tables a scrolling minimum). */
+  .prose-mq .blog-body table { @apply mt-6 min-w-0; }
+  .prose-mq .blog-body ol { @apply mt-4 list-decimal space-y-2 pl-6 leading-relaxed text-text/90 marker:text-accent-text; }
+</style>
