@@ -6,7 +6,7 @@ import { getHome } from "../content/home";
 import { t, type SiteLocale } from "../i18n/ui";
 
 // The share image and its alt for a page, in the page's language (plan 161, SEO-03). The images
-// are rendered by `scripts/og/render.mjs` into public/ and committed; a file that is not there
+// are rendered by `scripts/og/render.ts` into public/ and committed; a file that is not there
 // (a plan added to plans.json and not rendered yet) falls back to the language's home image, so a
 // page never points at a missing image.
 export type OgPage = "home" | "coach" | { plan: string };

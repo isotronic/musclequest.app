@@ -42,8 +42,8 @@ const poster = locale === "de" ? posterDe : posterEn;
     {content.steps.map((s, i) => (
       <li class="border-t-2 border-surface-2 pt-5">
         <ProgressChain total={content.steps.length} filled={i + 1} size="sm" />
-        <p class="mt-3 text-2xl font-bold tracking-tight tabular-nums text-balance">{s.stat}</p>
-        <h3 class="mt-2 text-lg font-semibold text-muted">{s.title}</h3>
+        <h3 class="mt-3 text-lg font-semibold text-muted">{s.title}</h3>
+        <p class="mt-1 text-2xl font-bold tracking-tight tabular-nums text-balance">{s.stat}</p>
         <p class="mt-3 text-muted text-pretty">{s.text}</p>
       </li>
     ))}
