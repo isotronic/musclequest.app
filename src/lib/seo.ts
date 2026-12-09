@@ -8,8 +8,8 @@ export const AUTHOR_URL = "https://joseph.bouqdib.com";
 
 const AUTHOR = { "@type": "Person", name: "Joseph Bouqdib", url: AUTHOR_URL };
 
-// `plan-<slug>`: the button on a premade plan page.
-export type Placement = "hero" | "nav" | "header-phone" | "privacy" | "cta" | "footer" | "404" | "coach" | `plan-${string}`;
+// `plan-<slug>`: the button on a premade plan page. `free-tracker`: the no-ads landing page (plan 162), every badge on it.
+export type Placement = "hero" | "nav" | "header-phone" | "privacy" | "cta" | "footer" | "404" | "coach" | "free-tracker" | `plan-${string}`;
 
 export function absoluteUrl(path: string): string {
   return new URL(path, SITE_URL).toString();

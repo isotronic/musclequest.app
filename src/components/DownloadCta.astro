@@ -6,9 +6,10 @@ import recapEn from "../assets/media/recap-share.webp";
 import recapDe from "../assets/media/de/recap-share.webp";
 import type { HomeContent } from "../content/home/types";
 import type { Locale } from "../i18n/ui";
+import type { Placement } from "../lib/seo";
 // The closing card: the PR moment (the weekly recap share image, UI-H4) beside the last Play badge.
 // The app icon has a gold ring so it doesn't sink into the card (UI-H5).
-const { content, locale } = Astro.props as { content: HomeContent["download"]; locale: Locale };
+const { content, locale, placement = "cta" } = Astro.props as { content: HomeContent["download"]; locale: Locale; placement?: Placement };
 const recap = locale === "de" ? recapDe : recapEn;
 ---
 <section id="download" class="px-4 pb-14 sm:px-6 md:pb-28">
@@ -19,7 +20,7 @@ const recap = locale === "de" ? recapDe : recapEn;
         class="mx-auto size-16 rounded-2xl ring-2 ring-accent ring-offset-4 ring-offset-surface md:mx-0" />
       <h2 class="mt-6 md:mt-8 text-3xl font-bold tracking-tight text-balance md:text-5xl">{content.title}</h2>
       <p class="mt-4 max-w-md text-lg text-muted text-pretty max-md:mx-auto">{content.text}</p>
-      <div class="mt-8 flex justify-center md:justify-start"><PlayBadge placement="cta" locale={locale} /></div>
+      <div class="mt-8 flex justify-center md:justify-start"><PlayBadge placement={placement} locale={locale} /></div>
     </div>
     <Image src={recap} alt={content.imageAlt} widths={[260, 400, 520, 800]} sizes="(min-width: 768px) 360px, 260px"
       class="mx-auto h-auto w-48 drop-shadow-2xl sm:w-64 md:w-90 md:rotate-2" />

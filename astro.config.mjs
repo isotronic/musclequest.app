@@ -26,6 +26,7 @@ const PAIRED_SLUGS = [
   ["https://musclequest.app/imprint/", "https://musclequest.app/de/impressum/"],
   ["https://musclequest.app/privacy-policy/", "https://musclequest.app/de/datenschutz/"],
   ["https://musclequest.app/terms/", "https://musclequest.app/de/nutzungsbedingungen/"],
+  ["https://musclequest.app/free-workout-tracker/", "https://musclequest.app/de/kostenloser-trainingstracker/"],
   // The premade plan pages: /plans/ and /plans/<slug>/ against /de/plaene/ and /de/plaene/<slug>/ (src/content/plans.json).
   ["https://musclequest.app/plans/", "https://musclequest.app/de/plaene/"],
   ...JSON.parse(readFileSync(new URL("./src/content/plans.json", import.meta.url), "utf8")).plans.map((p) => [
