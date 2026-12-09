@@ -57,7 +57,7 @@ export const coach: CoachContent = {
     ],
     phones: [
       { screenshot: "workout", caption: "Logging they'll actually do", screenshotAlt: "A set in the MuscleQuest app: 102.5 kg and 8 reps filled in, the rest timer counting down and Complete set at the foot" },
-      { screenshot: "phoneSharing", caption: "Consent built in", screenshotAlt: "The Sharing with your trainer screen in the MuscleQuest app: what is shared, since when, pause sharing, sync, the data deletion request and disconnect" },
+      { screenshot: "phoneSharing", caption: "Consent built in", screenshotAlt: "The Sharing with your trainer screen in the MuscleQuest app: what is shared, that deleting the MuscleQuest account erases the training records trainers hold within 30 days, since when, the data deletion request and disconnect" },
       { screenshot: "stats", caption: "Their data stays theirs", screenshotAlt: "Stats screen in the MuscleQuest app with weekly insights, totals for workouts, volume and time, recent workouts and PRs" },
     ],
   },
@@ -88,7 +88,7 @@ export const coach: CoachContent = {
         text: "The app proposes weight, rep or set increases from how the sets went, using your increments. You pick the mode per plan: manual, suggest, or approve each one before the client sees it.",
         bullets: ["Suggestions queued for your review", "Edit a suggestion before it goes out", "Override a week without rebuilding the block"],
         shot: "suggestion",
-        shotAlt: "A progression suggestion for a dumbbell lateral raise: increase the load to 15 kg (+1 kg), based on the session on 4 Dec, with Approve, Edit and Reject",
+        shotAlt: "A progression suggestion for a dumbbell lateral raise: increase the load to 16 kg (+1 kg), based on the session on 27 Nov, with Approve, Edit and Reject",
         callouts: ["The suggested load", "Why: the last session", "Approve, edit or reject"],
       },
     ],

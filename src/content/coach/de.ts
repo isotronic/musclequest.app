@@ -59,7 +59,7 @@ export const coach: CoachContent = {
     ],
     phones: [
       { screenshot: "workout", caption: "Loggen, das sie wirklich machen", screenshotAlt: "Ein Satz in der MuscleQuest-App: 102,5 kg und 8 Wiederholungen vorausgefüllt, der Pausentimer läuft, unten Satz abschließen" },
-      { screenshot: "phoneSharing", caption: "Einwilligung eingebaut", screenshotAlt: "Der Bildschirm Teilen mit Ihrem Trainer in der MuscleQuest-App: was geteilt wird, seit wann, Teilen pausieren, Synchronisieren, die Anfrage zur Datenlöschung und Trennen" },
+      { screenshot: "phoneSharing", caption: "Einwilligung eingebaut", screenshotAlt: "Der Bildschirm Teilen mit Ihrem Trainer in der MuscleQuest-App: was geteilt wird, dass beim Löschen des MuscleQuest-Kontos die Trainingsdaten bei den Trainern innerhalb von 30 Tagen gelöscht werden, seit wann, die Anfrage zur Datenlöschung und Trennen" },
       { screenshot: "stats", caption: "Ihre Klienten behalten ihre Daten", screenshotAlt: "Statistiken in der MuscleQuest-App mit Wochenauswertung, Summen für Trainings, Volumen und Zeit, letzten Trainings und Bestleistungen" },
     ],
   },
@@ -90,7 +90,7 @@ export const coach: CoachContent = {
         text: "Die App schlägt anhand der Sätze mehr Gewicht, mehr Wiederholungen oder mehr Sätze vor, mit Ihren Gewichtsschritten. Sie wählen den Modus pro Plan: manuell, vorschlagen oder jeden Vorschlag freigeben, bevor der Klient ihn sieht.",
         bullets: ["Vorschläge warten auf Ihre Prüfung", "Einen Vorschlag bearbeiten, bevor er beim Klienten ankommt", "Eine Woche anpassen, ohne den Block neu zu bauen"],
         shot: "suggestion",
-        shotAlt: "Ein Progressionsvorschlag für Seitheben mit Kurzhanteln: das Gewicht auf 15 kg erhöhen (+1 kg), auf Grundlage der Einheit vom 4. Dezember, mit Approve, Edit und Reject. Die Coach-App ist auf Englisch.",
+        shotAlt: "Ein Progressionsvorschlag für Seitheben mit Kurzhanteln: das Gewicht auf 16 kg erhöhen (+1 kg), auf Grundlage der Einheit vom 27. November, mit Approve, Edit und Reject. Die Coach-App ist auf Englisch.",
         callouts: ["Das vorgeschlagene Gewicht", "Warum: die letzte Einheit", "Genehmigen, bearbeiten oder ablehnen"],
       },
     ],
