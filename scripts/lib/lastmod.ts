@@ -2,7 +2,8 @@
 // Only content and the page's own view count, so a change to the shared layout does not mark every page as new.
 import { execFileSync } from "node:child_process";
 
-type Route = { pattern: RegExp; sources: string[] };
+// `sources` may read the URL's match: a blog post is dated by its own Markdown file.
+type Route = { pattern: RegExp; sources: string[] | ((m: RegExpExecArray) => string[]) };
 
 const PLAN_COPY = ["src/content/plans.json", "src/content/plans"];
 
@@ -20,6 +21,11 @@ const ROUTES: Route[] = [
   },
   { pattern: /^\/(terms|de\/nutzungsbedingungen)\/$/, sources: ["src/views/TermsPage.astro", "src/content/terms"] },
   { pattern: /^\/(free-workout-tracker|de\/kostenloser-trainingstracker)\/$/, sources: ["src/views/FreeTrackerPage.astro", "src/content/freeTracker", "src/content/home"] },
+  { pattern: /^\/(de\/)?blog\/$/, sources: ["src/views/BlogIndexPage.astro", "src/content/blog"] },
+  {
+    pattern: /^\/(de\/)?blog\/([a-z0-9-]+)\/$/,
+    sources: (m) => ["src/views/BlogPostPage.astro", `src/content/blog/${m[1] ? "de" : "en"}/${m[2]}.md`],
+  },
   { pattern: /^\/(plans|de\/plaene)\/$/, sources: ["src/views/PlansIndexPage.astro", ...PLAN_COPY] },
   { pattern: /^\/(plans|de\/plaene)\/[a-z0-9-]+\/$/, sources: ["src/views/PlanPage.astro", ...PLAN_COPY] },
 ];
@@ -27,7 +33,11 @@ const ROUTES: Route[] = [
 /** The repository paths a page is built from, or undefined for a URL this map does not know. */
 export function sourcesFor(url: string): string[] | undefined {
   const { pathname } = new URL(url);
-  return ROUTES.find((r) => r.pattern.test(pathname))?.sources;
+  for (const r of ROUTES) {
+    const m = r.pattern.exec(pathname);
+    if (m) return typeof r.sources === "function" ? r.sources(m) : r.sources;
+  }
+  return undefined;
 }
 
 let shallow: boolean | undefined;

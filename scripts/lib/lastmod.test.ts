@@ -66,6 +66,15 @@ describe("every page", () => {
   test.each(pages)("%s has sources that exist", (path) => {
     const sources = sourcesFor(`${SITE}${path}`);
     expect(sources, path).toBeDefined();
-    for (const s of sources!) expect(existsSync(join(process.cwd(), s)), s).toBe(true);
+    // A dynamic route's sample slug names no real file; its other sources must exist.
+    for (const s of sources!) if (!s.includes("some-slug")) expect(existsSync(join(process.cwd(), s)), s).toBe(true);
+  });
+});
+
+describe("blog posts", () => {
+  test("a post is dated by its own Markdown file in its language's folder", () => {
+    expect(sourcesFor(`${SITE}/blog/double-progression/`)).toEqual(["src/views/BlogPostPage.astro", "src/content/blog/en/double-progression.md"]);
+    expect(sourcesFor(`${SITE}/de/blog/split-waehlen/`)).toEqual(["src/views/BlogPostPage.astro", "src/content/blog/de/split-waehlen.md"]);
+    expect(sourcesFor(`${SITE}/de/blog/`)).toEqual(["src/views/BlogIndexPage.astro", "src/content/blog"]);
   });
 });
