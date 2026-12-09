@@ -1,0 +1,40 @@
+---
+import BaseLayout from "../layouts/BaseLayout.astro";
+import SectionHeading from "../components/SectionHeading.astro";
+import { indexPosts } from "../lib/blogPosts";
+import { postPath } from "../lib/blog";
+import { blogPath, htmlLang, localePath, t, type SiteLocale } from "../i18n/ui";
+import { breadcrumbJsonLd } from "../lib/seo";
+// The blog index of one language, newest first. A language with no published post yet says so, links the other
+// language's blog, and is kept out of search (noindex) until it has one. The two indexes name each other (hreflang)
+// only when both have posts.
+interface Props { locale: SiteLocale }
+const { locale } = Astro.props;
+const posts = await indexPosts(locale);
+const other: SiteLocale = locale === "de" ? "en" : "de";
+const otherPosts = await indexPosts(other);
+const date = (d: Date) => new Intl.DateTimeFormat(htmlLang(locale), { dateStyle: "long", timeZone: "UTC" }).format(d);
+---
+<BaseLayout locale={locale} title={t(locale, "blog.metaTitle")} description={t(locale, "blog.metaDescription")} path="/blog/"
+  noindex={posts.length === 0} translated={posts.length > 0 && otherPosts.length > 0}
+  jsonLd={[breadcrumbJsonLd([{ name: t(locale, "breadcrumb.home"), path: localePath(locale, "/") }, { name: t(locale, "blog.title"), path: blogPath(locale) }])]}>
+  <div class="mx-auto max-w-3xl px-4 py-14 sm:px-6 md:py-20">
+    <SectionHeading as="h1" align="left" title={t(locale, "blog.title")} intro={t(locale, "blog.intro")} />
+    {posts.length === 0 ? (
+      <p class="text-muted text-pretty">
+        {t(locale, "blog.empty")}
+        {otherPosts.length > 0 && <> <a href={blogPath(other)} hreflang={htmlLang(other)} class="font-medium text-accent-text underline underline-offset-4 hover:no-underline">{t(locale, "blog.otherLanguage")}</a></>}
+      </p>
+    ) : (
+      <ol class="divide-y divide-surface-2 border-y border-surface-2">
+        {posts.map((p) => (
+          <li class="py-6">
+            <h2 class="text-xl font-bold tracking-tight text-balance"><a href={postPath(p)} class="hover:text-accent-text">{p.data.title}</a>{p.data.draft && <span class="ml-2 text-sm font-normal text-muted">(draft)</span>}</h2>
+            <p class="mt-1 text-sm text-muted"><time datetime={p.data.date.toISOString().slice(0, 10)}>{date(p.data.date)}</time></p>
+            <p class="mt-2 text-muted text-pretty">{p.data.description}</p>
+          </li>
+        ))}
+      </ol>
+    )}
+  </div>
+</BaseLayout>

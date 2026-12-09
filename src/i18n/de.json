@@ -71,6 +71,7 @@
   "proof.quotes": "Das sagen Nutzer",
   "footer.plans": "Kostenlose Trainingspläne",
   "footer.freeTracker": "Kostenloser Trainingstracker",
+  "footer.blog": "Blog",
   "plans.title": "Kostenlose Trainingspläne",
   "plans.intro": "{n} vorgefertigte Pläne für 2 bis 6 Tage pro Woche, vom Körpergewichtstraining zu Hause bis zum 6-Tage-Split. Sie sind in MuscleQuest enthalten: Öffne einen in der App, lege ihn als aktiven Plan fest oder passe eine Kopie an dich an.",
   "plans.metaTitle": "Kostenlose Trainingspläne für Studio und Zuhause",
@@ -127,5 +128,12 @@
   "plans.metaTitle.nameOnly": "{name} | MuscleQuest",
   "coach.germanBanner": "Diese Seite gibt es auch auf Deutsch.",
   "coach.germanBannerLink": "Auf Deutsch lesen",
-  "coach.germanBannerClose": "Schließen"
+  "coach.germanBannerClose": "Schließen",
+  "blog.title": "Blog",
+  "blog.intro": "Antworten auf Trainingsfragen, vom Sportler, der MuscleQuest baut.",
+  "blog.metaTitle": "Blog: Antworten auf Trainingsfragen | MuscleQuest",
+  "blog.metaDescription": "Artikel über Progression, Trainings-Splits und Kraftaufbau, vom Sportler, der den kostenlosen Trainingstracker MuscleQuest baut.",
+  "blog.empty": "Noch keine Artikel auf Deutsch.",
+  "blog.otherLanguage": "Zu den englischen Artikeln",
+  "blog.updated": "Aktualisiert"
 }

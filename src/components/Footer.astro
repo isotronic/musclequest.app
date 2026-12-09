@@ -1,13 +1,16 @@
 ---
-import { LOCALE_NAMES, SITE_LOCALES, htmlLang, imprintPath, localePath, plansPath, privacyPath, termsPath, t, type Locale } from "../i18n/ui";
+import { LOCALE_NAMES, SITE_LOCALES, blogPath, htmlLang, imprintPath, localePath, plansPath, privacyPath, termsPath, t, type Locale } from "../i18n/ui";
 import { AUTHOR_URL, INSTAGRAM_URL, SUPPORT_EMAIL, playUrl } from "../lib/seo";
 import { config as coachConfig } from "../content/coach/config";
 import { FREE_TRACKER_PATHS } from "../content/freeTracker";
+import { indexPosts } from "../lib/blogPosts";
 interface Props { locale: Locale; path: string; translated: boolean; variant?: "app" | "coach"; pagePaths?: Partial<Record<Locale, string>>; anchor?: boolean }
 const { locale, path, translated, variant = "app", pagePaths, anchor = true } = Astro.props;
 // An English-only page switches to the other language's home page.
 const languages = SITE_LOCALES.map((l) => ({ locale: l, name: LOCALE_NAMES[l], href: translated ? (pagePaths?.[l] ?? localePath(l, path)) : localePath(l, "/") }));
 const year = new Date().getFullYear();
+// The blog link shows once this language has a published post (drafts count in dev only).
+const hasBlog = (locale === "en" || locale === "de") && (await indexPosts(locale)).length > 0;
 const cols = [
   { title: t(locale, "footer.product"), links: variant === "coach"
       ? [
@@ -21,6 +24,7 @@ const cols = [
           { href: localePath(locale, "/#features"), label: t(locale, "nav.features") },
           { href: plansPath(locale), label: t(locale, "footer.plans") },
           { href: FREE_TRACKER_PATHS[locale as keyof typeof FREE_TRACKER_PATHS] ?? FREE_TRACKER_PATHS.en, label: t(locale, "footer.freeTracker") },
+          ...(hasBlog ? [{ href: blogPath(locale), label: t(locale, "footer.blog") }] : []),
           { href: localePath(locale, "/help/"), label: t(locale, "nav.help") },
           { href: localePath(locale, "/changelog/"), label: t(locale, "nav.changelog") },
           { href: playUrl("footer"), label: "Google Play" },

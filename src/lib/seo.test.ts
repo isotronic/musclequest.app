@@ -1,5 +1,5 @@
 import { expect, test } from "vitest";
-import { absoluteUrl, breadcrumbJsonLd, faqJsonLd, mobileAppJsonLd, playUrl, softwareApplicationJsonLd } from "./seo";
+import { absoluteUrl, articleJsonLd, breadcrumbJsonLd, faqJsonLd, mobileAppJsonLd, playUrl, softwareApplicationJsonLd } from "./seo";
 
 test("absoluteUrl", () => {
   expect(absoluteUrl("/")).toBe("https://musclequest.app/");
@@ -64,6 +64,15 @@ test("mobileAppJsonLd prices in GBP", () => {
 
 test("playUrl tags the free tracker landing page (plan 162)", () => {
   expect(new URL(playUrl("free-tracker")).searchParams.get("utm_campaign")).toBe("free-tracker");
+});
+
+test("articleJsonLd names the author, both dates and the URL (plan 162)", () => {
+  const ld = articleJsonLd({ headline: "H", description: "D", path: "/blog/x/", inLanguage: "en-GB", datePublished: new Date("2026-12-09T00:00:00Z") }) as Record<string, any>;
+  expect(ld["@type"]).toBe("Article");
+  expect(ld.author.name).toBe("Joseph Bouqdib");
+  expect(ld.datePublished).toBe("2026-12-09T00:00:00.000Z");
+  expect(ld.dateModified).toBe(ld.datePublished);
+  expect(ld.url).toBe("https://musclequest.app/blog/x/");
 });
 
 test("playUrl tags the phone header pill and the privacy band (plan 159)", () => {
