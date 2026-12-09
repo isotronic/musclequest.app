@@ -1,7 +1,20 @@
 import { describe, expect, test } from "vitest";
 import { intros as introsDe } from "../content/plans/intro.de";
 import { intros as introsEn } from "../content/plans/intro.en";
-import { allPlans, equipmentLabel, formatRest, introFor, parsePlans, planMetaDescription, planMetaTitle, setsTimesReps } from "./plans";
+import {
+  allPlans,
+  equipmentLabel,
+  formatRest,
+  guideFor,
+  introFor,
+  parsePlans,
+  planMetaDescription,
+  planMetaTitle,
+  setsTimesReps,
+  usesBarbell,
+} from "./plans";
+import { guides as guidesEn } from "../content/plans/guide.en";
+import { guides as guidesDe } from "../content/plans/guide.de";
 import { SITE_LOCALES, planPath, plansPath } from "../i18n/ui";
 import { home as homeEn } from "../content/home/en";
 import { home as homeDe } from "../content/home/de";
@@ -29,7 +42,10 @@ describe("plans.json", () => {
   test("rejects a duplicate slug and a bad rep string", () => {
     const one = { ...plans[0]! };
     expect(() => parsePlans({ plans: [one, one] })).toThrow(/Duplicate/);
-    const bad = { ...one, workouts: [{ name: one.workouts[0]!.name, exercises: [{ ...one.workouts[0]!.exercises[0]!, reps: "8-10" }] }] };
+    const bad = {
+      ...one,
+      workouts: [{ name: one.workouts[0]!.name, exercises: [{ ...one.workouts[0]!.exercises[0]!, reps: "8-10" }] }],
+    };
     expect(() => parsePlans({ plans: [bad] })).toThrow();
   });
 });
@@ -53,6 +69,67 @@ describe("intros", () => {
   });
 });
 
+describe("guides", () => {
+  const slugs = plans.map((p) => p.slug).sort();
+  test("every synced plan has a guide in English and German, and no guide is left over", () => {
+    expect(Object.keys(guidesEn).sort()).toEqual(slugs);
+    expect(Object.keys(guidesDe).sort()).toEqual(slugs);
+  });
+  test.each(plans.map((p) => [p.slug, p] as const))(
+    "%s: swaps only when the plan uses a barbell, in both languages",
+    (_slug, plan) => {
+      for (const locale of SITE_LOCALES) {
+        const guide = guideFor(locale, plan.slug);
+        if (usesBarbell(plan)) expect(guide.swaps?.length).toBeGreaterThan(0);
+        else expect(guide.swaps).toBeUndefined();
+      }
+      expect(guidesDe[plan.slug]!.swaps?.length).toBe(guidesEn[plan.slug]!.swaps?.length);
+    }
+  );
+  test("the bodyweight and dumbbell plans use no barbell", () => {
+    for (const slug of ["bodyweight-basics-3-days", "bodyweight-3-days", "dumbbell-only-4-days"]) {
+      expect(usesBarbell(plans.find((p) => p.slug === slug)!), slug).toBe(false);
+    }
+    expect(usesBarbell(plans.find((p) => p.slug === "classic-5x5")!)).toBe(true);
+  });
+  test("next names another plan, the same in both languages", () => {
+    for (const slug of slugs) {
+      const next = guidesEn[slug]!.next;
+      expect(guidesDe[slug]!.next, slug).toBe(next);
+      if (next !== undefined) {
+        expect(slugs, slug).toContain(next);
+        expect(next, slug).not.toBe(slug);
+      }
+    }
+  });
+  test("no em dash, and the German guides name no exercise in English", () => {
+    for (const [locale, guides] of [
+      ["en", guidesEn],
+      ["de", guidesDe],
+    ] as const) {
+      for (const [slug, g] of Object.entries(guides)) {
+        for (const text of [g.progress, g.duration, ...(g.swaps ?? [])]) {
+          expect(text, slug).not.toContain("—");
+          if (locale === "de") expect(text, slug).not.toMatch(/Barbell|Dumbbell|Cable|Lever|Sled|Push-up|Pull-up/);
+        }
+      }
+    }
+  });
+  test("the progress line keeps the plan's own rep ranges", () => {
+    for (const plan of plans) {
+      const g = guidesEn[plan.slug]!;
+      const ranges = new Set(plan.workouts.flatMap((w) => w.exercises.map((e) => e.reps.split("–")[0]!)));
+      expect(
+        [...ranges].some((low) => g.progress.includes(low)),
+        plan.slug
+      ).toBe(true);
+    }
+  });
+  test("a missing guide fails loudly", () => {
+    expect(() => guideFor("de", "nope")).toThrow(/guide\.de\.ts/);
+  });
+});
+
 describe("formatting", () => {
   test("sets and reps", () => {
     expect(setsTimesReps({ workingSets: 3, reps: "8–10" })).toBe("3 × 8–10");
@@ -73,16 +150,19 @@ describe("formatting", () => {
 });
 
 describe("meta", () => {
-  test.each(SITE_LOCALES.flatMap((l) => plans.map((p) => [l, p.slug] as const)))("%s %s: title at most 60, description 70 to 160", (locale, slug) => {
-    const plan = plans.find((p) => p.slug === slug)!;
-    const title = planMetaTitle(plan, locale);
-    const description = planMetaDescription(plan, locale);
-    expect(title.length).toBeLessThanOrEqual(60);
-    expect(title).toContain("MuscleQuest");
-    expect(description.length).toBeGreaterThanOrEqual(70);
-    expect(description.length).toBeLessThanOrEqual(160);
-    expect(`${title}${description}`).not.toContain("—");
-  });
+  test.each(SITE_LOCALES.flatMap((l) => plans.map((p) => [l, p.slug] as const)))(
+    "%s %s: title at most 60, description 70 to 160",
+    (locale, slug) => {
+      const plan = plans.find((p) => p.slug === slug)!;
+      const title = planMetaTitle(plan, locale);
+      const description = planMetaDescription(plan, locale);
+      expect(title.length).toBeLessThanOrEqual(60);
+      expect(title).toContain("MuscleQuest");
+      expect(description.length).toBeGreaterThanOrEqual(70);
+      expect(description.length).toBeLessThanOrEqual(160);
+      expect(`${title}${description}`).not.toContain("—");
+    }
+  );
   test("paths", () => {
     expect(planPath("en", "classic-5x5")).toBe("/plans/classic-5x5/");
     expect(planPath("de", "classic-5x5")).toBe("/de/plaene/classic-5x5/");
