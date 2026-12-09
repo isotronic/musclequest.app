@@ -1,0 +1,45 @@
+---
+// One tile of a BentoGrid: a heading and text, never an image of text.
+// `size`: "small" (1 cell), "wide" (2 columns), "tall" (2 rows from lg), "large" (2 by 2 from lg).
+// `tone`: "bg" (the page canvas), "surface" (the default), "warm" (the umber band colour, for the
+// one tile that should stand out).
+// Slots: default (the text under the heading), "media" (an optional screenshot or picture,
+// placed under the text and allowed to bleed off the tile's bottom edge).
+// `href` makes the heading a link whose hit area covers the whole tile; `linkLabel` names that link
+// when the tile shows a visible call to action beside the title.
+interface Props {
+  title: string;
+  size?: "small" | "wide" | "tall" | "large";
+  tone?: "bg" | "surface" | "warm";
+  headingLevel?: 2 | 3 | 4;
+  href?: string;
+  linkLabel?: string;
+  id?: string;
+  class?: string;
+}
+const { title, size = "small", tone = "surface", headingLevel = 3, href, linkLabel, id, class: cls = "" } = Astro.props;
+const Heading = `h${headingLevel}` as "h2" | "h3" | "h4";
+const span = {
+  small: "",
+  wide: "sm:col-span-2",
+  tall: "lg:row-span-2",
+  large: "lg:col-span-2 lg:row-span-2",
+}[size];
+const big = size === "large" || size === "wide";
+const hasMedia = Astro.slots.has("media");
+---
+<li id={id} data-band={tone === "warm" ? "warm" : undefined}
+  class:list={[
+    "relative flex min-w-0 flex-col overflow-hidden rounded-3xl border p-6 text-text hyphens-auto [overflow-wrap:anywhere] sm:p-8",
+    tone === "surface" && "border-surface-2/70 bg-surface",
+    tone === "bg" && "border-surface-2/70 bg-bg",
+    tone === "warm" && "border-transparent bg-bg",
+    span,
+    cls,
+  ]}>
+  <Heading class:list={["font-bold tracking-tight text-balance", big ? "text-2xl md:text-3xl" : "text-lg"]}>
+    {href ? <a href={href} aria-label={linkLabel} class="after:absolute after:inset-0 after:rounded-3xl hover:text-accent-text">{title}</a> : title}
+  </Heading>
+  <div class:list={["mt-2 max-w-prose text-pretty text-muted", big ? "text-base md:text-lg" : "text-sm"]}><slot /></div>
+  {hasMedia && <div class="-mb-6 mt-6 flex flex-1 items-end justify-center sm:-mb-8"><slot name="media" /></div>}
+</li>

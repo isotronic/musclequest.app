@@ -4,10 +4,10 @@ import type { CoachContent } from "../../content/coach/types";
 interface Props { content: CoachContent["closing"] }
 const { content } = Astro.props;
 ---
-<Section tone="surface">
-  <div class="reveal mx-auto max-w-2xl text-center">
-    <h2 class="text-3xl font-bold tracking-tight text-balance md:text-4xl">{content.title}</h2>
-    <p class="mt-4 text-lg text-muted text-pretty">{content.text}</p>
-    <a href="#request" class="mt-8 inline-block rounded-full bg-accent px-6 py-3 font-semibold text-bg hover:bg-accent-hover">{content.button}</a>
+<Section rhythm class="pt-0!">
+  <div class="reveal rounded-3xl border border-surface-2 bg-surface px-6 py-12 text-center sm:px-10 md:p-16">
+    <h2 class="mx-auto max-w-2xl text-3xl font-bold tracking-tight text-balance md:text-4xl">{content.title}</h2>
+    <p class="mx-auto mt-4 max-w-2xl text-lg text-muted text-pretty">{content.text}</p>
+    <a href="#request" class="mt-8 inline-block rounded-full bg-accent px-6 py-3 font-semibold text-on-accent hover:bg-accent-hover">{content.button}</a>
   </div>
 </Section>

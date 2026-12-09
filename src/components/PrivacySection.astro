@@ -1,18 +1,23 @@
 ---
-import Section from "./Section.astro";
-import SectionHeading from "./SectionHeading.astro";
+import Band from "./Band.astro";
+import PlayBadge from "./PlayBadge.astro";
+import type { Locale } from "../i18n/ui";
 import type { HomeContent } from "../content/home/types";
-const { content } = Astro.props as { content: HomeContent["privacy"] };
+// The home page's third big feature, said big on the warm band: the privacy promise (CPY-H3), and
+// an install badge at its foot for a phone visitor convinced by it (MKT-09).
+const { content, locale } = Astro.props as { content: HomeContent["privacy"]; locale: Locale };
 ---
-<Section id="privacy">
+<Band tone="warm" id="privacy" labelledby="privacy-title">
   <span id="benefits"></span><!-- legacy anchor from the old site -->
-  <SectionHeading title={content.title} intro={content.intro} />
-  <ul class="grid gap-x-10 gap-y-8 sm:grid-cols-2 lg:grid-cols-3">
+  <h2 id="privacy-title" class="text-lg font-semibold text-accent-text">{content.title}</h2>
+  <p class="mt-4 max-w-4xl text-2xl sm:text-3xl font-bold tracking-tight text-balance md:text-5xl md:leading-[1.08]">{content.statement}</p>
+  <ul class="mt-10 grid grid-cols-2 gap-x-5 gap-y-6 sm:gap-x-10 md:mt-16 lg:grid-cols-4">
     {content.items.map((i) => (
-      <li class="reveal border-l-2 border-accent pl-5">
+      <li class="border-l-2 border-accent pl-3 sm:pl-5">
         <h3 class="font-semibold">{i.title}</h3>
-        <p class="mt-1 text-muted">{i.text}</p>
+        <p class="mt-1 text-sm text-muted sm:text-base">{i.text}</p>
       </li>
     ))}
   </ul>
-</Section>
+  <div class="mt-10 md:mt-14"><PlayBadge placement="privacy" locale={locale} /></div>
+</Band>

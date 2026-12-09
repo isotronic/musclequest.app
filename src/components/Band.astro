@@ -1,0 +1,47 @@
+---
+import { Picture } from "astro:assets";
+import type { ImageMetadata } from "astro";
+// A full-bleed band that breaks the page's rhythm: one idea, said big, on its own colour.
+// `tone` "warm" (the umber band), "gold" (the accent, sparingly: once per page at most),
+// "surface" (the page's raised surface) or "photo" (an image under a dark scrim; pass `image`).
+// Inside a band the usual utilities (text-text, text-muted, text-accent-text) follow the tone,
+// so content needs no band-specific classes. Don't put bg-surface cards inside warm, gold or photo.
+interface Props {
+  tone?: "warm" | "gold" | "surface" | "photo";
+  id?: string;
+  /** The photo for tone "photo". Decorative unless `imageAlt` says what it shows. */
+  image?: ImageMetadata;
+  imageAlt?: string;
+  /** Where the photo's subject sits, as a CSS object-position (default "center"); `imagePositionMd` from md. */
+  imagePosition?: string;
+  imagePositionMd?: string;
+  /**
+   * The photo's scrim: "full" (the whole photo at --band-scrim-alpha, the default) or "text" (that
+   * alpha only where the text sits, at the bottom on a phone and the left from md, the rest of the
+   * photo left clear). With "text", keep the content in a max-w-md column; on a phone it must start
+   * within 22rem of the band's bottom (pad the top so the photo shows above it).
+   */
+  scrim?: "full" | "text";
+  /** Content width: "wide" (max-w-6xl, the default) or "prose" (max-w-prose, for a statement). */
+  width?: "wide" | "prose";
+  /** The id of the heading that names the band, for aria-labelledby. */
+  labelledby?: string;
+  class?: string;
+}
+const { tone = "warm", id, image, imageAlt = "", imagePosition = "center", imagePositionMd, scrim = "full", width = "wide", labelledby, class: cls = "" } = Astro.props;
+if (tone === "photo" && !image) throw new Error("Band: tone \"photo\" needs an image");
+---
+<section id={id} aria-labelledby={labelledby} data-band={tone === "surface" ? undefined : tone}
+  class:list={["relative isolate overflow-hidden px-4 py-section sm:px-6", tone === "surface" ? "bg-surface" : "bg-bg", "text-text", cls]}>
+  {tone === "photo" && image && (
+    <>
+      <Picture src={image} alt={imageAlt} formats={["avif"]} fallbackFormat="webp" widths={[640, 1024, 1600, 2400]}
+        sizes="100vw" loading="lazy" class="absolute inset-0 -z-20 size-full object-cover object-(--pos) md:object-(--pos-md)"
+        style={`--pos: ${imagePosition}; --pos-md: ${imagePositionMd ?? imagePosition}`} />
+      {scrim === "text"
+        ? <div aria-hidden="true" class="band-photo-scrim absolute inset-0 -z-10"></div>
+        : <div aria-hidden="true" class="absolute inset-0 -z-10 bg-scrim" style="opacity: var(--band-scrim-alpha)"></div>}
+    </>
+  )}
+  <div class:list={["relative mx-auto", width === "prose" ? "max-w-prose" : "max-w-6xl"]}><slot /></div>
+</section>

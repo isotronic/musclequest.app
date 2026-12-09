@@ -79,10 +79,10 @@ export function collectPayload(
   return { ok: true, payload: { name, email, coachingSetting, clientCount, clientPhones, message: message || null, source, locale } };
 }
 
-export type FailureKind = "network" | "server" | "turnstile" | "invalid";
+export type FailureKind = "network" | "server" | "turnstile" | "invalid" | "rateLimited";
 
 /**
- * idle: ready to send (perhaps after a network, server or Turnstile failure, shown in formError).
+ * idle: ready to send (perhaps after a network, server, rate limit or Turnstile failure, shown in formError).
  * sending: a request is in flight. sent: the thank-you shows. error: the server refused a field.
  * resetTurnstile: the last request used up the token, so the widget must be reset (every failure).
  * Client-side validation errors never reach the reducer: the glue shows them without sending.
@@ -90,7 +90,7 @@ export type FailureKind = "network" | "server" | "turnstile" | "invalid";
 export type FormState = {
   status: "idle" | "sending" | "sent" | "error";
   values: Payload | null;
-  formError: "network" | "server" | "turnstile" | null;
+  formError: "network" | "server" | "turnstile" | "rateLimited" | null;
   fieldErrors: Partial<Record<Field, ErrorKey>>;
   resetTurnstile: boolean;
 };
@@ -134,9 +134,10 @@ export function reduce(state: FormState, event: FormEvent): FormState {
   }
 }
 
-/** Maps the API's answer to an event: 201 succeeded, 400 by its code, anything else a server failure. */
+/** Maps the API's answer to an event: 201 succeeded, 400 by its code, 429 rate limited, anything else a server failure. */
 export function eventForResponse(status: number, body: unknown): FormEvent {
   if (status === 201) return { type: "succeeded" };
+  if (status === 429) return { type: "failed", kind: "rateLimited" };
   const answer = typeof body === "object" && body !== null ? (body as { code?: unknown; field?: unknown }) : {};
   if (status === 400 && answer.code === "turnstile_failed") return { type: "failed", kind: "turnstile" };
   if (status === 400 && answer.code === "invalid_body") {
@@ -367,7 +368,7 @@ export function attachRequestForm(form: HTMLFormElement, messages: Messages): vo
       const link = document.createElement("a");
       link.href = `mailto:${address}`;
       link.textContent = address;
-      link.className = "underline hover:text-accent";
+      link.className = "underline hover:text-accent-text";
       formError.append(link, after);
     }
   };
@@ -420,6 +421,9 @@ export function attachRequestForm(form: HTMLFormElement, messages: Messages): vo
     showFieldErrors(fieldErrors);
     if (state.status !== "sending") focusFirstInvalid(fieldErrors);
     showFormError(state.formError ? messages[state.formError] : null);
+    // A failed send leaves focus on the disabled button or the body: move it to the sentence that says
+    // what happened, so keyboard and screen reader users land on it (A11Y-03).
+    if (state.formError && Object.keys(fieldErrors).length === 0) formError.focus();
     updateButton();
   };
 
@@ -485,7 +489,7 @@ export function attachRequestForm(form: HTMLFormElement, messages: Messages): vo
       widgetId = turnstile.render(container, {
         sitekey: container.dataset.sitekey,
         action: container.dataset.action ?? "access-request",
-        theme: container.dataset.theme ?? "dark",
+        theme: container.dataset.theme ?? (document.documentElement.dataset.theme === "dark" ? "dark" : "light"),
         language: form.dataset.locale ?? "auto",
         size: turnstileSize(container.getBoundingClientRect().width),
         callback: (value: string) => {

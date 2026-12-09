@@ -43,3 +43,26 @@ test("softwareApplicationJsonLd describes the coach web app", () => {
   expect(ld.author).toEqual((mobileAppJsonLd() as Record<string, any>).author);
   expect(ld.offers).toBeUndefined();
 });
+
+test("mobileAppJsonLd adds aggregateRating only with passing proof and a rating count", () => {
+  const rating = (ld: object) => (ld as Record<string, any>).aggregateRating;
+  expect(rating(mobileAppJsonLd({ rating: 4.6, installs: 5000, ratingCount: 120 }))).toEqual({
+    "@type": "AggregateRating",
+    ratingValue: 4.6,
+    ratingCount: 120,
+    bestRating: 5,
+    worstRating: 1,
+  });
+  expect(rating(mobileAppJsonLd({ rating: 4.6, installs: 5000, ratingCount: null }))).toBeUndefined();
+  expect(rating(mobileAppJsonLd({ rating: 4.0, installs: 5000, ratingCount: 120 }))).toBeUndefined();
+  expect(rating(mobileAppJsonLd({ rating: 4.6, installs: 500, ratingCount: 120 }))).toBeUndefined();
+});
+
+test("mobileAppJsonLd prices in GBP", () => {
+  expect((mobileAppJsonLd() as any).offers.priceCurrency).toBe("GBP");
+});
+
+test("playUrl tags the phone header pill and the privacy band (plan 159)", () => {
+  expect(new URL(playUrl("header-phone")).searchParams.get("utm_campaign")).toBe("header-phone");
+  expect(new URL(playUrl("privacy")).searchParams.get("utm_campaign")).toBe("privacy");
+});

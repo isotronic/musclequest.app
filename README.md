@@ -12,6 +12,54 @@ npm run build        # type check + static build to dist/
 npm run check-links  # verify internal links and anchors in dist/
 ```
 
+## Design
+
+Plan 157's direction: keep the brand (the gold logo, gold `#ebaa39`, Inter, the plain "you" voice) and spend the boldness in one place per page, the hero headline at full size. Everything else stays quiet: a few full-bleed bands set the rhythm, features of different weight sit in one bento grid, and the product itself (short silent loops, coach crops at 1:1) does the showing. No gradients as decoration, no all-caps labels, no numbering unless the content is a sequence (the coach page's three steps and a crop's callouts are).
+
+### Tokens
+
+All in `src/styles/global.css`; `src/styles/contrast.test.ts` reads them from there and checks every text pair at 4.5:1 in each palette.
+
+| Token (Tailwind name) | Role |
+|---|---|
+| `bg`, `surface`, `surface-2` | Page canvas, raised cards, borders and chrome |
+| `text`, `muted` | Body text, secondary text (fine on `bg` and `surface`, not on `surface-2`) |
+| `accent`, `accent-hover` | The gold fill: the one primary button per view, rails, markers |
+| `on-accent` | Text on a gold fill (never `text-bg`) |
+| `accent-text` | Gold as text or an icon: the same gold on dark, `#8a5a00` amber on the light coach canvas (plain gold on light fails contrast) |
+| `band`, `band-text`, `band-muted` | The warm umber band, the same in every theme |
+| `on-accent-muted` | Secondary text on a gold band |
+| `scrim` (at `--band-scrim-alpha`) | Darkens a photo band so its text passes over any photo |
+| `danger` | Borders of invalid fields only; never a decoration (the "New in" dot is `accent`) |
+| `text-hero` | The hero headline, a clamp from `text-5xl` (phone) to `text-7xl` (desktop), tight leading and tracking |
+| `py-section` | Vertical space of a section or band, 4rem on a phone to 7rem |
+| `max-w-prose` | Any paragraph longer than two lines (about 65 characters a line) |
+
+Light coach mode is held back (owner decision 2026-12-08) behind `COACH_LIGHT_THEME_AVAILABLE` in `src/lib/coachTheme.ts` (false). While false the coach page is dark: `BaseLayout` writes `<html data-theme="dark">` and the dark browser theme colour, emits no theme head script (a stored `mq-coach-theme` is ignored), `NavBar` renders no switch, `CroppedShot` renders only the dark crop (the light one is never in the page, so never downloaded), the lightbox opens the dark full shot and Turnstile takes the dark theme. The light palette CSS, the light crops and the switch code stay; set the flag to `true` to bring the light default, the switch and both crops back. The next paragraph describes the page with the flag on.
+
+Palettes: the app pages are dark (the `@theme` values). The coach page (`<body data-variant="coach">`) is a light neutral canvas (`#f4f4f6`, white cards, ink `#1f1f29`) with gold accents, and dark when the visitor presses the moon button in the Coach header: the choice is stored in localStorage (`mq-coach-theme`), an inline script in `<head>` (`BaseLayout.astro`) applies it as `<html data-theme="dark">` before paint, and without JavaScript the page stays light and the button stays hidden. The coach dark palette is the app pages' palette (a test keeps them equal). The Turnstile widget and the browser's theme colour follow the page theme.
+
+### Section types
+
+1. **Hero:** `text-hero` headline, one lede in `max-w-prose`, the primary button, and the product (a phone screenshot, a loop or a crop). The proof line (`ProofStrip show="numbers"`) sits under the buttons when there is proof.
+2. **Section:** the existing `Section.astro` on `bg` or `surface`, a `SectionHeading`, then content.
+3. **Band:** a full-bleed statement that breaks the rhythm. At most two per page, never two in a row.
+4. **Bento:** several features of different weight in one grid, instead of a long run of alternating feature blocks.
+5. **Feature with media:** the existing `FeatureBlock` / `CoachFeatureBlock`, with a `VideoLoop` or a `CroppedShot` as the media, for the three to four features that deserve a whole row.
+
+### Components
+
+| Component | Use it for | Props |
+|---|---|---|
+| `Band.astro` | One idea said big on its own colour ("Your data stays yours", the photo band) | `tone` `"warm"` (default), `"gold"` (once per page at most), `"surface"`, `"photo"` (needs `image`, optional `imageAlt`, `imagePosition`, `imagePositionMd`, and `scrim` `"full"` (default) or `"text"`: the scrim only behind a `max-w-md` text column at the bottom on a phone and the left from md, the rest of the photo clear); `width` `"wide"` or `"prose"`; `id`, `labelledby`, `class`. Inside a band `text-text`, `text-muted`, `text-accent-text` and `bg-bg` follow the tone; don't put `bg-surface` cards in warm, gold or photo bands. |
+| `BentoGrid.astro` + `BentoTile.astro` | Several features of different weight ("And everything else") | Grid: `label`, `class` (a `<ul>`, 1, 2, then 4 columns). Tile: `title`, `size` `"small"`, `"wide"` (2 columns), `"tall"` (2 rows from lg), `"large"` (2 by 2); `tone` `"surface"` (default), `"bg"`, `"warm"` (one standout tile); `headingLevel` 2 to 4 (default 3); `href` (the whole tile links); default slot = the text, slot `media` = an optional picture that bleeds off the bottom. Tiles are headings plus text, never images of text. |
+| `VideoLoop.astro` | A 6 to 10 s silent loop instead of a GIF (logging, progress) | `poster` (ImageMetadata at 2x), `webm`, `mp4` (paths under `public/`, each at most 800 KB), `alt` (poster alt, default empty), `locale`, `eager` (LCP: poster eager with `fetchpriority=high`), `sizes`, `frame` `"phone"`, `"app"` (the coach `AppFrame`) or `"plain"`, `caption` `"below"` or `"side"`, `toggle` `"overlay"` (default) or `"below"`, `track` `{ src, srclang, label }` (a WebVTT captions track, off by default), `class`. Default slot = the text equivalent (required in practice). The pause button sits small (24 px) in the middle of the status bar with `frame="phone"`, bottom-right otherwise; `toggle="below"` puts it under the picture with its label visible, for a video with captions burned into its foot (the coach demo). Sources are attached only when the loop nears the viewport (`preload="none"`), it pauses out of view, has a pause button (WCAG 2.2.2), and under `prefers-reduced-motion` or without JavaScript only the poster shows. |
+| `CroppedShot.astro` | A coach app element crop with up to 3 numbered callouts | `light` (2x crop), `dark` (same size, optional), `full` `{ light, dark? }` (the full-window shot for the lightbox, defaults to the crop), `alt` (on German pages say the coach app is in English), `callouts` (up to 3 of `{ x, y, label, side? }`, x and y in percent), `locale`, `eager`, `minWidth` (CSS px: below it the crop keeps that width and scrolls sideways instead of shrinking, for wide crops on a phone), `class`. Shows at half the file's pixel width. A label opens to the right of its marker by default; give a callout near the right edge `side: "left"` so its label stays on the image. With `eager` and a `dark` crop both images load lazily (an eager image would download even while hidden), keeping `fetchpriority=high`. The callout labels are real text over the image from lg and a numbered list under it below lg. Every crop sits in an `AppFrame` at the full width of its column, centred on the frame's dotted surface and never upscaled, so every frame on the page is the same width; a `minWidth` crop scrolls sideways inside the frame on a phone. The page must render `<Lightbox />`. |
+| `coach/AppFrame.astro` | The coach page's one frame for the product: a browser window with a slim top bar (three dots, "coach.musclequest.app"), one radius, border and shadow | `flush` (no padding or dotted surface, for the video), `class`, `bodyClass`. `CroppedShot` and `VideoLoop frame="app"` use it. |
+| `ProofStrip.astro` | The proof line in the hero and the quotes section | `locale`, `show` `"numbers"`, `"quotes"` or `"all"`, `class` (`proof` only for previews). Reads `src/data/proof.ts`; renders nothing while it is empty. |
+
+Social proof lives in `src/data/proof.ts`: the Play rating, the install count, the quotes and the date the numbers were read. The rating and install count show (and may feed `aggregateRating`) only when `showsRatingAndInstalls()` holds: rating at least 4.3 and at least 1,000 installs. Today both are `null` and there are no quotes, so nothing renders. To add proof, edit the constant and its `asOf` date.
+
 ## Languages
 
 The site is in English (at `/`) and German (at `/de/`). Page bodies live in `src/views/`; `src/pages/` and `src/pages/de/` are one-line wrappers that pass the locale. Copy comes from:
@@ -78,7 +126,15 @@ npm run sync-content                       # expects the app at ../MuscleQuest
 npm run sync-content -- --app-dir <path>   # or MUSCLEQUEST_APP_DIR=<path>
 ```
 
-Commit the updated `src/content/help.json` and `src/content/changelog.json`.
+Commit the updated `src/content/help.json`, `changelog.json` and `plans.json`.
+
+### Premade plan pages
+
+`plans.json` holds the premade plans the app offers today: the files `utils/loadPremadePlans.ts` bundles from `assets/data/` (gitignored in the app; templates and the mobility routines are left out, since the routines are timed holds, not training plans), with the level, goal, days a week, session minutes and equipment from `constants/premadePlanMeta.ts`, and the plan and workout names through `constants/premadeNames.ts` and the German catalogue. Exercise names come from the exercise library (`assets/db/<APP_DATA_DB>`, read with `node:sqlite`, Node 22.13+), because the app shows the library's name for an exercise id and the plan files' own `exercise_name` can be older. German names are the library's `exercise_translations` rows for `de` (what `utils/db/exerciseNames.ts` shows in the app); an exercise without a row keeps its English name, and the sync prints how many. Working sets are written "3 × 8–10" (the rep range across the working sets), warm-ups as a count, rest as the most common rest between working sets (an exercise whose sets rest differently, like Barbell Bent Over Row in the 4-day plan, shows the most common one). The slug comes from the English plan name for a new plan; a plan whose app plan id is already in `plans.json` keeps its slug, so a rename in the app never moves its URL. Plans are read in the app files' array order (then sorted as above) and a rep range shows min to max across the working sets.
+
+Every sync run needs the app's `assets/db/appData7.db` and Node 22.13+ (`node:sqlite`, which prints an ExperimentalWarning).
+
+One page per plan: `/plans/<slug>/` and `/de/plaene/<slug>/`, an index at `/plans/` and `/de/plaene/`, all paired in the sitemap (`astro.config.mjs` builds the pairs from `plans.json`). The introduction per plan is written by hand in `src/content/plans/intro.en.ts` and `intro.de.ts`; a test fails when a synced plan has none, so a new premade plan in the app needs two intros before the site builds with it. The Play button on a plan page uses `utm_campaign=plan-<slug>`.
 
 ## Screenshots
 
@@ -86,27 +142,32 @@ Screenshots live in `src/assets/screenshots/` and are wired up by file name in `
 
 | File | Screen | Should show | Used in |
 |---|---|---|---|
-| `home.jpg` | Home | Week band with some days done, today's workout, Your lifts | Hero, social preview image |
-| `plan.jpg` | Plan editor | Workouts with sets and reps, ideally a superset | Plans |
-| `workout.jpg` | Set screen | Mid-workout, pre-filled set, rest strip running | Logging |
-| `workout-overview.jpg` | Workout overview | Warm-up section and the exercise list, Start button | Download card |
-| `coach-plan.jpg` | Plan overview of a trainer's plan | A trainer block (From your trainer, Week 1 of 4, Managed by your trainer), ideally an open slot | Train with your trainer |
-| `progression.jpg` | Exercise details | Performance chart, all-time PR | Progression |
-| `stats.jpg` | Stats | Weekly recap row, Your lifts, recent PRs | Stats |
-| `measurements.jpg` | Body measurements | Latest values and a chart over time | Measurements |
-| `friend-profile.jpg` | Friend profile | A friend's shared PRs and activity | Friends |
-| `coach-builder.png` | Coach app: plan builder, a client plan with a block | Three panes: exercise picker, workout strip with 3 to 4 workouts, open workout with a superset and set targets; the workout tabs visible | Coach hero, coach social preview image |
-| `coach-block-weeks.png` | Coach app: plan builder, block weeks | Block grid with weeks 1 to 4 (Base, Build, Peak, Deload), week 4 marked as deload, per-week targets | Coach features 1 |
-| `coach-client-view.png` | Coach app: client page, a completed workout | A completed Lower session with the client's note and a set-by-set table (weight, reps, effort) plus a set note; no chart | Coach features 2 |
-| `coach-suggestions.png` | Coach app: suggestions queue | Feedback tab with three pending progression suggestions, each with Approve, Edit and Reject | Coach features 3 |
-| `coach-library.png` | Coach app: exercise library | Table of exercises with stills, filtered to lats and cable; no custom exercise visible | Coach features 4 |
-| `phone-sharing.png` | Phone: "Sharing with your trainer" settings | What is shared, since when, pause sharing, sync, data deletion request and disconnect | Coach page, for your clients 2 |
+| `home.jpg` | Home | Week band with some days done, today's workout, Your lifts | Home hero, social preview image |
+| `plan.jpg` | Plan editor | Workouts with sets and reps, ideally a superset | Home Plans tile |
+| `measurements.jpg` | Measurements | A body weight chart over 90 days and the log entry form | Home Measurements tile |
+| `friend-profile.jpg` | Friend profile | A friend's PR and workout counts and their strength PRs | Home Friends tile |
+| `coach-plan.jpg` | Trainer plan overview | A plan "From your trainer", managed, with its workouts | Home Trainer tile |
+| `workout.jpg` | Set screen | Mid-workout, pre-filled set, rest strip running | Coach page (for your clients 1) |
+| `stats.jpg` | Stats | Weekly recap row, Your lifts, recent PRs | Home Stats tile, coach page (for your clients 3) |
+| `phone-sharing.png` | Phone: "Sharing with your trainer" settings | What is shared, since when, pause sharing, sync, data deletion request and disconnect | Coach page (for your clients 2) |
 
-The coach page also reuses `workout.jpg` and `stats.jpg` (for your clients 1 and 3). The six coach files are real captures from the demo organisation (spec 09, "Screenshots"): web shots at 1440 by 900 without browser chrome, the phone shot portrait at 1080 by 2400, English UI.
+`home.jpg`, `plan.jpg`, `workout.jpg`, `stats.jpg`, `measurements.jpg`, `friend-profile.jpg` and `coach-plan.jpg` (and their German twins in `de/`) come from the app repo's store screenshot captures (`docs/store-screenshots/src/<lang>/`: `home`, `editor`, `set`, `stats`, `measurements`, `friend-profile`, `coach-plan`; December 2026). The five large tiles of the home page's "And everything else" grid each show one as a phone peek bleeding off the tile's bottom edge (`FeatureGrid.astro`; the four small tiles stay text only). `phone-sharing.png` was taken on the emulator in the coach app's demo connection and is English only; **it still shows the old demo organisation "Hoffmann Coaching"** (a retake is pending, with the organisation now called "Carter Strength"). The other 2.2 captures (workout overview, exercise details) are not used by any page; take them again from the store screenshot tool when a page needs one, and add the id to `src/data/screenshots.ts`. `coach-plan.jpg` shows a stock photo as the plan's cover image.
 
-The 2.2 captures (December 2026) come from the app repo's store screenshot captures (`docs/store-screenshots/src/<lang>/`): `home`, `editor` (plan), `set` (workout), `warmup` (workout-overview), `chart` (progression), `stats`, `friend` (friend-profile) and `coach` (coach-plan); `measurements.jpg` was captured the same way on the same demo data.
+### Redesign media (plan 157)
 
-Optional extra for later: plate calculator, the lock-screen workout.
+How each asset was made is under "Capturing the redesign media" below; the scripts are in `scripts/capture/`.
+
+| Asset | Where | What | How |
+|---|---|---|---|
+| Phone loops `log-set`, `pr-chart` | `public/media/` and `public/media/de/` (`.webm` and `.mp4`, under 800 KB, 9 to 10 s; `log-set` at 60 fps, `pr-chart` at 30) | Logging a set, and a PR with its chart: home page features 1 and 2 | Emulator screen recording (`screenrecord` for `loop-log`, the emulator's own recorder for `loop-pr`), then `phone-media.sh encode` |
+| Loop posters | `src/assets/media/` and `de/` (`log-set-poster.jpg`, `pr-chart-poster.jpg`) | The still shown without JavaScript, under reduced motion and before play | Written by the same `encode` step |
+| Recap image | `src/assets/media/recap-share.webp` and `de/` | The app's weekly recap share card, in the closing card on the home page | Screenshot of the app's recap share screen (`recap-share-<lang>.png`), encoded by `phone-media.sh encode` |
+| Coach crops | `src/assets/screenshots/coach-crops/<name>.<light or dark>.png` (2x), `<name>.full.<light or dark>.webp` (1440 by 900, lightbox) | `builder` (hero), `block-weeks`, `session`, `suggestion`, `library`: the coach app's own elements; light and dark follow the page theme; English only | `node scripts/capture/coach-crops.mjs` (Playwright `locator.screenshot()` against the local stack's demo organisation); the numbered callouts are HTML over the image, not baked in |
+| Coach video | `public/media/coach-demo.mp4`, `.webm`, `coach-demo.en.vtt` (about 48 s, silent, captions burnt in and as VTT) | Target set in the coach app, the client's phone logs it, the session comes back | `coach-video.mjs` (browser parts) plus `phone-media.sh rec` (emulator parts) joined by `coach-video-cut.sh` |
+| Coach video poster | `src/assets/media/coach-demo-poster.jpg` | First frame of the walkthrough | From the cut's work folder |
+| Photo band | `src/assets/photos/barbell-pull.jpg` (2400 by 1600) | The photo behind "Made for the gym floor" | "Person holding black barbell" by Victor Freitas, https://unsplash.com/photos/person-holding-black-barbell-nA0UDNDbxys, Unsplash License (free for commercial use, no attribution required, credited here anyway); no face visible. Details under "Home page media" |
+| Founder photo | `src/assets/photos/joseph.jpg` | Joseph Bouqdib, beside the founding-trainer offer on the coach page | Supplied by the owner (857 px square original), cropped and re-encoded |
+| Social previews | `public/og-image.png`, `public/og-coach.png` (1200 by 630) | Home: `home.jpg` on the brand background; coach: `coach-crops/builder.light.png` | Headless Chrome on `scripts/og/og-image.html` and `og-coach.html` (commands below) |
 
 After replacing `home.jpg`, regenerate the social preview image:
 
@@ -115,12 +176,29 @@ google-chrome --headless=new --hide-scrollbars --allow-file-access-from-files --
   --virtual-time-budget=4000 --screenshot=public/og-image.png "file://$PWD/scripts/og/og-image.html"
 ```
 
-After replacing `coach-builder.png`, regenerate the coach page's social preview the same way:
+After replacing `coach-crops/builder.light.png`, regenerate the coach page's social preview the same way:
 
 ```bash
 google-chrome --headless=new --hide-scrollbars --allow-file-access-from-files --window-size=1200,630 \
   --virtual-time-budget=4000 --screenshot=public/og-coach.png "file://$PWD/scripts/og/og-coach.html"
 ```
+
+### Home page media
+
+Since plan 157 the home page shows the two phone loops (Logging: `log-set`, Progress: `pr-chart`, German under `de/`), the recap share image in the closing card (`src/assets/media/recap-share.webp`), `home.jpg` in the hero and `plan.jpg` in the Plans tile.
+
+The photo band uses `src/assets/photos/barbell-pull.jpg` (2400 by 1600, re-encoded at quality 76; Astro serves 640 to 2400 px AVIF and WebP, loaded lazily): "person holding black barbell" by Victor Freitas, https://unsplash.com/photos/person-holding-black-barbell-nA0UDNDbxys, under the Unsplash License (https://unsplash.com/license: free for commercial use, no attribution required, credited here anyway). It shows legs, hands and a barbell, no face; the only mark is a small logo on a sock. The band uses `scrim="text"`: the scrim sits at `--band-scrim-alpha` only behind the text (bottom on a phone, left from md) and fades out over the rest of the photo. Replace it with another photo of the same kind (no recognisable person, no prominent brand marks, the subject away from the text side) and record the new source here.
+
+### Capturing the redesign media
+
+Plan 157's loops, coach crops and coach video come from `scripts/capture/` (December 2026). Local stack only (the app repo's Supabase stack in Docker), never the hosted project.
+
+- **Demo data** (local, by hand in SQL on `supabase_db_MuscleQuest`, after the coach repo's `npm run e2e:seed`): the demo client "Alex Morgan (demo)" renamed "Jamie Thornbury" (`coaching.clients.display_name_snapshot` and `public.profiles.display_name`), the organisation "E2E Org" renamed "Carter Strength", the `Demo: ` prefix dropped from template, plan, exercise and history plan names, the block weeks labelled Base, Build, Peak and Deload, the bench press target removed from the base sets (the video sets it again) and week 2 and 3 overrides at 105 and 107.5 kg added (`coaching.plan_block_week_sets`), the 26 Nov Lower session given a session note, a set note, efforts 7 to 9 and squat feedback "hard", the trainer's profile name "Dana Carter", and a password set on the demo client for the phone sign-in. The coach repo's Playwright specs expect the seeded names: `npm run e2e:seed` there restores them.
+- **Coach crops:** start the coach dev server against the local stack (`npx vite dev --port 3000` in `../musclequest-coach`), then `node scripts/capture/coach-crops.mjs` writes `src/assets/screenshots/coach-crops/<name>.<light|dark>.png` (2x, each pair the same size) and `<name>.full.<light|dark>.webp` (the 1440 by 900 window for the lightbox). Playwright is loaded from the coach repo (`COACH_DIR`); `ONLY=builder,session` redoes some.
+- **Coach video:** `node scripts/capture/coach-video.mjs builder <work>` (sets a 102.5 kg target and saves), then the phone part on the emulator signed in as the demo client (`scripts/capture/phone-media.sh rec <name> <secs> <taps>` per step: open the app, Start, log bench set 1; the other 16 sets are logged off camera so the session is complete; then Finish, plus a screenshot of the summary as `phone-summary.png`), then `node scripts/capture/coach-video.mjs client <work>`, then `scripts/capture/coach-video-cut.sh <work> public/media` joins them, burns in the captions and writes `coach-demo.mp4`, `coach-demo.webm` and `coach-demo.en.vtt` (the poster is `src/assets/media/coach-demo-poster.jpg`, from the work folder). The builder step changes the demo plan, so run it once per data reset.
+- **Phone loops:** emulator `maestro-34` with the 2.2 store-capture data and app locale (app repo `docs/store-screenshots/README.md`), `phone-media.sh demo-mode on`, then `loop-log` and `loop-pr` on the right screens (see the script) per language, a screenshot of the recap share screen (`recap-share-<lang>.png`; for a week that is up on the one before, the 26 and 27 Nov sessions were marked deleted in a copy of `userData.db` pushed for the capture only), and `phone-media.sh encode <work> .` writes `public/media/{log-set,pr-chart}.{webm,mp4}` and the posters in `src/assets/media/` (`log-set-poster.jpg`, `pr-chart-poster.jpg`, `recap-share.webp`); German files go under `de/` in both folders and, like the screenshots, fall back to English when missing.
+- **Phone loops, re-recorded 8 December 2026:** an app build with the progress chart fix (app branch `fix/progress-chart-month-labels`, 7235f2bf; 90-day labels show each month once). The set slide after Complete set was invisible in the first take for two reasons, both fixed: set 1 and set 2 pre-filled the same 100 kg × 8, and `screenrecord` dropped the slide's frames. For the take, last time's bench sets 2 and 3 were changed to 102.5 kg × 6 and 105 kg × 6 in the emulator's `userData.db` (restored to 100 kg × 8 afterwards), so set 2 pre-fills 100 kg × 6 (the weight carries over from set 1, the reps come from last time). The emulator ran with `-gpu host` on an otherwise idle machine; `phone-media.sh check <take>` lists the frames that change, and a usable take has 10 to 15 across the slide (the first take had 3 to 5). The `log-set` loop is encoded at 60 fps because the slide lasts about 200 ms. Each take also caught one frame of the next set's page drawn in place before it slides in (an app quirk, 4 to 10 ms long); `encode` leaves it out with a per-language drop window. The `pr-chart` take uses the emulator's own recorder (`adb emu screenrecord`, 24 fps WebM), which keeps recording through the chart animation that stalls `screenrecord`, so no still of the chart is needed any more.
+- **Social previews:** the two `google-chrome` commands above; `og-coach.html` now shows `coach-crops/builder.light.png`.
 
 ## Coach page
 

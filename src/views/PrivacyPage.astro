@@ -31,7 +31,7 @@ const c = privacyContent(locale);
           if (b.kind === "h3") return <h3 id={b.id} set:html={b.html} />;
           if (b.kind === "ul") return <ul>{b.items.map((item) => <li set:html={item} />)}</ul>;
           return (
-            <div class="table-wrap">
+            <div class="table-wrap" tabindex="0" role="region" aria-label={b.caption}>
               <table>
                 <caption class="sr-only">{b.caption}</caption>
                 <thead><tr>{b.head.map((h) => <th scope="col">{h}</th>)}</tr></thead>

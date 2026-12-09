@@ -1,7 +1,9 @@
 ---
-interface Props { id?: string; class?: string; tone?: "bg" | "surface" }
-const { id, class: cls = "", tone = "bg" } = Astro.props;
+// `rhythm`: the page's shared vertical rhythm (py-section) instead of the fixed padding; the coach
+// page uses it on every section so the gaps between them match.
+interface Props { id?: string; class?: string; tone?: "bg" | "surface"; rhythm?: boolean }
+const { id, class: cls = "", tone = "bg", rhythm = false } = Astro.props;
 ---
-<section id={id} class:list={[tone === "surface" ? "bg-surface" : "bg-bg", "px-4 py-20 sm:px-6 md:py-28", cls]}>
+<section id={id} class:list={[tone === "surface" ? "bg-surface" : "bg-bg", "px-4 sm:px-6", rhythm ? "py-section" : "py-20 md:py-28", cls]}>
   <div class="mx-auto max-w-6xl"><slot /></div>
 </section>

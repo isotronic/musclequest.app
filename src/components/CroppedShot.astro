@@ -1,0 +1,172 @@
+---
+import { Image, getImage } from "astro:assets";
+import type { ImageMetadata } from "astro";
+import { t, type Locale } from "../i18n/ui";
+import { COACH_LIGHT_THEME_AVAILABLE } from "../lib/coachTheme";
+import AppFrame from "./coach/AppFrame.astro";
+// A coach app element crop (plan 157, decision 3): captured at 2x DPR, shown at about 1:1 CSS
+// size (half the file's pixel width, never wider than its column), with up to 3 numbered
+// callouts as real text over the image, so they translate and stay sharp. A press opens the
+// full-window shot in the page's Lightbox (the page must render <Lightbox />).
+// Every crop sits in the same AppFrame at the full width of its column: a crop narrower than the
+// frame is centred on the frame's surface (never upscaled), so all frames on the page match.
+// Each image has a light and an optional dark capture; the one that shows follows the coach
+// page's theme (html[data-theme="dark"]), and the hidden one is never downloaded: with a dark
+// crop both images are lazy (see `eager`), and a lazy image under display: none is not fetched. Without a dark capture the light one shows in both themes.
+export type Callout = {
+  /** Where the marker sits, in percent of the image's width and height (0 to 100). */
+  x: number;
+  y: number;
+  /** The callout text, one short sentence. */
+  label: string;
+  /** Which side of the marker the label opens to on wider screens (default "right"). */
+  side?: "left" | "right";
+};
+interface Props {
+  /** The crop, light theme, at 2x. */
+  light: ImageMetadata;
+  /** The crop, dark theme, same size as `light`. */
+  dark?: ImageMetadata;
+  /** The full-window shot for the lightbox; defaults to the crop itself. */
+  full?: { light: ImageMetadata; dark?: ImageMetadata };
+  /** Says what the crop shows (and that the coach app is English, on the German page). */
+  alt: string;
+  callouts?: Callout[];
+  locale?: Locale;
+  /**
+   * The LCP element: fetchpriority high. With only a light crop it also loads eagerly; with a dark
+   * crop both stay lazy, because an eager image downloads even under display: none, so a dark
+   * visitor would pay for the light crop too. A lazy image already in the viewport still starts
+   * at first layout, so the cost is small.
+   */
+  eager?: boolean;
+  /**
+   * The narrowest the crop may show (CSS px). Below it, the crop keeps this width and scrolls
+   * sideways instead of shrinking past legibility (a wide table on a phone). Default: none.
+   */
+  minWidth?: number;
+  /**
+   * From md up show the full-window shot (`full`) edge to edge in the frame, at most its 1x size
+   * and scaled down to the frame; below md the crop shows as usual. Only one of the two downloads
+   * (the hidden one is lazy under display: none). Needs `full`; no callouts.
+   */
+  wideFull?: boolean;
+  class?: string;
+}
+const { light, dark, full, alt, callouts = [], locale = "en", eager = false, minWidth, wideFull = false, class: cls = "" } = Astro.props;
+if (wideFull && (!full || callouts.length > 0)) throw new Error("CroppedShot: wideFull needs `full` and takes no callouts");
+if (callouts.length > 3) throw new Error(`CroppedShot: at most 3 callouts, got ${callouts.length}`);
+if (dark && (dark.width !== light.width || dark.height !== light.height)) {
+  throw new Error("CroppedShot: the light and dark crops must be the same size");
+}
+for (const c of callouts) {
+  if (c.x < 0 || c.x > 100 || c.y < 0 || c.y > 100) throw new Error(`CroppedShot: callout "${c.label}" is off the image`);
+}
+// While light mode is held back only the dark capture renders (a missing one falls back to light).
+const darkOnly = !COACH_LIGHT_THEME_AVAILABLE && !!dark;
+const cssWidth = Math.round(light.width / 2);
+const fullLight = await getImage({ src: full?.light ?? light, format: "webp" });
+const fullDarkSrc = full ? full.dark : dark;
+const fullDark = fullDarkSrc ? await getImage({ src: fullDarkSrc, format: "webp" }) : undefined;
+const widths = [cssWidth, light.width];
+// The frame body pads 0.75rem on a phone, 2rem from sm and 3rem from md (see the scroller below).
+const sizes = minWidth
+  ? `(min-width: ${cssWidth + 144}px) ${cssWidth}px, max(${minWidth}px, calc(100vw - 3.5rem))`
+  : `(min-width: ${cssWidth + 144}px) ${cssWidth}px, calc(100vw - 3.5rem)`;
+const fullCssWidth = full ? Math.round(full.light.width / 2) : 0;
+// Page padding 1rem (1.5rem from sm) and the frame border: the frame is the column up to 1152px.
+const fullSizes = `(min-width: 1200px) 1150px, calc(100vw - 3.125rem)`;
+const fullWidths = [Math.min(fullCssWidth, 1150), fullCssWidth * 2 > 2880 ? 2880 : 2304];
+---
+<figure class:list={["m-0 w-full", cls]}>
+  <AppFrame>
+    {wideFull && full && (
+      <button type="button" data-lightbox-src={fullLight.src} data-lightbox-src-dark={fullDark?.src} data-lightbox-alt={alt}
+        aria-label={t(locale, "screenshot.enlarge").replace("{alt}", alt)}
+        class="hidden w-full cursor-zoom-in md:block">
+        {darkOnly ? (
+          <Image src={full.dark ?? full.light} alt="" widths={fullWidths} sizes={fullSizes} width={fullCssWidth} height={Math.round(fullCssWidth * full.light.height / full.light.width)}
+            loading="lazy" fetchpriority={eager ? "high" : "auto"} class="block h-auto w-full" />
+        ) : (
+          <>
+            <Image src={full.light} alt="" widths={fullWidths} sizes={fullSizes} width={fullCssWidth} height={Math.round(fullCssWidth * full.light.height / full.light.width)}
+              data-theme-shot={full.dark ? "light" : undefined} loading="lazy" fetchpriority={eager ? "high" : "auto"} class="block h-auto w-full" />
+            {full.dark && <Image src={full.dark} alt="" widths={fullWidths} sizes={fullSizes} width={fullCssWidth} height={Math.round(fullCssWidth * full.light.height / full.light.width)}
+              data-theme-shot="dark" loading="lazy" fetchpriority={eager ? "high" : "auto"} class="h-auto w-full" />}
+          </>
+        )}
+      </button>
+    )}
+    <div class:list={["relative", wideFull && "md:hidden"]} data-crop-scroll={minWidth ? "" : undefined}>
+      <div class:list={["p-3 sm:p-8 md:p-12", minWidth && "overflow-x-auto overscroll-x-contain"]}>
+        <div class="relative mx-auto" style={`max-width: ${cssWidth}px${minWidth ? `; min-width: ${minWidth}px` : ""}`}>
+          <button type="button" data-lightbox-src={fullLight.src} data-lightbox-src-dark={fullDark?.src} data-lightbox-alt={alt}
+            aria-label={t(locale, "screenshot.enlarge").replace("{alt}", alt)}
+            class="block w-full cursor-zoom-in overflow-hidden rounded-lg border border-surface-2 bg-bg shadow-lg shadow-black/20">
+            {darkOnly ? (
+              <Image src={dark!} alt="" widths={widths} sizes={sizes} loading={eager ? "eager" : "lazy"}
+                fetchpriority={eager ? "high" : "auto"} class="block h-auto w-full" />
+            ) : (
+              <>
+                <Image src={light} alt="" widths={widths} sizes={sizes} data-theme-shot={dark ? "light" : undefined}
+                  loading={eager && !dark ? "eager" : "lazy"} fetchpriority={eager ? "high" : "auto"} class="block h-auto w-full" />
+                {dark && <Image src={dark} alt="" widths={widths} sizes={sizes} data-theme-shot="dark" loading="lazy"
+                  fetchpriority={eager ? "high" : "auto"} class="h-auto w-full" />}
+              </>
+            )}
+          </button>
+          {callouts.map((c, i) => (
+            <div aria-hidden="true" class="pointer-events-none absolute flex -translate-x-1/2 -translate-y-1/2 items-center gap-2"
+              style={`left: ${c.x}%; top: ${c.y}%`}>
+              <span class="grid size-6 shrink-0 place-items-center rounded-full bg-accent text-xs font-bold text-on-accent shadow-md ring-2 ring-bg md:size-7 md:text-sm">{i + 1}</span>
+              <span class:list={["absolute hidden w-max max-w-56 rounded-lg bg-text px-2.5 py-1.5 text-sm font-medium text-bg shadow-md lg:block", c.side === "left" ? "right-9" : "left-9"]}>{c.label}</span>
+            </div>
+          ))}
+        </div>
+      </div>
+      {/* Below sm the crop is wider than the frame: fade the frame's right edge so the cut reads
+          as "more this way", until the end is reached. */}
+      {minWidth && (
+        <div aria-hidden="true" class="crop-fade pointer-events-none absolute inset-y-0 right-0 w-8 bg-linear-to-l from-surface to-transparent sm:hidden"></div>
+      )}
+    </div>
+  </AppFrame>
+  {minWidth && (
+    <p aria-hidden="true" class="mt-3 flex items-center justify-center gap-1.5 text-sm text-muted sm:hidden">
+      <svg viewBox="0 0 20 20" class="size-4 shrink-0 text-accent-text" fill="currentColor"><path d="M11.3 4.3 17 10l-5.7 5.7-1.4-1.4 3.3-3.3H3V9h10.2L9.9 5.7z" /></svg>
+      {t(locale, "screenshot.scroll")}
+    </p>
+  )}
+  {callouts.length > 0 && (
+    <figcaption>
+      <ol class="mx-auto mt-4 w-fit max-w-md space-y-2 text-sm text-muted lg:sr-only">
+        {callouts.map((c, i) => (
+          <li class="flex gap-3">
+            <span aria-hidden="true" class="grid size-6 shrink-0 place-items-center rounded-full bg-accent text-xs font-bold text-on-accent">{i + 1}</span>
+            <span class="text-text">{c.label}</span>
+          </li>
+        ))}
+      </ol>
+    </figcaption>
+  )}
+</figure>
+
+<style>
+  [data-crop-scroll][data-at-end] .crop-fade {
+    opacity: 0;
+  }
+  .crop-fade {
+    transition: opacity 150ms;
+  }
+</style>
+
+<script>
+  // Drops the right-edge fade once a sideways-scrolling crop is scrolled to its end.
+  document.querySelectorAll<HTMLElement>("[data-crop-scroll]").forEach((wrap) => {
+    const scroller = wrap.firstElementChild as HTMLElement | null;
+    if (!scroller) return;
+    const update = () => wrap.toggleAttribute("data-at-end", scroller.scrollLeft + scroller.clientWidth >= scroller.scrollWidth - 2);
+    scroller.addEventListener("scroll", update, { passive: true });
+    update();
+  });
+</script>

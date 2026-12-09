@@ -3,20 +3,29 @@ import Section from "./Section.astro";
 import SectionHeading from "./SectionHeading.astro";
 import type { FaqContent } from "../content/home/types";
 import { localePath, type Locale } from "../i18n/ui";
-interface Props { content: FaqContent; locale: Locale }
-const { content, locale } = Astro.props;
+// `wide`: the list spans the full content width (the coach page's one grid) in two columns from lg.
+interface Props { content: FaqContent; locale: Locale; wide?: boolean }
+const { content, locale, wide = false } = Astro.props;
+// Wide: two columns from lg, first half then second half (the reading and tab order), each its own
+// stack so an open answer never pushes the other column.
+const half = Math.ceil(content.items.length / 2);
+const columns = wide ? [content.items.slice(0, half), content.items.slice(half)] : [content.items];
 ---
-<Section id="faq">
+<Section id="faq" rhythm={wide}>
   <SectionHeading title={content.title} />
-  <div class="mx-auto max-w-3xl divide-y divide-surface-2 border-y border-surface-2">
-    {content.items.map((i) => (
-      <details class="group py-2">
-        <summary class="flex min-h-12 cursor-pointer list-none items-center justify-between gap-4 py-3 text-lg font-semibold [&::-webkit-details-marker]:hidden">
-          {i.question}
-          <svg aria-hidden="true" viewBox="0 0 20 20" class="size-5 shrink-0 text-accent transition-transform group-open:rotate-45" fill="currentColor"><path d="M9 4h2v5h5v2h-5v5H9v-5H4V9h5z" /></svg>
-        </summary>
-        <p class="pb-4 text-muted">{i.answer}{i.link && <> <a href={localePath(locale, i.link.href)} class="font-medium text-accent underline">{i.link.label}</a></>}</p>
-      </details>
+  <div class:list={[wide ? "grid grid-cols-1 gap-x-12 lg:grid-cols-2" : "mx-auto max-w-3xl", "break-words hyphens-auto"]}>
+    {columns.map((items) => (
+      <div class="divide-y divide-surface-2 border-y border-surface-2 [&+&]:border-t-0 lg:[&+&]:border-t">
+        {items.map((i) => (
+          <details class="group py-2">
+            <summary class="flex min-h-12 cursor-pointer list-none items-center justify-between gap-4 py-3 text-lg font-semibold [&::-webkit-details-marker]:hidden">
+              <span class="min-w-0 [overflow-wrap:anywhere]">{i.question}</span>
+              <svg aria-hidden="true" viewBox="0 0 20 20" class="size-5 shrink-0 text-accent-text transition-transform group-open:rotate-45" fill="currentColor"><path d="M9 4h2v5h5v2h-5v5H9v-5H4V9h5z" /></svg>
+            </summary>
+            <p class="pb-4 text-muted">{i.answer}{i.link && <> <a href={i.link.href.startsWith("https://") ? i.link.href : localePath(locale, i.link.href)} class="font-medium text-accent-text underline">{i.link.label}</a></>}</p>
+          </details>
+        ))}
+      </div>
     ))}
   </div>
 </Section>

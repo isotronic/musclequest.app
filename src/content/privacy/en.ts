@@ -444,7 +444,7 @@ export const privacy: PrivacyContent = {
         },
         {
           kind: "p",
-          html: `For more information, see the privacy policies of ${ext("https://supabase.com/privacy", "Supabase")}, ${ext("https://www.cloudflare.com/privacypolicy/", "Cloudflare")}, ${ext("https://resend.com/legal/privacy-policy", "Resend")}, ${ext("https://docs.bugsnag.com/platforms/android/playstore-privacy/", "Bugsnag")}, ${ext("https://expo.dev/privacy", "Expo")}, ${ext("https://formspree.io/legal/privacy-policy/", "Formspree")}, ${ext("https://fider.io/privacy", "Fider")}, ${ext("https://policies.google.com/privacy", "Google")} and ${ext("https://www.apple.com/legal/privacy/", "Apple")}.`,
+          html: `For more information, see the privacy policies of ${ext("https://supabase.com/privacy", "Supabase")}, ${ext("https://www.cloudflare.com/privacypolicy/", "Cloudflare")}, ${ext("https://resend.com/legal/privacy-policy", "Resend")}, ${ext("https://docs.bugsnag.com/platforms/android/playstore-privacy/", "Bugsnag")}, ${ext("https://expo.dev/privacy", "Expo")}, ${ext("https://formspree.io/legal/privacy-policy/", "Formspree")}, ${ext("https://www.fider.io/legal/privacy", "Fider")}, ${ext("https://policies.google.com/privacy", "Google")} and ${ext("https://www.apple.com/legal/privacy/", "Apple")}.`,
         },
         { kind: "h3", id: "firebase", html: "Versions before 2.0 (Google Firebase)" },
         {
@@ -507,7 +507,7 @@ export const privacy: PrivacyContent = {
         },
         {
           kind: "p",
-          html: `<strong>Complaints.</strong> You can complain to a data protection supervisory authority. Ours is the UK Information Commissioner's Office (ICO), ${ext("https://ico.org.uk/make-a-complaint/", "ico.org.uk/make-a-complaint")}. If you live in the European Union, you can also complain to the data protection authority where you live (${ext("https://www.edpb.europa.eu/about-edpb/about-edpb/members_en", "list of EU authorities")}). We would be glad to hear from you first, so we can try to put it right.`,
+          html: `<strong>Complaints.</strong> You can complain to a data protection supervisory authority. Ours is the UK Information Commissioner's Office (ICO), ${ext("https://ico.org.uk/make-a-complaint/", "ico.org.uk/make-a-complaint")}. If you live in the European Union, you can also complain to the data protection authority where you live (${ext("https://www.edpb.europa.eu/about-edpb/our-members_en", "list of EU authorities")}). We would be glad to hear from you first, so we can try to put it right.`,
         },
       ],
     },

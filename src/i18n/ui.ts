@@ -18,10 +18,11 @@ export function t(locale: Locale, key: UiKey): string {
 
 export function localePath(locale: Locale, path: string): string {
   if (!path.startsWith("/")) throw new Error(`localePath expects an absolute path, got "${path}"`);
-  const [pathname, hash] = path.split("#") as [string, string | undefined];
+  const [beforeHash, hash] = path.split("#") as [string, string | undefined];
+  const [pathname, query] = beforeHash.split("?") as [string, string | undefined];
   const withSlash = pathname.endsWith("/") ? pathname : `${pathname}/`;
   const prefixed = locale === DEFAULT_LOCALE ? withSlash : `/${locale}${withSlash === "/" ? "/" : withSlash}`;
-  return hash === undefined ? prefixed : `${prefixed}#${hash}`;
+  return `${prefixed}${query === undefined ? "" : `?${query}`}${hash === undefined ? "" : `#${hash}`}`;
 }
 
 const HTML_LANG: Record<Locale, string> = { en: "en-GB", de: "de", es: "es", fr: "fr" };
@@ -53,4 +54,13 @@ export function privacyPath(locale: Locale): string {
 export const TERMS_PATHS: Record<SiteLocale, string> = { en: "/terms/", de: "/de/nutzungsbedingungen/" };
 export function termsPath(locale: Locale): string {
   return TERMS_PATHS[locale as SiteLocale] ?? TERMS_PATHS.en;
+}
+
+/** The premade plan pages have a German folder name of their own: /plans/<slug>/ and /de/plaene/<slug>/. */
+export const PLANS_PATHS: Record<SiteLocale, string> = { en: "/plans/", de: "/de/plaene/" };
+export function plansPath(locale: Locale): string {
+  return PLANS_PATHS[locale as SiteLocale] ?? PLANS_PATHS.en;
+}
+export function planPath(locale: Locale, slug: string): string {
+  return `${plansPath(locale)}${slug}/`;
 }

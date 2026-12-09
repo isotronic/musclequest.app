@@ -1,24 +1,27 @@
 ---
 import { Image } from "astro:assets";
 import PlayBadge from "./PlayBadge.astro";
-import Screenshot from "./Screenshot.astro";
 import icon from "../assets/icon.png";
+import recapEn from "../assets/media/recap-share.webp";
+import recapDe from "../assets/media/de/recap-share.webp";
 import type { HomeContent } from "../content/home/types";
 import type { Locale } from "../i18n/ui";
+// The closing card: the PR moment (the weekly recap share image, UI-H4) beside the last Play badge.
+// The app icon has a gold ring so it doesn't sink into the card (UI-H5).
 const { content, locale } = Astro.props as { content: HomeContent["download"]; locale: Locale };
+const recap = locale === "de" ? recapDe : recapEn;
 ---
-<section id="download" class="px-4 py-20 sm:px-6 md:py-28">
-  <div class="reveal relative mx-auto grid max-w-5xl overflow-hidden rounded-3xl border border-surface-2 bg-surface md:grid-cols-[1fr_auto]">
+<section id="download" class="px-4 pb-14 sm:px-6 md:pb-28">
+  <div class="relative mx-auto grid max-w-5xl items-center gap-10 overflow-hidden rounded-3xl border border-surface-2 bg-surface px-6 py-10 sm:px-10 md:grid-cols-[1fr_auto] md:gap-14 md:py-16 md:pl-14">
     <div aria-hidden="true" class="absolute inset-x-0 top-0 h-1 bg-accent"></div>
-    <div class="px-6 pt-12 text-center sm:px-10 md:py-16 md:pl-14 md:text-left">
-      <Image src={icon} alt="" width={64} height={64} densities={[1, 2]} class="mx-auto size-16 rounded-2xl shadow-lg shadow-black/40 md:mx-0" />
-      <p class="mt-6 text-sm font-semibold tracking-wide text-accent uppercase">{content.eyebrow}</p>
-      <h2 class="mt-2 text-3xl font-bold tracking-tight text-balance md:text-4xl">{content.title}</h2>
+    <div class="text-center md:text-left">
+      <Image src={icon} alt="" width={64} height={64} densities={[1, 2]}
+        class="mx-auto size-16 rounded-2xl ring-2 ring-accent ring-offset-4 ring-offset-surface md:mx-0" />
+      <h2 class="mt-6 md:mt-8 text-3xl font-bold tracking-tight text-balance md:text-5xl">{content.title}</h2>
       <p class="mt-4 max-w-md text-lg text-muted text-pretty max-md:mx-auto">{content.text}</p>
       <div class="mt-8 flex justify-center md:justify-start"><PlayBadge placement="cta" locale={locale} /></div>
     </div>
-    <div class="mx-auto mt-10 w-52 self-end sm:w-56 md:mt-12 md:mr-14 md:w-60">
-      <Screenshot id={content.screenshot} alt={content.screenshotAlt} locale={locale} class="rounded-b-none border-b-0" />
-    </div>
+    <Image src={recap} alt={content.imageAlt} widths={[260, 400, 520, 800]} sizes="(min-width: 768px) 360px, 260px"
+      class="mx-auto h-auto w-48 drop-shadow-2xl sm:w-64 md:w-90 md:rotate-2" />
   </div>
 </section>

@@ -1,0 +1,153 @@
+---
+import { Image } from "astro:assets";
+import type { ImageMetadata } from "astro";
+import { t, type Locale } from "../i18n/ui";
+import AppFrame from "./coach/AppFrame.astro";
+// A short silent loop (6 to 10 s, at most 800 KB per file) in place of a GIF (plan 157).
+// The poster is a real image and is all that shows without JavaScript, under
+// prefers-reduced-motion, and until the loop has scrolled near the viewport: the video has
+// preload="none" and gets its sources only then. A pause button (WCAG 2.2.2) appears once it
+// plays. The default slot is the text equivalent, shown beside or under the video; say there
+// what the loop shows, so nothing is lost without it.
+interface Props {
+  /** The first frame (or the frame that says the most), at 2x the CSS width it shows at. */
+  poster: ImageMetadata;
+  /** AV1 or VP9 WebM, served from public/ (e.g. "/video/logging.webm"). */
+  webm: string;
+  /** The H.264 MP4 fallback, served from public/. */
+  mp4: string;
+  /** The poster's alt. Empty by default, since the slot carries the text equivalent. */
+  alt?: string;
+  locale?: Locale;
+  /** The LCP element: load the poster eagerly with fetchpriority high. */
+  eager?: boolean;
+  sizes?: string;
+  /** "phone" draws the black rounded phone frame the screenshots use; "app" the coach page's AppFrame (a browser window); "plain" none. */
+  frame?: "phone" | "plain" | "app";
+  /** Where the text equivalent sits: "below" (default) or "side" (beside it from md). */
+  caption?: "below" | "side";
+  /**
+   * The pause button: "overlay" (default, over the picture) or "below" (under the picture, right,
+   * with its label visible), for a video whose bottom edge carries burned-in captions.
+   */
+  toggle?: "overlay" | "below";
+  /** A WebVTT captions file in public/ (not shown by default: for a video with captions burned in). */
+  track?: { src: string; srclang: string; label: string };
+  class?: string;
+}
+const { poster, webm, mp4, alt = "", locale = "en", eager = false, sizes = "(min-width: 768px) 320px, 70vw", frame = "plain", caption = "below", toggle = "overlay", track, class: cls = "" } = Astro.props;
+const hasText = Astro.slots.has("default");
+// "app" wraps the picture in the coach page's browser-window frame; otherwise the wrapper is a no-op.
+const Wrap = frame === "app" ? AppFrame : "div";
+const wrapProps = frame === "app" ? { flush: true } : { class: "contents" };
+---
+<figure data-video-loop data-webm={webm} data-mp4={mp4}
+  class:list={["m-0", caption === "side" && hasText && "grid items-center gap-8 md:grid-cols-2", cls]}>
+  <Wrap {...wrapProps}>
+  <div class:list={["relative overflow-hidden", frame === "phone" ? "rounded-[2rem] border-4 border-black bg-black shadow-2xl" : frame === "app" ? "" : "rounded-2xl"]}
+    style={`aspect-ratio: ${poster.width} / ${poster.height}`}>
+    <Image src={poster} alt={alt} widths={[poster.width / 2, poster.width].map(Math.round)} sizes={sizes}
+      loading={eager ? "eager" : "lazy"} fetchpriority={eager ? "high" : "auto"} class="block size-full object-cover" />
+    <video aria-hidden="true" tabindex="-1" muted loop playsinline autoplay preload="none"
+      class="absolute inset-0 size-full object-cover opacity-0 transition-opacity duration-300 motion-reduce:transition-none">{track && <track kind="captions" src={track.src} srclang={track.srclang} label={track.label} />}</video>
+    <!-- In a phone frame the button sits small in the middle of the status bar, where it covers
+         nothing of the app (24 px, the WCAG 2.5.8 minimum); otherwise in the bottom-right corner. -->
+    {toggle === "overlay" && (
+    <button type="button" data-video-toggle hidden
+      class:list={["absolute grid place-items-center rounded-full bg-black/70 text-white hover:bg-black/85",
+        frame === "phone" ? "left-1/2 top-0.5 size-6 -translate-x-1/2 [&_svg]:size-3.5" : "bottom-3 right-3 size-11"]}>
+      <span data-label-pause class="sr-only">{t(locale, "video.pause")}</span>
+      <span data-label-play class="sr-only" hidden>{t(locale, "video.play")}</span>
+      <svg data-icon-pause aria-hidden="true" viewBox="0 0 24 24" class="size-5" fill="currentColor"><path d="M7 5h3.5v14H7zM13.5 5H17v14h-3.5z" /></svg>
+      <svg data-icon-play aria-hidden="true" viewBox="0 0 24 24" class="hidden size-5" fill="currentColor"><path d="M8 5.5v13l10.5-6.5z" /></svg>
+    </button>
+    )}
+  </div>
+  </Wrap>
+  {toggle === "below" ? (
+    <figcaption class="mt-3 flex flex-wrap items-start justify-between gap-x-4 gap-y-2 text-pretty text-muted">
+      <div class="min-w-0 max-w-prose flex-1 basis-48">{hasText && <slot />}</div>
+      <button type="button" data-video-toggle hidden
+        class="flex min-h-11 shrink-0 items-center gap-2 rounded-full border border-surface-2 bg-surface px-4 text-sm font-medium text-text hover:border-text">
+        <svg data-icon-pause aria-hidden="true" viewBox="0 0 24 24" class="size-4" fill="currentColor"><path d="M7 5h3.5v14H7zM13.5 5H17v14h-3.5z" /></svg>
+        <svg data-icon-play aria-hidden="true" viewBox="0 0 24 24" class="hidden size-4" fill="currentColor"><path d="M8 5.5v13l10.5-6.5z" /></svg>
+        <span data-label-pause>{t(locale, "video.pause")}</span>
+        <span data-label-play hidden>{t(locale, "video.play")}</span>
+      </button>
+    </figcaption>
+  ) : hasText && <figcaption class:list={["max-w-prose text-pretty text-muted", caption === "below" && "mt-4"]}><slot /></figcaption>}
+</figure>
+
+<script>
+  // Starts each loop once it is near the viewport, pauses it out of view, and never plays under
+  // prefers-reduced-motion. A visitor's pause sticks until they press play.
+  const reduce = matchMedia("(prefers-reduced-motion: reduce)");
+  document.querySelectorAll<HTMLElement>("[data-video-loop]").forEach((figure) => {
+    const video = figure.querySelector("video")!;
+    const button = figure.querySelector<HTMLButtonElement>("[data-video-toggle]")!;
+    let loaded = false;
+    let visible = false;
+    let userPaused = false;
+
+    const show = (playing: boolean) => {
+      button.querySelector<HTMLElement>("[data-label-pause]")!.hidden = !playing;
+      button.querySelector<HTMLElement>("[data-label-play]")!.hidden = playing;
+      button.querySelector<SVGElement>("[data-icon-pause]")!.classList.toggle("hidden", !playing);
+      button.querySelector<SVGElement>("[data-icon-play]")!.classList.toggle("hidden", playing);
+    };
+    const load = () => {
+      if (loaded) return;
+      loaded = true;
+      for (const [src, type] of [[figure.dataset.webm, "video/webm"], [figure.dataset.mp4, "video/mp4"]]) {
+        if (!src) continue;
+        const source = document.createElement("source");
+        source.src = src;
+        source.type = type!;
+        video.append(source);
+      }
+      video.load();
+    };
+    const sync = () => {
+      if (reduce.matches) {
+        video.pause();
+        video.classList.add("opacity-0");
+        button.hidden = true;
+        return;
+      }
+      if (!visible) {
+        video.pause();
+        return;
+      }
+      load();
+      button.hidden = false;
+      if (userPaused) return;
+      video.play().catch(() => {
+        // Autoplay refused (data saver, a browser setting): the poster stays and the button offers play.
+        show(false);
+      });
+    };
+
+    video.addEventListener("playing", () => {
+      video.classList.remove("opacity-0");
+      show(true);
+    });
+    video.addEventListener("pause", () => show(false));
+    button.addEventListener("click", () => {
+      if (video.paused) {
+        userPaused = false;
+        sync();
+      } else {
+        userPaused = true;
+        video.pause();
+      }
+    });
+    reduce.addEventListener("change", sync);
+    new IntersectionObserver(
+      ([entry]) => {
+        visible = entry.isIntersecting;
+        sync();
+      },
+      { rootMargin: "200px 0px" },
+    ).observe(figure);
+  });
+</script>

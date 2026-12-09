@@ -1,0 +1,23 @@
+---
+import Band from "../Band.astro";
+import type { CoachContent } from "../../content/coach/types";
+// "Compared with what you use now" (CPY-C2) on the warm band, one of the page's two bands,
+// so the reasons to switch read as a statement rather than one more feature list. No competitor
+// is named. Not a sequence, so the rows carry no numbers.
+interface Props { content: CoachContent["why"] }
+const { content } = Astro.props;
+---
+<Band tone="warm" id="why" labelledby="why-title">
+  <div class="mx-auto mb-12 max-w-2xl text-center">
+    <h2 id="why-title" class="text-3xl font-bold tracking-tight text-balance md:text-4xl">{content.title}</h2>
+    <p class="mt-4 text-lg text-muted text-pretty">{content.intro}</p>
+  </div>
+  <ul class="divide-y divide-band-muted/25 border-y border-band-muted/25">
+    {content.items.map((item) => (
+      <li class="grid gap-2 py-6 md:grid-cols-[minmax(0,1fr)_minmax(0,2fr)] md:gap-8 md:py-7">
+        <h3 class="text-xl font-bold tracking-tight text-accent-text text-balance">{item.title}</h3>
+        <p class="max-w-prose text-lg text-pretty md:pt-0.5">{item.text}</p>
+      </li>
+    ))}
+  </ul>
+</Band>

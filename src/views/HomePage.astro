@@ -6,28 +6,46 @@ import SectionHeading from "../components/SectionHeading.astro";
 import FeatureBlock from "../components/FeatureBlock.astro";
 import PrivacySection from "../components/PrivacySection.astro";
 import FeatureGrid from "../components/FeatureGrid.astro";
+import FounderStrip from "../components/FounderStrip.astro";
+import ProofStrip from "../components/ProofStrip.astro";
+import Band from "../components/Band.astro";
 import Faq from "../components/Faq.astro";
 import DownloadCta from "../components/DownloadCta.astro";
 import Lightbox from "../components/Lightbox.astro";
+import photo from "../assets/photos/barbell-pull.jpg";
 import { getHome } from "../content/home";
+import { quotesFor } from "../data/proof";
 import { faqJsonLd, mobileAppJsonLd } from "../lib/seo";
 import type { SiteLocale } from "../i18n/ui";
+// Plan 157's home structure (plan 159: no coach band, the trainer link is in the bento): hero, two
+// features with loops, the privacy band, the founder strip, the bento grid, quotes (only once there are some), the photo band, the FAQ and the closing card.
 interface Props { locale: SiteLocale }
 const { locale } = Astro.props;
 const home = getHome(locale);
+const hasQuotes = quotesFor(locale).length > 0;
 ---
 <BaseLayout locale={locale} title={home.meta.title} description={home.meta.description} path="/"
   jsonLd={[mobileAppJsonLd(), faqJsonLd(home.faq.items)]}>
   <Hero content={home.hero} locale={locale} />
-  <Section id="features" tone="surface">
+  <Section id="features" class="max-md:py-12">
     <span id="screenshots"></span><!-- legacy anchor from the old site -->
     <SectionHeading title={home.features.intro.title} intro={home.features.intro.text} />
-    <div class="space-y-24 md:space-y-32">
+    <div class="space-y-16 md:space-y-32">
       {home.features.blocks.map((b, i) => <FeatureBlock block={b} flip={i % 2 === 1} locale={locale} />)}
     </div>
   </Section>
-  <PrivacySection content={home.privacy} />
-  <FeatureGrid content={home.more} />
+  <PrivacySection content={home.privacy} locale={locale} />
+  <FounderStrip content={home.founder} locale={locale} />
+  <FeatureGrid content={home.more} locale={locale} />
+  {hasQuotes && (
+    <Section id="quotes" class="pt-0 md:pt-0"><ProofStrip show="quotes" locale={locale} /></Section>
+  )}
+  <Band tone="photo" image={photo} imagePosition="72% 20%" imagePositionMd="center 40%" scrim="text" labelledby="photo-title" class="pt-40 md:py-36">
+    <div class="max-w-md">
+      <h2 id="photo-title" class="text-3xl font-bold tracking-tight text-balance md:text-5xl">{home.photo.title}</h2>
+      <p class="mt-4 text-lg text-pretty md:text-xl">{home.photo.text}</p>
+    </div>
+  </Band>
   <Faq content={home.faq} locale={locale} />
   <DownloadCta content={home.download} locale={locale} />
   <Lightbox locale={locale} />

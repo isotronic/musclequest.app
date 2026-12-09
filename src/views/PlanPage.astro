@@ -1,0 +1,113 @@
+---
+import BaseLayout from "../layouts/BaseLayout.astro";
+import PlayBadge from "../components/PlayBadge.astro";
+import { allPlans, equipmentLabel, formatRest, introFor, planMetaDescription, planMetaTitle, setsTimesReps, type PlanData } from "../lib/plans";
+import { htmlLang, localePath, planPath, plansPath, t, type SiteLocale } from "../i18n/ui";
+import { breadcrumbJsonLd, playUrl, webPageJsonLd } from "../lib/seo";
+// One premade plan: who it is for, the facts, every workout as a table, and how to get it in the app (plan 157, Task 6).
+interface Props { locale: SiteLocale; plan: PlanData }
+const { locale, plan } = Astro.props;
+const name = plan.name[locale];
+const { intro } = introFor(locale, plan.slug);
+const title = planMetaTitle(plan, locale);
+const description = planMetaDescription(plan, locale);
+const path = planPath(locale, plan.slug);
+const facts = [
+  { label: t(locale, "plans.fact.level"), value: t(locale, `plans.level.${plan.level}`) },
+  { label: t(locale, "plans.fact.goal"), value: t(locale, `plans.goal.${plan.goal}`) },
+  { label: t(locale, "plans.fact.days"), value: String(plan.daysPerWeek) },
+  { label: t(locale, "plans.fact.minutes"), value: t(locale, "plans.minutes").replace("{n}", String(plan.sessionMinutes)) },
+  { label: t(locale, "plans.fact.equipment"), value: equipmentLabel(plan, locale) },
+];
+const others = allPlans().filter((p) => p.slug !== plan.slug).slice(0, 3);
+const cols = [t(locale, "plans.col.exercise"), t(locale, "plans.col.sets"), t(locale, "plans.col.warmup"), t(locale, "plans.col.rest")];
+---
+<BaseLayout locale={locale} title={title} description={description} path={planPath("en", plan.slug)}
+  pagePaths={{ en: planPath("en", plan.slug), de: planPath("de", plan.slug) }}
+  jsonLd={[
+    webPageJsonLd({ name: title, description, path, inLanguage: htmlLang(locale) }),
+    breadcrumbJsonLd([
+      { name: t(locale, "breadcrumb.home"), path: localePath(locale, "/") },
+      { name: t(locale, "plans.title"), path: plansPath(locale) },
+      { name, path },
+    ]),
+  ]}>
+  <div class="mx-auto max-w-4xl px-4 py-14 sm:px-6 md:py-20">
+    <nav aria-label={t(locale, "breadcrumb.label")} class="mb-6 text-sm text-muted">
+      <ol class="flex flex-wrap gap-x-2">
+        <li><a href={localePath(locale, "/")} class="hover:text-accent-text">{t(locale, "breadcrumb.home")}</a></li>
+        <li aria-hidden="true">/</li>
+        <li><a href={plansPath(locale)} class="hover:text-accent-text">{t(locale, "plans.title")}</a></li>
+      </ol>
+    </nav>
+    <h1 class="text-4xl font-bold tracking-tight text-balance break-words hyphens-auto md:text-5xl" lang={htmlLang(locale)}>{name}</h1>
+    <p class="mt-5 max-w-2xl text-lg text-pretty text-muted md:text-xl">{intro}</p>
+    <dl class="mt-8 grid grid-cols-2 gap-3 sm:grid-cols-3 md:grid-cols-5">
+      {facts.map((f) => (
+        <div class="min-w-0 rounded-2xl border border-surface-2/70 bg-surface px-4 py-3 hyphens-auto">
+          <dt class="text-xs font-medium uppercase tracking-wide text-muted">{f.label}</dt>
+          <dd class="mt-1 font-semibold text-pretty">{f.value}</dd>
+        </div>
+      ))}
+    </dl>
+    <p class="mt-4 text-sm text-muted">{t(locale, "plans.get.path").replace("{name}", name)}</p>
+    <p class="mt-6"><a href={playUrl(`plan-${plan.slug}`)} rel="noopener" class="inline-block rounded-full bg-accent px-6 py-3 font-semibold text-on-accent hover:bg-accent-hover">{t(locale, "plans.get.cta")}</a></p>
+
+    <section aria-labelledby="workouts" class="mt-14 md:mt-20">
+      <h2 id="workouts" class="text-2xl font-bold tracking-tight md:text-3xl">{t(locale, "plans.workouts")}</h2>
+      <p class="mt-2 max-w-2xl text-muted text-pretty">{t(locale, "plans.workoutsIntro")}</p>
+      <div class="mt-8 space-y-10">
+        {plan.workouts.map((w) => (
+          <div>
+            <h3 class="text-xl font-semibold text-pretty">{w.name[locale]}</h3>
+            <table class="mt-3 w-full border-collapse text-left sm:table-fixed">
+              <colgroup class="max-sm:hidden"><col /><col class="w-28" /><col class="w-32" /><col class="w-36" /></colgroup>
+              <caption class="sr-only">{w.name[locale]}</caption>
+              <thead class="max-sm:sr-only">
+                <tr class="border-b border-surface-2 text-sm text-muted">
+                  {cols.map((c) => <th scope="col" class="py-2 pr-4 font-medium">{c}</th>)}
+                </tr>
+              </thead>
+              <tbody>
+                {w.exercises.map((e) => (
+                  <tr class="border-b border-surface-2/70 max-sm:grid max-sm:grid-cols-3 max-sm:gap-x-3 max-sm:py-3">
+                    <th scope="row" class="py-3 pr-4 font-medium text-pretty max-sm:col-span-3 max-sm:py-0 max-sm:pb-1">{e.name[locale]}</th>
+                    <td class="py-3 pr-4 tabular-nums max-sm:py-0 max-sm:pr-0" data-label={cols[1]}>
+                      <span class="sm:hidden mb-0.5 block text-xs text-muted">{cols[1]}</span>{setsTimesReps(e)}
+                    </td>
+                    <td class="py-3 pr-4 tabular-nums max-sm:py-0 max-sm:pr-0" data-label={cols[2]}>
+                      <span class="sm:hidden mb-0.5 block text-xs text-muted">{cols[2]}</span>{e.warmupSets > 0 ? e.warmupSets : t(locale, "plans.warmupNone")}
+                    </td>
+                    <td class="py-3 tabular-nums max-sm:py-0" data-label={cols[3]}>
+                      <span class="sm:hidden mb-0.5 block text-xs text-muted">{cols[3]}</span>{formatRest(e.restSeconds, locale)}
+                    </td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
+        ))}
+      </div>
+    </section>
+
+    <section aria-labelledby="get" class="mt-14 rounded-3xl border border-surface-2 bg-surface p-6 sm:p-8 md:mt-20">
+      <h2 id="get" class="text-2xl font-bold tracking-tight">{t(locale, "plans.get.title")}</h2>
+      <p class="mt-3 max-w-2xl text-pretty text-muted">{t(locale, "plans.get.text").replace("{name}", name)}</p>
+      <p class="mt-3 max-w-2xl text-pretty text-muted">{t(locale, "plans.get.note")}</p>
+      <div class="mt-6"><PlayBadge placement={`plan-${plan.slug}`} locale={locale} /></div>
+    </section>
+
+    <section aria-labelledby="more" class="mt-14 md:mt-20">
+      <h2 id="more" class="text-2xl font-bold tracking-tight">{t(locale, "plans.more")}</h2>
+      <ul class="mt-5 grid gap-3 sm:grid-cols-3">
+        {others.map((p) => (
+          <li><a href={planPath(locale, p.slug)} class="block h-full rounded-2xl border border-surface-2/70 bg-surface p-4 hover:border-accent">
+            <span class="font-semibold text-pretty">{p.name[locale]}</span>
+            <span class="mt-1 block text-sm text-muted">{t(locale, "plans.card.days").replace("{n}", String(p.daysPerWeek))}</span>
+          </a></li>
+        ))}
+      </ul>
+      <p class="mt-6"><a href={plansPath(locale)} class="font-medium text-accent-text underline underline-offset-4 hover:no-underline">{t(locale, "plans.all")}</a></p>
+    </section>
+  </div>
+</BaseLayout>

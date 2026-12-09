@@ -26,6 +26,16 @@ describe("t", () => {
     expect(t("de", "nav.how")).toBe("So funktioniert es");
     expect(t("de", "nav.signIn")).toBe("Anmelden");
     expect(t("de", "nav.requestAccess")).toBe("Zugang anfragen");
+    expect(t("en", "nav.pricing")).toBe("Pricing");
+    expect(t("de", "nav.pricing")).toBe("Preise");
+    expect(t("en", "nav.getAppShort")).toBe("Get the app");
+    expect(t("de", "nav.getAppShort")).toBe("App holen");
+  });
+  test("plan pages say what the button does and where the plan is in the app (UI-P1)", () => {
+    expect(t("en", "plans.get.cta")).toBe("Get the free app to run this plan");
+    expect(t("de", "plans.get.cta")).toBe("Hol dir die kostenlose App für diesen Plan");
+    expect(t("en", "plans.get.path")).toBe("In the app: Plans, Premade plans, {name}.");
+    expect(t("de", "plans.get.path")).toBe("In der App: Pläne, Vorgefertigte Pläne, {name}.");
   });
   test("placeholders survive translation", () => {
     for (const [key, value] of Object.entries(en)) {
@@ -36,6 +46,11 @@ describe("t", () => {
 });
 
 describe("localePath", () => {
+  test("keeps a query string after the path", () => {
+    expect(localePath("en", "/coach/?src=home")).toBe("/coach/?src=home");
+    expect(localePath("de", "/coach/?src=home")).toBe("/de/coach/?src=home");
+    expect(localePath("de", "/coach?src=home#request")).toBe("/de/coach/?src=home#request");
+  });
   test("default locale has no prefix", () => {
     expect(localePath("en", "/help/")).toBe("/help/");
     expect(localePath("en", "/")).toBe("/");

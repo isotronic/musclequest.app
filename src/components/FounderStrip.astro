@@ -1,0 +1,22 @@
+---
+import { Image } from "astro:assets";
+import joseph from "../assets/photos/joseph.jpg";
+import { localePath, type Locale } from "../i18n/ui";
+import type { HomeContent } from "../content/home/types";
+// "Why is it free?" (CPY-H8): the person behind the app and the reason nothing is for sale, with a
+// link to every update since 2024. One slim row on a desk, stacked on a phone. The photo is
+// decorative here: the text names Joseph.
+interface Props { content: HomeContent["founder"]; locale: Locale }
+const { content, locale } = Astro.props;
+---
+<section aria-labelledby="founder-title" class="px-4 py-14 sm:px-6 md:py-20">
+  <div class="mx-auto flex max-w-3xl flex-col gap-5 sm:flex-row sm:items-start sm:gap-6">
+    <Image src={joseph} alt="" width={128} height={128} widths={[64, 128]} sizes="64px" loading="lazy"
+      class="size-16 shrink-0 rounded-full object-cover ring-2 ring-accent/60" />
+    <div>
+      <h2 id="founder-title" class="text-xl font-bold tracking-tight">{content.title}</h2>
+      <p class="mt-2 text-muted text-pretty">{content.text}</p>
+      <p class="mt-3"><a href={localePath(locale, "/changelog/")} class="font-semibold text-accent-text underline underline-offset-4 hover:no-underline">{content.link}</a></p>
+    </div>
+  </div>
+</section>

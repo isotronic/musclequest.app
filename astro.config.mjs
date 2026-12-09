@@ -1,7 +1,7 @@
 import { defineConfig } from "astro/config";
 import sitemap from "@astrojs/sitemap";
 import tailwindcss from "@tailwindcss/vite";
-import { existsSync, renameSync, rmdirSync } from "node:fs";
+import { existsSync, readFileSync, renameSync, rmdirSync } from "node:fs";
 import { fileURLToPath } from "node:url";
 
 // Cloudflare Pages serves the nearest 404.html for a missing path, so /de/... misses need dist/de/404.html.
@@ -25,6 +25,12 @@ const PAIRED_SLUGS = [
   ["https://musclequest.app/imprint/", "https://musclequest.app/de/impressum/"],
   ["https://musclequest.app/privacy-policy/", "https://musclequest.app/de/datenschutz/"],
   ["https://musclequest.app/terms/", "https://musclequest.app/de/nutzungsbedingungen/"],
+  // The premade plan pages: /plans/ and /plans/<slug>/ against /de/plaene/ and /de/plaene/<slug>/ (src/content/plans.json).
+  ["https://musclequest.app/plans/", "https://musclequest.app/de/plaene/"],
+  ...JSON.parse(readFileSync(new URL("./src/content/plans.json", import.meta.url), "utf8")).plans.map((p) => [
+    `https://musclequest.app/plans/${p.slug}/`,
+    `https://musclequest.app/de/plaene/${p.slug}/`,
+  ]),
 ];
 
 export default defineConfig({

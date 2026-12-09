@@ -121,7 +121,7 @@ describe("reduce", () => {
     expect(reduce(sending, { type: "failed", kind: "turnstile" })).toEqual({ ...sending, status: "idle", formError: "turnstile", resetTurnstile: true });
   });
 
-  test.each(["network", "server"] as const)("failed(%s) keeps idle with its sentence, the same values and a widget reset", (kind) => {
+  test.each(["network", "server", "rateLimited"] as const)("failed(%s) keeps idle with its sentence, the same values and a widget reset", (kind) => {
     const next = reduce(sending, { type: "failed", kind });
     expect(next).toEqual({ ...sending, status: "idle", formError: kind, resetTurnstile: true });
     expect(next.values).toBe(sending.values);
@@ -142,7 +142,7 @@ describe("reduce", () => {
   });
 
   test("every failure kind asks for a widget reset", () => {
-    for (const kind of ["network", "server", "turnstile", "invalid"] as const) {
+    for (const kind of ["network", "server", "turnstile", "invalid", "rateLimited"] as const) {
       expect(reduce(sending, { type: "failed", kind }).resetTurnstile).toBe(true);
     }
   });
@@ -160,11 +160,13 @@ describe("eventForResponse", () => {
   test("400 turnstile_failed is a turnstile failure", () => {
     expect(eventForResponse(400, { ok: false, code: "turnstile_failed" })).toEqual({ type: "failed", kind: "turnstile" });
   });
+  test.each([[{ ok: false, code: "rate_limited" }], [null]])("429 %j is rate limited", (body) => {
+    expect(eventForResponse(429, body)).toEqual({ type: "failed", kind: "rateLimited" });
+  });
   test("400 invalid_body carries the field", () => {
     expect(eventForResponse(400, { ok: false, code: "invalid_body", field: "email" })).toEqual({ type: "failed", kind: "invalid", field: "email" });
   });
   test.each([
-    [429, { ok: false, code: "rate_limited" }],
     [500, { ok: false, code: "server_error" }],
     [400, null],
     [404, "Not found"],

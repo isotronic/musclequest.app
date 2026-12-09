@@ -2,8 +2,8 @@
 import { absoluteUrl } from "../lib/seo";
 import { ogLocale, type Locale } from "../i18n/ui";
 type Alternate = { hreflang: string; href: string; ogLocale?: string };
-interface Props { title: string; description: string; path: string; locale: Locale; alternates?: Alternate[]; jsonLd?: object[]; noindex?: boolean; ogImage?: string }
-const { title, description, path, locale, alternates = [], jsonLd = [], noindex = false, ogImage = "/og-image.png" } = Astro.props;
+interface Props { title: string; description: string; path: string; locale: Locale; alternates?: Alternate[]; jsonLd?: object[]; noindex?: boolean; ogImage?: string; themeColor?: string }
+const { title, description, path, locale, alternates = [], jsonLd = [], noindex = false, ogImage = "/og-image.png", themeColor = "#22222d" } = Astro.props;
 const og = ogLocale(locale);
 const canonical = absoluteUrl(path);
 const image = absoluteUrl(ogImage);
@@ -27,7 +27,7 @@ const image = absoluteUrl(ogImage);
 <meta name="twitter:title" content={title} />
 <meta name="twitter:description" content={description} />
 <meta name="twitter:image" content={image} />
-<meta name="theme-color" content="#22222d" />
+<meta name="theme-color" content={themeColor} />
 <link rel="icon" type="image/png" href="/favicon.png" />
 <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
 <link rel="manifest" href="/site.webmanifest" />

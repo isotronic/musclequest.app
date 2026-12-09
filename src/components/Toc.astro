@@ -5,20 +5,22 @@ interface Props {
   label: string;
   groups?: (Item & { items: Item[] })[];
   items?: Item[];
+  /** Inside the phone dialog or a noscript list: no sticky, height cap or inner scroll. */
+  embedded?: boolean;
 }
-const { label, groups, items } = Astro.props;
+const { label, groups, items, embedded = false } = Astro.props;
 const itemClass =
-  "-ml-px block border-l-2 border-transparent py-1 pl-3 text-muted hover:text-accent data-[active]:border-accent data-[active]:font-medium data-[active]:text-accent";
+  "-ml-px block border-l-2 border-transparent py-1 pl-3 text-muted hover:text-accent-text data-[active]:border-accent data-[active]:font-medium data-[active]:text-accent-text";
 ---
 
-<nav aria-label={label} data-toc class="sticky top-24 max-h-[calc(100dvh-7rem)] overflow-y-auto pr-2 text-sm">
+<nav aria-label={label} data-toc class:list={["text-sm", embedded ? "" : "sticky top-24 max-h-[calc(100dvh-7rem)] overflow-y-auto pr-2"]}>
   {groups &&
     groups.map((g) => (
       <div class="mb-5" data-toc-group>
         <a
           href={`#${g.id}`}
           data-toc-group-link
-          class="font-semibold text-text hover:text-accent data-[active]:text-accent"
+          class="font-semibold text-text hover:text-accent-text data-[active]:text-accent-text"
         >
           {g.title}
         </a>
@@ -49,8 +51,12 @@ const itemClass =
 <script>
   import { activeId } from "../lib/scrollspy";
 
-  const nav = document.querySelector<HTMLElement>("[data-toc]");
-  if (nav) {
+  // The phone "Jump to" selects need this script to do anything, so they show only once it runs (A11Y-01);
+  // without JavaScript the page's noscript contents list stands in.
+  document.querySelectorAll<HTMLElement>("[data-toc-jump]").forEach((el) => (el.hidden = false));
+
+  // The desktop menu and the phone dialog's copy each get their own highlight and visibility sync.
+  document.querySelectorAll<HTMLElement>("[data-toc]").forEach((nav) => {
     const byHash = (a: HTMLAnchorElement) => document.getElementById(decodeURIComponent(a.hash.slice(1)));
     const links = [...nav.querySelectorAll<HTMLAnchorElement>("a[data-toc-item]")];
     // Spy targets in document order. A group heading counts as its first topic, so jumping to a group
@@ -120,5 +126,5 @@ const itemClass =
     addEventListener("resize", schedule);
     document.addEventListener("input", schedule); // the help filter changes which sections exist
     update();
-  }
+  });
 </script>

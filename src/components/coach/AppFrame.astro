@@ -1,0 +1,31 @@
+---
+// The coach page's one frame for the product (plan 157, layout A): a browser window at the full
+// content width with a slim top bar (three dots and the coach app's address), the same radius,
+// border and shadow wherever it appears. The slot is the window's body: a crop sits centred on its
+// dotted surface (CroppedShot with `framed`), the demo video fills it edge to edge (`flush`).
+interface Props {
+  /** The body has no padding and no dotted surface: for the video, which fills the window. */
+  flush?: boolean;
+  class?: string;
+  bodyClass?: string;
+}
+const { flush = false, class: cls = "", bodyClass = "" } = Astro.props;
+---
+<div class:list={["overflow-hidden rounded-2xl border border-surface-2 bg-surface shadow-2xl shadow-black/25", cls]}>
+  <div aria-hidden="true" class="relative flex h-8 items-center gap-1.5 border-b border-surface-2 px-3.5 sm:h-9">
+    <span class="size-2.5 rounded-full bg-surface-2"></span>
+    <span class="size-2.5 rounded-full bg-surface-2"></span>
+    <span class="size-2.5 rounded-full bg-surface-2"></span>
+    <span class="absolute inset-x-0 mx-auto w-max rounded-md bg-bg px-3 py-0.5 text-xs text-muted sm:px-6">coach.musclequest.app</span>
+  </div>
+  <div class:list={["relative", !flush && "frame-canvas", bodyClass]}><slot /></div>
+</div>
+
+<style>
+  /* A faint dot grid, the coach app's canvas: the space around a narrow crop reads as the window,
+     not as a gap. Built from the theme's chrome colour, so it follows the theme. */
+  .frame-canvas {
+    background-image: radial-gradient(circle at 1px 1px, var(--color-surface-2) 1px, transparent 0);
+    background-size: 20px 20px;
+  }
+</style>

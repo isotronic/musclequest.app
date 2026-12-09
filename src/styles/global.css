@@ -1,15 +1,118 @@
 @import "tailwindcss";
 
+/*
+ * Design tokens (plan 157, README "Design"). The @theme block is the dark palette every app page
+ * uses. The coach page (<body data-variant="coach">) overrides the colours with a light canvas,
+ * and with the dark palette again when the visitor picks dark (<html data-theme="dark">, set by
+ * the inline script in BaseLayout before paint). src/styles/contrast.test.ts reads the three
+ * colour blocks below from this file and checks every text pair at 4.5:1, so keep each value on
+ * its own line as `--color-name: #rrggbb;`.
+ *
+ * Roles: `accent` is the gold fill (buttons, rails, marks); text on it is `on-accent`. Gold as
+ * text or an icon is `accent-text`, which is the same gold on dark and a darker amber on light.
+ * `band`, `band-text` and `band-muted` are the warm full-bleed band (Band.astro), the same in
+ * every theme; `on-accent-muted` is secondary text on a gold band; `scrim` darkens a photo band
+ * (at --band-scrim-alpha) so its text passes over any photo, white included.
+ */
 @theme {
   --color-bg: #22222d;
   --color-surface: #2a2a36;
   --color-surface-2: #3a3a4a;
   --color-accent: #ebaa39;
   --color-accent-hover: #d19530;
+  --color-accent-text: #ebaa39;
+  --color-on-accent: #22222d;
   --color-danger: #e74043;
   --color-text: #ecedee;
   --color-muted: #9ba1a6;
+  --color-band: #3b2c1c;
+  --color-band-text: #f3e9d8;
+  --color-band-muted: #c8b597;
+  --color-on-accent-muted: #4a3812;
+  --color-scrim: #1c150d;
   --font-sans: "Inter Variable", ui-sans-serif, system-ui, sans-serif;
+
+  /* The hero headline: text-5xl on a phone up to text-7xl on a desktop, and never wider than the
+     window allows at a larger browser text size (A11Y-02): the clamp grows with the root, 13vw caps it. */
+  --text-hero: min(clamp(3rem, 2.25rem + 3.2vw, 4.5rem), 13vw);
+  --text-hero--line-height: 1.02;
+  --text-hero--letter-spacing: -0.035em;
+  /* Vertical rhythm between sections (py-section): 4rem on a phone up to 7rem. */
+  --spacing-section: clamp(4rem, 2.75rem + 5vw, 7rem);
+}
+
+/* The coach page: a light neutral canvas with gold accents (plan 157, D1). */
+body[data-variant="coach"] {
+  --color-bg: #f4f4f6;
+  --color-surface: #ffffff;
+  --color-surface-2: #e4e4ea;
+  --color-accent-text: #8a5a00;
+  --color-text: #1f1f29;
+  --color-muted: #5f6070;
+}
+
+/* The coach page in dark: the app pages' palette. */
+html[data-theme="dark"] body[data-variant="coach"] {
+  --color-bg: #22222d;
+  --color-surface: #2a2a36;
+  --color-surface-2: #3a3a4a;
+  --color-accent-text: #ebaa39;
+  --color-text: #ecedee;
+  --color-muted: #9ba1a6;
+}
+
+/*
+ * Bands (Band.astro): each tone rebinds the text roles for what sits inside it, so the usual
+ * utilities (text-text, text-muted, text-accent-text, bg-bg) read right on the band's colour.
+ */
+:root {
+  --band-scrim-alpha: 0.8;
+}
+[data-band="warm"] {
+  --color-bg: var(--color-band);
+  --color-text: var(--color-band-text);
+  --color-muted: var(--color-band-muted);
+  --color-accent-text: var(--color-accent);
+  color-scheme: dark;
+}
+[data-band="gold"] {
+  --color-bg: var(--color-accent);
+  --color-text: var(--color-on-accent);
+  --color-muted: var(--color-on-accent-muted);
+  --color-accent-text: var(--color-on-accent);
+  color-scheme: light;
+}
+/*
+ * A photo band's "text" scrim (Band scrim="text"): --band-scrim-alpha (the contrast test's worst
+ * case) wherever the text can be, the bottom 22rem on a phone and the left max(45%, 32rem) from md,
+ * then fading out so the rest of the photo reads as a photo.
+ */
+.band-photo-scrim {
+  --scrim-at-text: color-mix(in srgb, var(--color-scrim) calc(var(--band-scrim-alpha) * 100%), transparent);
+  background: linear-gradient(to top, var(--scrim-at-text) 0, var(--scrim-at-text) 22rem, transparent 34rem);
+}
+@media (min-width: 48rem) {
+  .band-photo-scrim {
+    background: linear-gradient(to right, var(--scrim-at-text) 0, var(--scrim-at-text) max(45%, 32rem), transparent max(80%, 52rem));
+  }
+}
+[data-band="photo"] {
+  --color-bg: var(--color-scrim);
+  --color-text: var(--color-band-text);
+  --color-muted: var(--color-band-muted);
+  --color-accent-text: var(--color-accent);
+  color-scheme: dark;
+}
+
+/* A coach crop shows its light or its dark capture, following the page theme (CroppedShot). */
+[data-theme-shot="dark"] {
+  display: none;
+}
+html[data-theme="dark"] [data-theme-shot="light"] {
+  display: none;
+}
+html[data-theme="dark"] [data-theme-shot="dark"] {
+  display: block;
 }
 
 @layer base {
@@ -17,11 +120,14 @@
     color-scheme: dark;
     scroll-padding-top: 5rem;
   }
+  html:has(body[data-variant="coach"]):not([data-theme="dark"]) {
+    color-scheme: light;
+  }
   body {
     @apply bg-bg font-sans text-text antialiased;
   }
   :focus-visible {
-    outline: 2px solid var(--color-accent);
+    outline: 2px solid var(--color-accent-text);
     outline-offset: 3px;
     border-radius: 4px;
   }
