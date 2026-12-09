@@ -30,18 +30,19 @@ const plans = PRICE_PLANS.map((plan) => {
 ---
 <Section id="pricing" rhythm>
   <SectionHeading title={pricing.title} intro={pricing.intro} />
-  <ul class="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+  <!-- Two by two from the narrowest phone (plan 160: half the page length of four stacked cards). -->
+  <ul class="grid grid-cols-2 gap-3 sm:gap-4 lg:grid-cols-4">
     {plans.map((p) => (
-      <li class="flex flex-col rounded-2xl border border-surface-2 bg-surface p-6">
+      <li class="flex min-w-0 flex-col rounded-2xl border border-surface-2 bg-surface p-4 hyphens-auto sm:p-6">
         <h3 class="text-lg font-bold tracking-tight">{p.name}</h3>
         <p class="mt-1 text-sm text-muted">{p.clients}</p>
-        <p class="mt-6 flex flex-wrap items-baseline gap-x-2">
+        <p class="mt-4 flex flex-wrap items-baseline gap-x-2 sm:mt-6">
           {p.paid && perMonthBefore && <span class="text-muted">{perMonthBefore}</span>}
-          <span class="text-4xl font-extrabold tracking-tight tabular-nums">{p.price}</span>
+          <span class="text-3xl font-extrabold tracking-tight tabular-nums sm:text-4xl">{p.price}</span>
           {p.paid && perMonthAfter && <span class="text-muted">{perMonthAfter}</span>}
         </p>
         {p.perYear ? <p class="mt-2 text-sm text-muted text-pretty">{p.perYear}</p> : <p class="mt-2 text-sm text-muted text-pretty">{pricing.freeNote}</p>}
-        {p.founding && <div class="mt-auto pt-6"><p class="border-t border-surface-2 pt-4 text-sm font-semibold text-accent-text text-pretty">{p.founding}</p></div>}
+        {p.founding && <div class="mt-auto pt-4 sm:pt-6"><p class="border-t border-surface-2 pt-3 sm:pt-4 text-sm font-semibold text-accent-text text-pretty">{p.founding}</p></div>}
       </li>
     ))}
   </ul>

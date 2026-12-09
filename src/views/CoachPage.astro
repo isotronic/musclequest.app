@@ -6,7 +6,7 @@ import Section from "../components/Section.astro";
 import SectionHeading from "../components/SectionHeading.astro";
 import CoachFeatureBlock from "../components/coach/CoachFeatureBlock.astro";
 import WhySwitch from "../components/coach/WhySwitch.astro";
-import ClientColumns from "../components/coach/ClientColumns.astro";
+import FoundingOffer from "../components/coach/FoundingOffer.astro";
 import PriceTable from "../components/coach/PriceTable.astro";
 import EarlyAccess from "../components/coach/EarlyAccess.astro";
 import Faq from "../components/Faq.astro";
@@ -16,8 +16,9 @@ import { coachContent } from "../content/coach";
 import { PILOT_SPOTS } from "../content/coach/offer";
 import { faqJsonLd, softwareApplicationJsonLd } from "../lib/seo";
 import type { SiteLocale } from "../i18n/ui";
-// The coach landing page (spec 09, plan 157): hero, how it works (the demo video and 3 steps), why
-// switch, 4 features with crops, the clients' app, the price table, the founding offer with the form, FAQ, closing.
+// The coach landing page (spec 09, plan 157, reordered in plan 160 for phones): hero, how it works
+// (stills on a phone, the demo video from md, and 3 steps), the founding offer with the founder,
+// why switch with the clients' app, 3 features with crops, the price table, the form, FAQ, closing.
 // Layout A: one grid (max-w-6xl), every coach screenshot in the same AppFrame at that width,
 // centred section headings, py-section between sections, two bands (why, clients).
 // The page is indexed (the launch gate has passed).
@@ -30,16 +31,16 @@ const spots = coach.early.spots.replace("{n}", String(PILOT_SPOTS ?? ""));
   ogImage="/og-coach.png" jsonLd={[softwareApplicationJsonLd(), faqJsonLd(coach.faq.items)]}>
   <CoachHero content={coach.hero} spots={spots} locale={locale} />
   <Steps content={coach.how} locale={locale} />
-  <WhySwitch content={coach.why} />
+  <FoundingOffer early={coach.early} spots={spots} locale={locale} />
+  <WhySwitch content={coach.why} locale={locale} />
   <Section id="features" rhythm>
     <SectionHeading title={coach.features.title} />
-    <div class="space-y-20 md:space-y-28">
+    <div class="space-y-14 md:space-y-28">
       {coach.features.blocks.map((b) => <CoachFeatureBlock block={b} locale={locale} />)}
     </div>
   </Section>
-  <ClientColumns content={coach.clients} locale={locale} />
   <PriceTable pricing={coach.pricing} locale={locale} />
-  <EarlyAccess early={coach.early} form={coach.form} config={coach.config} spots={spots} locale={locale} />
+  <EarlyAccess form={coach.form} config={coach.config} locale={locale} />
   <Faq content={coach.faq} locale={locale} wide />
   <ClosingCta content={coach.closing} />
   <Lightbox locale={locale} />

@@ -51,11 +51,14 @@ export const coach: CoachContent = {
     title: "Compared with what you use now",
     intro: "Spreadsheets, chat threads or another coaching app: this is what changes when your clients train in MuscleQuest.",
     items: [
-      { title: "Your clients pay nothing", text: "And they get a full workout tracker, not a thin companion app: plans, history, stats and PRs, free and without ads." },
+      { title: "A real training app, not a thin companion", text: "Your clients pay nothing for a full workout tracker: plans, history, stats and PRs, without ads." },
       { title: "It works in a basement gym", text: "Clients log offline. The session reaches you once the phone is back online." },
       { title: "Clients own their history", text: "Their training lives on their phone and stays with them if they move on. They decide whether you see their training, and from when." },
-      { title: "Real blocks, with deloads", text: "Weeks with their own targets, a deload week, and templates you reuse across clients. Not one workout list copied four times." },
-      { title: "Progression you approve", text: "The app suggests the next step from how the sets went. Per plan, you decide whether suggestions go straight to the client or wait for you to approve, edit or reject them." },
+    ],
+    phones: [
+      { screenshot: "workout", caption: "Logging they'll actually do", screenshotAlt: "A set in the MuscleQuest app: 102.5 kg and 8 reps filled in, the rest timer counting down and Complete set at the foot" },
+      { screenshot: "phoneSharing", caption: "Consent built in", screenshotAlt: "The Sharing with your trainer screen in the MuscleQuest app: what is shared, since when, pause sharing, sync, the data deletion request and disconnect" },
+      { screenshot: "stats", caption: "Their data stays theirs", screenshotAlt: "Stats screen in the MuscleQuest app with weekly insights, totals for workouts, volume and time, recent workouts and PRs" },
     ],
   },
   features: {
@@ -64,7 +67,7 @@ export const coach: CoachContent = {
       {
         id: "builder",
         title: "A plan builder made for real programming",
-        text: "Training blocks with week-by-week targets and deloads. Templates with muscle slots the client fills from their own equipment. Supersets and circuits, warm-up and cool-down sections, mobility sessions.",
+        text: "Training blocks with week-by-week targets and deloads. Templates with muscle slots the client fills from their own equipment. Supersets and circuits, warm-up and cool-down sections, mobility sessions. Over 1,200 exercises your clients already know, with animations, plus your own.",
         bullets: ["Reuse templates across clients", "Per-exercise cues and tracking type", "Drag and drop between picker, workout strip and the open workout"],
         shot: "block-weeks",
         shotAlt: "The block grid in the plan builder: weeks 1 to 4 named Base, Build, Peak and Deload, the bench press target rising from 102.5 to 105 and 107.5 kg, and week 4 marked as the deload with 2 sets instead of 3",
@@ -88,39 +91,6 @@ export const coach: CoachContent = {
         shotAlt: "A progression suggestion for a dumbbell lateral raise: increase the load to 15 kg (+1 kg), based on the session on 4 Dec, with Approve, Edit and Reject",
         callouts: ["The suggested load", "Why: the last session", "Approve, edit or reject"],
       },
-      {
-        id: "library",
-        title: "Over 1,200 exercises your clients already know",
-        text: "Animations, muscles and equipment for each one, the same library the client has in their pocket. Add your own exercises with your own cues.",
-        bullets: [],
-        shot: "library",
-        shotAlt: "The exercise library filtered to lats and cable: 22 exercises, each row with a still, category, target muscle, equipment and tracking type",
-        callouts: ["Filter by muscle, equipment and more", "A still for every exercise"],
-      },
-    ],
-  },
-  clients: {
-    title: "Your clients get a real training app, not a thin companion",
-    intro: "MuscleQuest is a full workout tracker in its own right. Clients can log their own sessions alongside yours, keep their history when they move on, and decide whether you see their training.",
-    columns: [
-      {
-        title: "Logging they'll actually do",
-        text: "Pre-filled sets, rest timer with the phone locked, plate calculator, works offline in the gym.",
-        screenshot: "workout",
-        screenshotAlt: "Active workout in the MuscleQuest app on set 4 of 5, pre-filled with a suggested 50 kg for 8 reps and the rest timer counting down",
-      },
-      {
-        title: "Consent built in",
-        text: "Clients agree to sharing and choose from when. They can pause sharing or disconnect any time.",
-        screenshot: "phoneSharing",
-        screenshotAlt: "The Sharing with your trainer screen in the MuscleQuest app: what is shared, since when, pause sharing, sync, the data deletion request and disconnect",
-      },
-      {
-        title: "Their data stays theirs",
-        text: "History, PRs and stats live on their phone. Shared data is stored in the EU, with encrypted backups in the UK. Free, no ads.",
-        screenshot: "stats",
-        screenshotAlt: "Stats screen in the MuscleQuest app with weekly insights, totals for workouts, volume and time, recent workouts and PRs",
-      },
     ],
   },
   pricing: {
@@ -139,6 +109,7 @@ export const coach: CoachContent = {
     offer: "Free until launch. Then pilot trainers pay half, from {price} a month, and their price never goes up while they stay subscribed.",
     offerNote: "After launch, every trainer can coach up to 5 clients free. The launch date reaches you by email at least 30 days before, and nothing switches to a paid plan by itself.",
     spots: "Pilot limited to {n} trainers",
+    cta: "Request access",
     bullets: ["Personal setup: a 20-minute call to build your first template together", "A direct line to the developer", "Your feedback shapes the roadmap"],
     founder: {
       name: "Joseph Bouqdib",

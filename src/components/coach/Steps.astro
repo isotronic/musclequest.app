@@ -32,7 +32,7 @@ const { content, locale } = Astro.props;
       </ol>
     </details>
   </VideoLoop>
-  <ol class="mt-12 grid gap-10 md:mt-16 md:grid-cols-3 md:gap-8">
+  <ol class="mt-10 grid gap-7 md:mt-16 md:grid-cols-3 md:gap-8">
     {content.steps.map((s, i) => (
       <li class="border-t-2 border-surface-2 pt-5">
         <span aria-hidden="true" class="text-sm font-bold text-accent-text">{i + 1}</span>

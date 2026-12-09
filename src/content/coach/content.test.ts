@@ -46,12 +46,22 @@ describe("coach content", () => {
   test("section list lengths", () => {
     for (const content of [en, de]) {
       expect(content.how.steps).toHaveLength(3);
-      expect(content.why.items).toHaveLength(5);
-      expect(content.features.blocks).toHaveLength(4);
-      expect(content.clients.columns).toHaveLength(3);
+      expect(content.why.items).toHaveLength(3);
+      expect(content.features.blocks).toHaveLength(3);
+      expect(content.why.phones).toHaveLength(3);
+      expect("clients" in content).toBe(false);
       expect(content.faq.items).toHaveLength(12);
       expect(content.early.founder.text).toHaveLength(2);
     }
+  });
+
+  test("the library folds into the builder row (plan 160)", () => {
+    expect(en.features.blocks.map((b) => b.id)).toEqual(["builder", "history", "progression"]);
+    expect(en.features.blocks[0]!.text).toContain("Over 1,200 exercises your clients already know");
+    expect(de.features.blocks[0]!.text).toContain("Über 1.200 Übungen, die Ihre Klienten schon kennen");
+    expect(en.why.items[0]!.title).toBe("A real training app, not a thin companion");
+    expect(en.early.cta).toBe("Request access");
+    expect(de.early.cta).toBe("Zugang anfragen");
   });
 
   test("client columns use the same screenshots in both locales", () => {

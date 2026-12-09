@@ -53,11 +53,14 @@ export const coach: CoachContent = {
     title: "Im Vergleich zu dem, was Sie heute nutzen",
     intro: "Tabellen, Chatverläufe oder eine andere Coaching-App: Das ändert sich, wenn Ihre Klienten mit MuscleQuest trainieren.",
     items: [
-      { title: "Ihre Klienten zahlen nichts", text: "Und sie bekommen einen vollwertigen Trainingstracker statt einer dünnen Begleit-App: Pläne, Verlauf, Statistiken und Bestleistungen, kostenlos und ohne Werbung." },
+      { title: "Eine echte Trainings-App, keine dünne Begleit-App", text: "Ihre Klienten zahlen nichts für einen vollwertigen Trainingstracker: Pläne, Verlauf, Statistiken und Bestleistungen, ohne Werbung." },
       { title: "Funktioniert auch im Kellerstudio", text: "Klienten loggen offline. Die Einheit kommt bei Ihnen an, sobald das Handy wieder online ist." },
       { title: "Der Verlauf gehört Ihren Klienten", text: "Ihr Training liegt auf ihrem Handy und bleibt bei ihnen, wenn sie weiterziehen. Sie entscheiden, ob Sie ihr Training sehen, und ab wann." },
-      { title: "Echte Blöcke mit Deload", text: "Wochen mit eigenen Zielen, eine Deload-Woche und Vorlagen, die Sie für mehrere Klienten nutzen. Keine Trainingsliste, viermal kopiert." },
-      { title: "Progression, die Sie freigeben", text: "Die App schlägt anhand der Sätze den nächsten Schritt vor. Pro Plan legen Sie fest, ob Vorschläge direkt beim Klienten ankommen oder auf Sie warten, bis Sie sie genehmigen, bearbeiten oder ablehnen." },
+    ],
+    phones: [
+      { screenshot: "workout", caption: "Loggen, das sie wirklich machen", screenshotAlt: "Ein Satz in der MuscleQuest-App: 102,5 kg und 8 Wiederholungen vorausgefüllt, der Pausentimer läuft, unten Satz abschließen" },
+      { screenshot: "phoneSharing", caption: "Einwilligung eingebaut", screenshotAlt: "Der Bildschirm Teilen mit Ihrem Trainer in der MuscleQuest-App: was geteilt wird, seit wann, Teilen pausieren, Synchronisieren, die Anfrage zur Datenlöschung und Trennen" },
+      { screenshot: "stats", caption: "Ihre Klienten behalten ihre Daten", screenshotAlt: "Statistiken in der MuscleQuest-App mit Wochenauswertung, Summen für Trainings, Volumen und Zeit, letzten Trainings und Bestleistungen" },
     ],
   },
   features: {
@@ -66,7 +69,7 @@ export const coach: CoachContent = {
       {
         id: "builder",
         title: "Ein Plan-Builder für echte Trainingsplanung",
-        text: "Trainingsblöcke mit Zielen Woche für Woche und Deload-Wochen. Vorlagen mit Muskel-Slots, die der Klient passend zu seinen eigenen Geräten füllt. Supersätze und Zirkel, Aufwärmen und Cool-down als eigene Abschnitte, Mobilitätseinheiten.",
+        text: "Trainingsblöcke mit Zielen Woche für Woche und Deload-Wochen. Vorlagen mit Muskel-Slots, die der Klient passend zu seinen eigenen Geräten füllt. Supersätze und Zirkel, Aufwärmen und Cool-down als eigene Abschnitte, Mobilitätseinheiten. Über 1.200 Übungen, die Ihre Klienten schon kennen, mit Animationen, dazu Ihre eigenen.",
         bullets: ["Vorlagen für mehrere Klienten wiederverwenden", "Hinweise und Tracking-Typ pro Übung", "Per Drag-and-drop zwischen Übungsauswahl, Trainingsleiste und geöffnetem Training verschieben"],
         shot: "block-weeks",
         shotAlt: "Das Blockraster im Plan-Builder: die Wochen 1 bis 4 heißen Base, Build, Peak und Deload, das Ziel beim Bankdrücken steigt von 102,5 auf 105 und 107,5 kg, und Woche 4 ist als Deload markiert, mit 2 statt 3 Sätzen. Die Coach-App ist auf Englisch.",
@@ -90,39 +93,6 @@ export const coach: CoachContent = {
         shotAlt: "Ein Progressionsvorschlag für Seitheben mit Kurzhanteln: das Gewicht auf 15 kg erhöhen (+1 kg), auf Grundlage der Einheit vom 4. Dezember, mit Approve, Edit und Reject. Die Coach-App ist auf Englisch.",
         callouts: ["Das vorgeschlagene Gewicht", "Warum: die letzte Einheit", "Genehmigen, bearbeiten oder ablehnen"],
       },
-      {
-        id: "library",
-        title: "Über 1.200 Übungen, die Ihre Klienten schon kennen",
-        text: "Mit Animationen, Muskeln und Geräten, dieselbe Bibliothek, die Ihr Klient in der Tasche hat. Fügen Sie eigene Übungen mit Ihren eigenen Hinweisen hinzu.",
-        bullets: [],
-        shot: "library",
-        shotAlt: "Die Übungsbibliothek, gefiltert nach Latissimus und Kabel: 22 Übungen, jede Zeile mit Standbild, Kategorie, Zielmuskel, Gerät und Tracking-Typ. Die Coach-App ist auf Englisch.",
-        callouts: ["Nach Muskel, Gerät und mehr filtern", "Ein Standbild zu jeder Übung"],
-      },
-    ],
-  },
-  clients: {
-    title: "Ihre Klienten bekommen eine echte Trainings-App, keine dünne Begleit-App",
-    intro: "MuscleQuest ist ein vollwertiger Trainingstracker. Klienten können neben Ihren Einheiten auch eigene loggen, ihren Verlauf behalten, wenn sie weiterziehen, und selbst entscheiden, ob Sie ihr Training sehen.",
-    columns: [
-      {
-        title: "Loggen, das sie wirklich machen",
-        text: "Vorausgefüllte Sätze, ein Pausentimer auch bei gesperrtem Handy, ein Scheibenrechner, und alles funktioniert offline im Studio.",
-        screenshot: "workout",
-        screenshotAlt: "Laufendes Training in der MuscleQuest-App bei Satz 4 von 5, vorausgefüllt mit vorgeschlagenen 50 kg für 8 Wiederholungen, der Pausentimer läuft",
-      },
-      {
-        title: "Einwilligung eingebaut",
-        text: "Klienten stimmen dem Teilen zu und wählen, ab wann. Sie können das Teilen jederzeit pausieren oder die Verbindung trennen.",
-        screenshot: "phoneSharing",
-        screenshotAlt: "Der Bildschirm Teilen mit Ihrem Trainer in der MuscleQuest-App: was geteilt wird, seit wann, Teilen pausieren, Synchronisieren, die Anfrage zur Datenlöschung und Trennen",
-      },
-      {
-        title: "Ihre Klienten behalten ihre Daten",
-        text: "Verlauf, Bestleistungen und Statistiken bleiben auf ihrem Handy. Geteilte Daten liegen in der EU, verschlüsselte Sicherungen im Vereinigten Königreich. Kostenlos, ohne Werbung.",
-        screenshot: "stats",
-        screenshotAlt: "Statistiken in der MuscleQuest-App mit Wochenauswertung, Summen für Trainings, Volumen und Zeit, letzten Trainings und Bestleistungen",
-      },
     ],
   },
   pricing: {
@@ -141,6 +111,7 @@ export const coach: CoachContent = {
     offer: "Kostenlos bis zum Start. Danach zahlen Pilot-Trainer die Hälfte, ab {price} im Monat, und ihr Preis steigt nie, solange das Abo besteht.",
     offerNote: "Nach dem Start coacht jeder Trainer bis zu 5 Klienten kostenlos. Den Starttermin erfahren Sie per E-Mail mindestens 30 Tage vorher, und nichts wird von selbst kostenpflichtig.",
     spots: "Pilotphase auf {n} Trainer begrenzt",
+    cta: "Zugang anfragen",
     bullets: ["Persönliche Einrichtung: ein 20-minütiges Gespräch, in dem wir gemeinsam Ihre erste Vorlage bauen", "Ein direkter Draht zum Entwickler", "Ihr Feedback bestimmt, was als Nächstes kommt"],
     founder: {
       name: "Joseph Bouqdib",

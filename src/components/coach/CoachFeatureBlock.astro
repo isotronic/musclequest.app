@@ -6,7 +6,8 @@ import type { CoachContent } from "../../content/coach/types";
 import type { Locale } from "../../i18n/ui";
 // One coach feature: a short heading, one paragraph and up to 3 bullets centred above the framed
 // crop that proves it at its own size (about 1:1, so every label reads), with its numbered callouts
-// on the frame. All four features repeat this one pattern at the full content width (layout A).
+// on the frame. All three features repeat this one pattern at the full content width (layout A).
+// The bullets show from md only: on a phone the paragraph and the crop carry the row (plan 160).
 interface Props { block: CoachContent["features"]["blocks"][number]; locale: Locale }
 const { block, locale } = Astro.props;
 const crop = coachCrop(block.shot);
@@ -25,14 +26,14 @@ const minWidth = Math.round((crop.light.width / 2) * (PHONE_SCALE[block.shot] ??
 <article id={block.id} class="scroll-mt-24">
   <div class="mx-auto max-w-2xl text-center">
     <h3 class="text-2xl font-bold tracking-tight text-balance md:text-3xl">{block.title}</h3>
-    <p class="mt-4 text-lg text-muted text-pretty">{block.text}</p>
+    <p class="mt-4 text-muted text-pretty md:text-lg">{block.text}</p>
     {block.bullets.length > 0 && (
-      <ul class="mx-auto mt-5 flex w-fit flex-col gap-x-6 gap-y-2 text-left sm:w-auto sm:flex-row sm:flex-wrap sm:justify-center">
+      <ul class="mx-auto mt-5 hidden w-auto flex-row flex-wrap justify-center gap-x-6 gap-y-2 text-left md:flex">
         {block.bullets.map((b) => (
           <li class="flex gap-2"><svg aria-hidden="true" viewBox="0 0 20 20" class="mt-1 size-4 shrink-0 text-accent-text" fill="currentColor"><path d="M8 13.6 4.4 10l-1.4 1.4L8 16.4l9-9L15.6 6z" /></svg><span>{b}</span></li>
         ))}
       </ul>
     )}
   </div>
-  <CroppedShot light={crop.light} dark={crop.dark} full={crop.full} alt={block.shotAlt} callouts={callouts} minWidth={minWidth} locale={locale} class="mt-10 md:mt-12" />
+  <CroppedShot light={crop.light} dark={crop.dark} full={crop.full} alt={block.shotAlt} callouts={callouts} minWidth={minWidth} locale={locale} class="mt-8 md:mt-12" />
 </article>

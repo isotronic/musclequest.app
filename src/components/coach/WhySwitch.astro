@@ -1,22 +1,33 @@
 ---
 import Band from "../Band.astro";
+import Screenshot from "../Screenshot.astro";
+import type { Locale } from "../../i18n/ui";
 import type { CoachContent } from "../../content/coach/types";
 // "Compared with what you use now" (CPY-C2) on the warm band, one of the page's two bands,
 // so the reasons to switch read as a statement rather than one more feature list. No competitor
-// is named. Not a sequence, so the rows carry no numbers.
-interface Props { content: CoachContent["why"] }
-const { content } = Astro.props;
+// is named. Not a sequence, so the rows carry no numbers. Under the list, the clients' app in three
+// phone shots side by side (plan 160: the clients' section folded in here), small but whole.
+interface Props { content: CoachContent["why"]; locale: Locale }
+const { content, locale } = Astro.props;
 ---
 <Band tone="warm" id="why" labelledby="why-title">
-  <div class="mx-auto mb-12 max-w-2xl text-center">
+  <div class="mx-auto mb-8 max-w-2xl text-center md:mb-12">
     <h2 id="why-title" class="text-3xl font-bold tracking-tight text-balance md:text-4xl">{content.title}</h2>
     <p class="mt-4 text-lg text-muted text-pretty">{content.intro}</p>
   </div>
   <ul class="divide-y divide-band-muted/25 border-y border-band-muted/25">
     {content.items.map((item) => (
-      <li class="grid gap-2 py-6 md:grid-cols-[minmax(0,1fr)_minmax(0,2fr)] md:gap-8 md:py-7">
+      <li class="grid gap-1.5 py-4 md:grid-cols-[minmax(0,1fr)_minmax(0,2fr)] md:gap-8 md:py-7">
         <h3 class="text-xl font-bold tracking-tight text-accent-text text-balance">{item.title}</h3>
-        <p class="max-w-prose text-lg text-pretty md:pt-0.5">{item.text}</p>
+        <p class="max-w-prose text-pretty md:pt-0.5 md:text-lg">{item.text}</p>
+      </li>
+    ))}
+  </ul>
+  <ul class="mx-auto mt-8 grid max-w-3xl md:mt-12 grid-cols-3 gap-3 sm:gap-8">
+    {content.phones.map((p) => (
+      <li class="min-w-0 text-center">
+        <Screenshot id={p.screenshot} alt={p.screenshotAlt} locale={locale} small />
+        <p class="mt-3 text-sm font-semibold text-balance hyphens-auto sm:text-base">{p.caption}</p>
       </li>
     ))}
   </ul>
