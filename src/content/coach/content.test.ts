@@ -105,15 +105,19 @@ describe("coach content", () => {
     }
   });
 
-  test("the English transcript is the video's caption file, line for line", () => {
-    const vtt = readFileSync(new URL("../../../public/media/coach-demo.v2.en.vtt", import.meta.url), "utf8");
-    const cues = vtt.split(/\n\n+/).slice(1).map((cue) => cue.split("\n").slice(1).join(" ").trim()).filter(Boolean);
-    expect(en.how.video.transcript).toEqual(cues);
+  test("each transcript is its cut's caption file, line for line", () => {
+    for (const [content, file] of [[en, "coach-demo.v3.en.vtt"], [de, "de/coach-demo.v3.de.vtt"]] as const) {
+      const vtt = readFileSync(new URL(`../../../public/media/${file}`, import.meta.url), "utf8");
+      const cues = vtt.split(/\n\n+/).slice(1).map((cue) => cue.split("\n").slice(1).join(" ").trim()).filter(Boolean);
+      expect(content.how.video.transcript, file).toEqual(cues);
+    }
   });
 
-  test("the German page says the coach app and the video are in English", () => {
+  test("the German page says the coach app is in English; its video has German captions", () => {
     expect(de.hero.screenshotAlt).toContain("Englisch");
-    expect(de.how.video.label).toContain("Englisch");
+    expect(de.how.video.label).toContain("Coach-App ist auf Englisch");
+    expect(de.how.video.label).toContain("Untertitel sind auf Deutsch");
+    expect(de.how.video.label).not.toMatch(/Video ist auf Englisch/);
     for (const block of de.features.blocks) expect(block.shotAlt, block.id).toContain("Englisch");
   });
 

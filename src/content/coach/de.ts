@@ -26,7 +26,7 @@ export const coach: CoachContent = {
     title: "Vom Plan aufs Handy und zurück",
     intro: "Der ganze Ablauf in unter einer Minute: Sie setzen ein Ziel, Ihr Klient loggt es, Sie sehen den Satz.",
     video: {
-      label: "Demo: ein Ziel in MuscleQuest Coach gesetzt, auf dem Handy des Klienten geloggt und in der Coach-App wieder angezeigt. Das Video ist auf Englisch.",
+      label: "Demo: ein Ziel in MuscleQuest Coach gesetzt, auf dem Handy des Klienten geloggt und in der Coach-App wieder angezeigt. Die Untertitel sind auf Deutsch, die Coach-App ist auf Englisch.",
       transcriptLabel: "Was das Video zeigt",
       transcript: [
         "In der Coach-App bekommt Jamies Bankdrücken ein Ziel: 102,5 kg.",

@@ -13,9 +13,22 @@ export function loopMedia(lang: "en" | "de", id: LoopId): { webm: string; mp4: s
   return { webm: `${base}.webm`, mp4: `${base}.mp4` };
 }
 
-/** The coach page's demo video and its English captions. */
-export const COACH_DEMO = {
-  webm: "/media/coach-demo.v2.webm",
-  mp4: "/media/coach-demo.v2.mp4",
-  track: { src: "/media/coach-demo.v2.en.vtt", srclang: "en", label: "English" },
-} as const;
+const COACH_DEMO_VERSION = "v3";
+
+/**
+ * The coach page's demo video for a language, with its caption track. Both cuts have their captions
+ * burned in; the German cut (public/media/de/) has German captions, the app on the phone in
+ * German, and its own caption file. The coach app is English in both.
+ */
+export function coachDemo(lang: "en" | "de"): {
+  webm: string;
+  mp4: string;
+  track: { src: string; srclang: string; label: string };
+} {
+  const base = `${lang === "de" ? "/media/de" : "/media"}/coach-demo.${COACH_DEMO_VERSION}`;
+  return {
+    webm: `${base}.webm`,
+    mp4: `${base}.mp4`,
+    track: { src: `${base}.${lang}.vtt`, srclang: lang, label: lang === "de" ? "Deutsch" : "English" },
+  };
+}

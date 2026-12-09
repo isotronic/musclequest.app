@@ -1,7 +1,7 @@
 import { describe, expect, test } from "vitest";
 import { existsSync, readdirSync, readFileSync, statSync } from "node:fs";
 import { join } from "node:path";
-import { COACH_DEMO, LOOP_IDS, loopMedia } from "./media";
+import { LOOP_IDS, coachDemo, loopMedia } from "./media";
 
 const PUBLIC = join(__dirname, "../../public");
 const exists = (path: string) => existsSync(join(PUBLIC, path));
@@ -21,8 +21,10 @@ describe("media files (cached for a year under versioned names, plan 160)", () =
         expect(exists(webm), webm).toBe(true);
         expect(exists(mp4), mp4).toBe(true);
       }
+      const demo = coachDemo(lang);
+      for (const path of [demo.webm, demo.mp4, demo.track.src]) expect(exists(path), path).toBe(true);
+      expect(demo.track.srclang).toBe(lang);
     }
-    for (const path of [COACH_DEMO.webm, COACH_DEMO.mp4, COACH_DEMO.track.src]) expect(exists(path), path).toBe(true);
   });
 
   test("every media name carries a version", () => {

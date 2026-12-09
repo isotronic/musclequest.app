@@ -3,25 +3,29 @@ import Section from "../Section.astro";
 import SectionHeading from "../SectionHeading.astro";
 import VideoLoop from "../VideoLoop.astro";
 import LoopSteps from "./LoopSteps.astro";
-import { COACH_DEMO } from "../../data/media";
-import poster from "../../assets/media/coach-demo-poster.jpg";
+import { coachDemo } from "../../data/media";
+import posterEn from "../../assets/media/coach-demo-poster.jpg";
+import posterDe from "../../assets/media/de/coach-demo-poster.jpg";
 import type { CoachContent } from "../../content/coach/types";
 import type { Locale } from "../../i18n/ui";
 // "How it works" (#how): the demo video in the page's app frame at the content width (plan 157,
 // D7, layout A), then the three steps it walks through in one row under it.
 // The video has its captions burned into a band along its foot, so the pause button sits under
-// the picture, beside the transcript, and never covers them. It is English on both pages; the
-// German transcript says so through the poster's alt.
+// the picture, beside the transcript, and never covers them. Each page has its own cut: English
+// captions on /coach/, German captions and the German phone app on /de/coach/ (plan 160). The
+// coach app is English in both, and the German label says so.
 // Below md the video gives way to three stills of its moments (LoopSteps, plan 160), and never
 // fetches its sources there (`minWidth`): its coach app would be too small to read on a phone.
 interface Props { content: CoachContent["how"]; locale: Locale }
 const { content, locale } = Astro.props;
+const demo = coachDemo(locale === "de" ? "de" : "en");
+const poster = locale === "de" ? posterDe : posterEn;
 ---
 <Section id="how" rhythm>
   <SectionHeading title={content.title} intro={content.intro} />
   <LoopSteps stills={content.stills} label={content.title} locale={locale} class="md:hidden" />
-  <VideoLoop minWidth="48rem" class="hidden md:block" poster={poster} webm={COACH_DEMO.webm} mp4={COACH_DEMO.mp4} alt={content.video.label}
-    locale={locale} toggle="below" track={COACH_DEMO.track}
+  <VideoLoop minWidth="48rem" class="hidden md:block" poster={poster} webm={demo.webm} mp4={demo.mp4} alt={content.video.label}
+    locale={locale} toggle="below" track={demo.track}
     frame="app" sizes="(min-width: 1200px) 1152px, calc(100vw - 2rem)">
     <details class="group">
       <summary class="flex min-h-11 cursor-pointer list-none items-center gap-2 whitespace-nowrap font-medium text-text [&::-webkit-details-marker]:hidden">
