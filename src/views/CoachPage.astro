@@ -15,7 +15,7 @@ import Lightbox from "../components/Lightbox.astro";
 import { coachContent } from "../content/coach";
 import { PILOT_SPOTS } from "../content/coach/offer";
 import { faqJsonLd, softwareApplicationJsonLd } from "../lib/seo";
-import type { SiteLocale } from "../i18n/ui";
+import { localePath, t, type SiteLocale } from "../i18n/ui";
 // The coach landing page (spec 09, plan 157, reordered in plan 160 for phones): hero, how it works
 // (stills on a phone, the demo video from md, and 3 steps), the founding offer with the founder,
 // why switch with the clients' app, 3 features with crops, the price table, the form, FAQ, closing.
@@ -44,13 +44,56 @@ const spots = coach.early.spots.replace("{n}", String(PILOT_SPOTS ?? ""));
   <Faq content={coach.faq} locale={locale} wide />
   <ClosingCta content={coach.closing} />
   <Lightbox locale={locale} />
+  <!-- The German banner (MKT-11), English page only: inert until the script below decides to show
+       it, so crawlers and visitors without JavaScript never see it. It is German, on the English page. -->
+  {locale === "en" && (
+    <template id="german-banner">
+      <div data-german-banner lang="de" role="region" aria-label={t("de", "coach.germanBannerLink")} class="border-b border-surface-2 bg-surface px-4 sm:px-6">
+        <div class="mx-auto flex max-w-6xl items-center justify-between gap-3 py-1.5 text-sm">
+          <p class="py-1.5">{t("de", "coach.germanBanner")} <a data-german-link href={localePath("de", "/coach/")} hreflang="de" class="font-semibold text-accent-text underline underline-offset-2 hover:no-underline">{t("de", "coach.germanBannerLink")}</a></p>
+          <button type="button" data-german-close aria-label={t("de", "coach.germanBannerClose")} class="grid size-11 shrink-0 place-items-center rounded-full text-muted hover:text-text">
+            <svg aria-hidden="true" viewBox="0 0 20 20" class="size-4" fill="currentColor"><path d="M5.7 4.3 10 8.6l4.3-4.3 1.4 1.4L11.4 10l4.3 4.3-1.4 1.4L10 11.4l-4.3 4.3-1.4-1.4L8.6 10 4.3 5.7z" /></svg>
+          </button>
+        </div>
+      </div>
+    </template>
+  )}
 </BaseLayout>
 
 <script>
   // A visitor from a campaign link (/go/flyer) keeps its source when switching language.
   import { withSource } from "../lib/source";
+  import { LANGUAGE_CHOICE_KEY, shouldOfferGerman } from "../lib/languageBanner";
   const src = new URLSearchParams(location.search).get("src");
   document.querySelectorAll<HTMLAnchorElement>('nav[aria-labelledby="footer-language"] a[hreflang]').forEach((a) => {
     a.setAttribute("href", withSource(a.getAttribute("href") ?? "", src));
   });
+
+  // The German banner, on the English page only (its template exists only there).
+  const template = document.querySelector<HTMLTemplateElement>("#german-banner");
+  const stored = (() => {
+    try {
+      return localStorage.getItem(LANGUAGE_CHOICE_KEY);
+    } catch {
+      return "unavailable";
+    }
+  })();
+  if (template && shouldOfferGerman("en", navigator.languages ?? [navigator.language], stored)) {
+    const banner = template.content.firstElementChild!.cloneNode(true) as HTMLElement;
+    const choose = (lang: string) => {
+      try {
+        localStorage.setItem(LANGUAGE_CHOICE_KEY, lang);
+      } catch {
+        // Private mode without storage: the banner simply comes back next time.
+      }
+    };
+    const link = banner.querySelector<HTMLAnchorElement>("[data-german-link]")!;
+    link.setAttribute("href", withSource(link.getAttribute("href") ?? "", src));
+    link.addEventListener("click", () => choose("de"));
+    banner.querySelector("[data-german-close]")!.addEventListener("click", () => {
+      choose("en");
+      banner.remove();
+    });
+    document.querySelector("#main")!.prepend(banner);
+  }
 </script>

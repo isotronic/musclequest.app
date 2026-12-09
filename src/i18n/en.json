@@ -109,5 +109,8 @@
   "plans.metaTitle.plan": "Free {name} workout plan | MuscleQuest",
   "plans.metaTitle.planShort": "Free {name} plan | MuscleQuest",
   "plans.metaDescription.plan": "{name}: {days} training days a week, about {minutes} minutes a session. See every workout and exercise, then follow the plan free in MuscleQuest.",
-  "plans.metaTitle.nameOnly": "{name} | MuscleQuest"
+  "plans.metaTitle.nameOnly": "{name} | MuscleQuest",
+  "coach.germanBanner": "This page is also in German.",
+  "coach.germanBannerLink": "Read in German",
+  "coach.germanBannerClose": "Close"
 }
