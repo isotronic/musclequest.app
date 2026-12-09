@@ -109,5 +109,8 @@
   "plans.metaTitle.plan": "Kostenloser Trainingsplan: {name} | MuscleQuest",
   "plans.metaTitle.planShort": "Trainingsplan: {name} | MuscleQuest",
   "plans.metaDescription.plan": "{name}: {days} Trainingstage pro Woche, etwa {minutes} Minuten pro Training. Alle Trainings und Übungen im Überblick, kostenlos in MuscleQuest.",
-  "plans.metaTitle.nameOnly": "{name} | MuscleQuest"
+  "plans.metaTitle.nameOnly": "{name} | MuscleQuest",
+  "coach.germanBanner": "Diese Seite gibt es auch auf Deutsch.",
+  "coach.germanBannerLink": "Auf Deutsch lesen",
+  "coach.germanBannerClose": "Schließen"
 }

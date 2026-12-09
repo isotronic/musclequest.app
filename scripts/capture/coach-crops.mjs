@@ -26,6 +26,16 @@ async function unionBox(locators, pad = 0, padBottom = pad) {
   return { x: Math.round(x), y: Math.round(y), width: Math.round(r - x), height: Math.round(btm - y) };
 }
 
+/** The lateral raise's pending suggestion card (README, Capturing the redesign media). */
+function suggestionCard(page) {
+  return page
+    .locator("li, article, div")
+    .filter({ has: page.getByRole("button", { name: "Approve" }) })
+    .filter({ hasText: "Dumbbell Lateral Raise" })
+    .filter({ hasNotText: "Cable Lat Pulldown" })
+    .last();
+}
+
 const shots = [
   {
     name: "block-weeks",
@@ -48,15 +58,12 @@ const shots = [
     name: "suggestion",
     viewport: { width: 1000, height: 900 },
     url: `/clients/${client}/feedback`,
-    box: (page) =>
-      unionBox([
-        page
-          .locator("li, article, div")
-          .filter({ has: page.getByRole("button", { name: "Approve" }) })
-          .filter({ hasText: "Dumbbell Lateral Raise" })
-          .filter({ hasNotText: "Cable Lat Pulldown" })
-          .last(),
-      ]),
+    // The card can sit below other pending suggestions: scroll it to the middle of the window.
+    async prepare(page) {
+      await suggestionCard(page).evaluate((el) => el.scrollIntoView({ block: "center" }));
+      await page.waitForTimeout(600);
+    },
+    box: (page) => unionBox([suggestionCard(page)]),
   },
   {
     name: "session",

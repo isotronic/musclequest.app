@@ -1,5 +1,8 @@
 #!/usr/bin/env bash
 # phone-media.sh: the phone loops for the redesign (plan 157 Task 2).
+# The loops land under unversioned names: rename them to the next version
+# (log-set.v3.webm) and bump LOOP_VERSION in src/data/media.ts, since
+# /media/* is cached for a year (plan 160).
 #
 # Emulator maestro-34 with a local-stack release APK and the 2.2 store
 # screenshot data (app repo docs/store-screenshots/README.md, "How the 2.2

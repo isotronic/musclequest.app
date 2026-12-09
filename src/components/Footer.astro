@@ -68,3 +68,17 @@ const cols = [
     ))}
   </div>
 </footer>
+
+<script>
+  // A language picked here is the visitor's choice: the coach page's German banner (MKT-11) stops offering.
+  import { LANGUAGE_CHOICE_KEY } from "../lib/languageBanner";
+  document.querySelectorAll<HTMLAnchorElement>('nav[aria-labelledby="footer-language"] a[hreflang]').forEach((a) => {
+    a.addEventListener("click", () => {
+      try {
+        localStorage.setItem(LANGUAGE_CHOICE_KEY, a.hreflang.slice(0, 2));
+      } catch {
+        // No storage (private mode): nothing to remember.
+      }
+    });
+  });
+</script>

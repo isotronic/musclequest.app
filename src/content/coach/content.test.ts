@@ -1,7 +1,7 @@
 import { describe, expect, test } from "vitest";
 import { coachContent } from "./index";
 import { readFileSync } from "node:fs";
-import { coachCrop, screenshot, type ScreenshotId } from "../../data/screenshots";
+import { coachCrop, isCoachCropId, screenshot, type ScreenshotId } from "../../data/screenshots";
 import { COACH_CROP_MARKERS } from "./cropMarkers";
 import { PILOT_SPOTS } from "./offer";
 import { offerText } from "./offerText";
@@ -46,12 +46,22 @@ describe("coach content", () => {
   test("section list lengths", () => {
     for (const content of [en, de]) {
       expect(content.how.steps).toHaveLength(3);
-      expect(content.why.items).toHaveLength(5);
-      expect(content.features.blocks).toHaveLength(4);
-      expect(content.clients.columns).toHaveLength(3);
+      expect(content.why.items).toHaveLength(3);
+      expect(content.features.blocks).toHaveLength(3);
+      expect(content.why.phones).toHaveLength(3);
+      expect("clients" in content).toBe(false);
       expect(content.faq.items).toHaveLength(12);
       expect(content.early.founder.text).toHaveLength(2);
     }
+  });
+
+  test("the library folds into the builder row (plan 160)", () => {
+    expect(en.features.blocks.map((b) => b.id)).toEqual(["builder", "history", "progression"]);
+    expect(en.features.blocks[0]!.text).toContain("Over 1,200 exercises your clients already know");
+    expect(de.features.blocks[0]!.text).toContain("Über 1.200 Übungen, die Ihre Klienten schon kennen");
+    expect(en.why.items[0]!.title).toBe("A real training app, not a thin companion");
+    expect(en.early.cta).toBe("Request access");
+    expect(de.early.cta).toBe("Zugang anfragen");
   });
 
   test("client columns use the same screenshots in both locales", () => {
@@ -82,15 +92,32 @@ describe("coach content", () => {
     }
   });
 
-  test("the English transcript is the video's caption file, line for line", () => {
-    const vtt = readFileSync(new URL("../../../public/media/coach-demo.en.vtt", import.meta.url), "utf8");
-    const cues = vtt.split(/\n\n+/).slice(1).map((cue) => cue.split("\n").slice(1).join(" ").trim()).filter(Boolean);
-    expect(en.how.video.transcript).toEqual(cues);
+  test("how stills: three readable stills on phones, the same shots in both locales, a file for each", () => {
+    expect(en.how.stills.map((s) => s.caption)).toEqual(["You set 102.5 kg", "Jamie logs it", "You see the set"]);
+    expect(de.how.stills.map((s) => s.caption)).toEqual(["Sie setzen 102,5 kg", "Jamie trägt ihn ein", "Sie sehen den Satz"]);
+    expect(en.how.stills.map((s) => s.shot)).toEqual(["builder", "workout", "session"]);
+    expect(de.how.stills.map((s) => s.shot)).toEqual(en.how.stills.map((s) => s.shot));
+    for (const [locale, content] of [["en", en], ["de", de]] as const) {
+      for (const s of content.how.stills) {
+        expect(s.alt.length).toBeGreaterThan(20);
+        expect(() => (isCoachCropId(s.shot) ? coachCrop(s.shot) : screenshot(s.shot, locale))).not.toThrow();
+      }
+    }
   });
 
-  test("the German page says the coach app and the video are in English", () => {
+  test("each transcript is its cut's caption file, line for line", () => {
+    for (const [content, file] of [[en, "coach-demo.v3.en.vtt"], [de, "de/coach-demo.v3.de.vtt"]] as const) {
+      const vtt = readFileSync(new URL(`../../../public/media/${file}`, import.meta.url), "utf8");
+      const cues = vtt.split(/\n\n+/).slice(1).map((cue) => cue.split("\n").slice(1).join(" ").trim()).filter(Boolean);
+      expect(content.how.video.transcript, file).toEqual(cues);
+    }
+  });
+
+  test("the German page says the coach app is in English; its video has German captions", () => {
     expect(de.hero.screenshotAlt).toContain("Englisch");
-    expect(de.how.video.label).toContain("Englisch");
+    expect(de.how.video.label).toContain("Coach-App ist auf Englisch");
+    expect(de.how.video.label).toContain("Untertitel sind auf Deutsch");
+    expect(de.how.video.label).not.toMatch(/Video ist auf Englisch/);
     for (const block of de.features.blocks) expect(block.shotAlt, block.id).toContain("Englisch");
   });
 

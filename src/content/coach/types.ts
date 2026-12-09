@@ -38,9 +38,19 @@ export type CoachContent = {
       transcript: string[];
     };
     steps: { title: string; text: string }[];
+    /** Below md the video's three moments as stills (UI-C9): a crop or a phone screenshot, with an HTML caption. */
+    stills: { shot: CoachCropId | ScreenshotId; alt: string; caption: string }[];
   };
-  /** "Compared with what you use now" (CPY-C2): no competitor names. */
-  why: { title: string; intro: string; items: { title: string; text: string }[] };
+  /**
+   * "Compared with what you use now" (CPY-C2): no competitor names. The first item carries "a real
+   * training app, not a thin companion"; `phones` are the clients' app under the list (plan 160).
+   */
+  why: {
+    title: string;
+    intro: string;
+    items: { title: string; text: string }[];
+    phones: { screenshot: ScreenshotId; screenshotAlt: string; caption: string }[];
+  };
   features: {
     title: string;
     blocks: {
@@ -54,7 +64,6 @@ export type CoachContent = {
       callouts: string[];
     }[];
   };
-  clients: { title: string; intro: string; columns: { title: string; text: string; screenshot: ScreenshotId; screenshotAlt: string }[] };
   /** The price table (#pricing, spec 17). Prices come from `pricing.ts`; the strings hold placeholders only. */
   pricing: {
     title: string;
@@ -90,6 +99,8 @@ export type CoachContent = {
       text: string[];
       promise: string;
     };
+    /** The offer card's button, to the form (#request). */
+    cta: string;
     /** "No card needed · End any time · DPA available": `dpa` is the linked part. */
     assurances: { text: string; dpa: string; dpaHref: string };
   };
