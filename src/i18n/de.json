@@ -103,7 +103,7 @@
   "plans.swaps.title": "Keine Langhantel?",
   "plans.swaps.intro": "Nimm stattdessen diese:",
   "plans.demo": "So geht's",
-  "plans.demo.label": "Animation zeigen: {name}",
+  "plans.demo.label": "So geht's: {name}",
   "plans.demo.alt": "{name} als Animation",
   "plans.col.exercise": "Übung",
   "plans.col.sets": "Sätze × Wdh.",

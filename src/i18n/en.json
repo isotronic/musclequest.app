@@ -103,7 +103,7 @@
   "plans.swaps.title": "No barbell?",
   "plans.swaps.intro": "Use these instead:",
   "plans.demo": "Show how",
-  "plans.demo.label": "Show the animation for {name}",
+  "plans.demo.label": "Show how: {name}",
   "plans.demo.alt": "{name}, shown as an animation",
   "plans.col.exercise": "Exercise",
   "plans.col.sets": "Sets × reps",
