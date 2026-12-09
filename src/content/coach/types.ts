@@ -38,6 +38,8 @@ export type CoachContent = {
       transcript: string[];
     };
     steps: { title: string; text: string }[];
+    /** Below md the video's three moments as stills (UI-C9): a crop or a phone screenshot, with an HTML caption. */
+    stills: { shot: CoachCropId | ScreenshotId; alt: string; caption: string }[];
   };
   /** "Compared with what you use now" (CPY-C2): no competitor names. */
   why: { title: string; intro: string; items: { title: string; text: string }[] };

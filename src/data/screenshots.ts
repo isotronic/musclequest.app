@@ -37,7 +37,13 @@ export function screenshot(id: ScreenshotId, locale: Locale): ImageMetadata {
 }
 
 /** The coach app element crops (plan 157), in assets/screenshots/coach-crops/: `<id>.light|dark.png` at 2x, plus `<id>.full.light|dark.webp`, the whole window for the lightbox. English only: the coach app has no other language. */
-export type CoachCropId = "builder" | "block-weeks" | "session" | "suggestion" | "library";
+export const COACH_CROP_IDS = ["builder", "block-weeks", "session", "suggestion", "library"] as const;
+export type CoachCropId = (typeof COACH_CROP_IDS)[number];
+
+/** A coach crop id, as against a phone screenshot id (the two sets share no name). */
+export function isCoachCropId(id: string): id is CoachCropId {
+  return (COACH_CROP_IDS as readonly string[]).includes(id);
+}
 
 export type CoachCrop = { light: ImageMetadata; dark: ImageMetadata; full: { light: ImageMetadata; dark: ImageMetadata } };
 

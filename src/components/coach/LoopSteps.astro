@@ -1,0 +1,56 @@
+---
+import { Image } from "astro:assets";
+import { coachCrop, isCoachCropId, screenshot, type CoachCropId, type ScreenshotId } from "../../data/screenshots";
+import type { CoachContent } from "../../content/coach/types";
+import type { Locale } from "../../i18n/ui";
+// The demo's three moments as stills, for phones only (UI-C9, plan 160): below md the video would
+// shrink its coach app to unreadable text, so each moment shows as a close-up of the part that
+// matters, at a size where its labels read, with the caption as real text. Three cards in a row
+// that scrolls sideways with snap, each about 80% of the width, so the next one peeks in.
+// The coach page is dark, so a coach crop shows its dark capture.
+interface Props { stills: CoachContent["how"]["stills"]; label: string; locale: Locale; class?: string }
+const { stills, label, locale, class: cls = "" } = Astro.props;
+
+/** The part of each image a card shows, in the file's pixels; every region is 4:5, like the card. */
+const REGIONS: Record<CoachCropId | ScreenshotId, { x: number; y: number; w: number; h: number } | undefined> = {
+  builder: { x: 30, y: 580, w: 800, h: 1000 },
+  workout: { x: 0, y: 230, w: 1080, h: 1350 },
+  session: { x: 40, y: 326, w: 640, h: 800 },
+  "block-weeks": undefined, suggestion: undefined, library: undefined,
+  home: undefined, plan: undefined, stats: undefined, measurements: undefined, friendProfile: undefined, coachPlan: undefined, phoneSharing: undefined,
+};
+const cards = stills.map((s) => {
+  const image = isCoachCropId(s.shot) ? coachCrop(s.shot).dark : screenshot(s.shot, locale);
+  const r = REGIONS[s.shot];
+  if (!r) throw new Error(`LoopSteps: no region for "${s.shot}"`);
+  if (Math.abs(r.w / r.h - 0.8) > 0.001 || r.x + r.w > image.width || r.y + r.h > image.height) {
+    throw new Error(`LoopSteps: the region for "${s.shot}" is not 4:5 or runs off the image`);
+  }
+  const scale = image.width / r.w;
+  return {
+    ...s,
+    image,
+    // The image is scaled so the region fills the card, then shifted so the region's corner sits at the card's.
+    style: `width: ${(scale * 100).toFixed(3)}%; max-width: none; left: ${(-(r.x / r.w) * 100).toFixed(3)}%; top: ${(-(r.y / r.h) * 100).toFixed(3)}%`,
+    sizes: `calc(min(80vw, 20rem) * ${scale.toFixed(3)})`,
+  };
+});
+---
+<div role="region" aria-label={label} tabindex="0"
+  class:list={["-mx-4 overflow-x-auto overscroll-x-contain px-4 pb-2 scroll-px-4 focus-visible:outline-offset-[-2px] sm:-mx-6 sm:px-6 sm:scroll-px-6", cls]}>
+  <ol class="flex snap-x snap-mandatory gap-4">
+    {cards.map((c, i) => (
+      <li class="w-[min(80vw,20rem)] shrink-0 snap-start">
+        <figure class="m-0">
+          <div class="relative aspect-[4/5] overflow-hidden rounded-xl border border-surface-2 bg-bg shadow-lg shadow-black/20">
+            <Image src={c.image} alt={c.alt} widths={[Math.round(c.image.width / 2), c.image.width]} sizes={c.sizes}
+              loading="lazy" class="absolute h-auto" style={c.style} />
+          </div>
+          <figcaption class="mt-3 flex items-baseline gap-2 font-semibold">
+            <span aria-hidden="true" class="text-sm font-bold text-accent-text">{i + 1}</span>{c.caption}
+          </figcaption>
+        </figure>
+      </li>
+    ))}
+  </ol>
+</div>

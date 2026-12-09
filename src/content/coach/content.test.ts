@@ -1,7 +1,7 @@
 import { describe, expect, test } from "vitest";
 import { coachContent } from "./index";
 import { readFileSync } from "node:fs";
-import { coachCrop, screenshot, type ScreenshotId } from "../../data/screenshots";
+import { coachCrop, isCoachCropId, screenshot, type ScreenshotId } from "../../data/screenshots";
 import { COACH_CROP_MARKERS } from "./cropMarkers";
 import { PILOT_SPOTS } from "./offer";
 import { offerText } from "./offerText";
@@ -78,6 +78,19 @@ describe("coach content", () => {
         expect(m.x).toBeLessThanOrEqual(100);
         expect(m.y).toBeGreaterThanOrEqual(0);
         expect(m.y).toBeLessThanOrEqual(100);
+      }
+    }
+  });
+
+  test("how stills: three readable stills on phones, the same shots in both locales, a file for each", () => {
+    expect(en.how.stills.map((s) => s.caption)).toEqual(["You set 102.5 kg", "Jamie logs it", "You see the set"]);
+    expect(de.how.stills.map((s) => s.caption)).toEqual(["Sie setzen 102,5 kg", "Jamie trägt ihn ein", "Sie sehen den Satz"]);
+    expect(en.how.stills.map((s) => s.shot)).toEqual(["builder", "workout", "session"]);
+    expect(de.how.stills.map((s) => s.shot)).toEqual(en.how.stills.map((s) => s.shot));
+    for (const [locale, content] of [["en", en], ["de", de]] as const) {
+      for (const s of content.how.stills) {
+        expect(s.alt.length).toBeGreaterThan(20);
+        expect(() => (isCoachCropId(s.shot) ? coachCrop(s.shot) : screenshot(s.shot, locale))).not.toThrow();
       }
     }
   });

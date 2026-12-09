@@ -41,6 +41,11 @@ export const coach: CoachContent = {
       { title: "Invite the client", text: "Send them a code. They enter it in the MuscleQuest app, agree to share, and choose from when." },
       { title: "Watch the data come in", text: "Every set they log shows up in your client view, with how the session felt. Change the plan, and the change is on their phone at the next sync." },
     ],
+    stills: [
+      { shot: "builder", caption: "You set 102.5 kg", alt: "The plan builder in MuscleQuest Coach: the Upper workout with the barbell bench press at 3 sets of 6 to 8 at 102.5 kg" },
+      { shot: "workout", caption: "Jamie logs it", alt: "A set on the client's phone in the MuscleQuest app: 102.5 kg and 8 reps filled in from the target" },
+      { shot: "session", caption: "You see the set", alt: "The client's completed Lower session in MuscleQuest Coach: their note, and the back squat set by set with weight, reps and effort" },
+    ],
   },
   why: {
     title: "Compared with what you use now",

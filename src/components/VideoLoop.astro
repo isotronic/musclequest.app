@@ -33,15 +33,20 @@ interface Props {
   toggle?: "overlay" | "below";
   /** A WebVTT captions file in public/ (not shown by default: for a video with captions burned in). */
   track?: { src: string; srclang: string; label: string };
+  /**
+   * The narrowest window the loop shows at (a CSS length, e.g. "48rem"), for a loop hidden below
+   * it: no source is fetched and nothing plays until the window is at least that wide.
+   */
+  minWidth?: string;
   class?: string;
 }
-const { poster, webm, mp4, alt = "", locale = "en", eager = false, sizes = "(min-width: 768px) 320px, 70vw", frame = "plain", caption = "below", toggle = "overlay", track, class: cls = "" } = Astro.props;
+const { poster, webm, mp4, alt = "", locale = "en", eager = false, sizes = "(min-width: 768px) 320px, 70vw", frame = "plain", caption = "below", toggle = "overlay", track, minWidth, class: cls = "" } = Astro.props;
 const hasText = Astro.slots.has("default");
 // "app" wraps the picture in the coach page's browser-window frame; otherwise the wrapper is a no-op.
 const Wrap = frame === "app" ? AppFrame : "div";
 const wrapProps = frame === "app" ? { flush: true } : { class: "contents" };
 ---
-<figure data-video-loop data-webm={webm} data-mp4={mp4}
+<figure data-video-loop data-webm={webm} data-mp4={mp4} data-min-width={minWidth}
   class:list={["m-0", caption === "side" && hasText && "grid items-center gap-8 md:grid-cols-2", cls]}>
   <Wrap {...wrapProps}>
   <div class:list={["relative overflow-hidden", frame === "phone" ? "rounded-[2rem] border-4 border-black bg-black shadow-2xl" : frame === "app" ? "" : "rounded-2xl"]}
@@ -88,6 +93,8 @@ const wrapProps = frame === "app" ? { flush: true } : { class: "contents" };
     let loaded = false;
     let visible = false;
     let userPaused = false;
+    // A loop shown only from a window width on (data-min-width) loads nothing below it.
+    const wide = figure.dataset.minWidth ? matchMedia(`(min-width: ${figure.dataset.minWidth})`) : null;
 
     const show = (playing: boolean) => {
       button.querySelector<HTMLElement>("[data-label-pause]")!.hidden = !playing;
@@ -114,7 +121,7 @@ const wrapProps = frame === "app" ? { flush: true } : { class: "contents" };
         button.hidden = true;
         return;
       }
-      if (!visible) {
+      if (!visible || (wide && !wide.matches)) {
         video.pause();
         return;
       }
@@ -142,6 +149,7 @@ const wrapProps = frame === "app" ? { flush: true } : { class: "contents" };
       }
     });
     reduce.addEventListener("change", sync);
+    wide?.addEventListener("change", sync);
     new IntersectionObserver(
       ([entry]) => {
         visible = entry.isIntersecting;

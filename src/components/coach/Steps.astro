@@ -2,6 +2,7 @@
 import Section from "../Section.astro";
 import SectionHeading from "../SectionHeading.astro";
 import VideoLoop from "../VideoLoop.astro";
+import LoopSteps from "./LoopSteps.astro";
 import poster from "../../assets/media/coach-demo-poster.jpg";
 import type { CoachContent } from "../../content/coach/types";
 import type { Locale } from "../../i18n/ui";
@@ -10,12 +11,15 @@ import type { Locale } from "../../i18n/ui";
 // The video has its captions burned into a band along its foot, so the pause button sits under
 // the picture, beside the transcript, and never covers them. It is English on both pages; the
 // German transcript says so through the poster's alt.
+// Below md the video gives way to three stills of its moments (LoopSteps, plan 160), and never
+// fetches its sources there (`minWidth`): its coach app would be too small to read on a phone.
 interface Props { content: CoachContent["how"]; locale: Locale }
 const { content, locale } = Astro.props;
 ---
 <Section id="how" rhythm>
   <SectionHeading title={content.title} intro={content.intro} />
-  <VideoLoop poster={poster} webm="/media/coach-demo.webm" mp4="/media/coach-demo.mp4" alt={content.video.label}
+  <LoopSteps stills={content.stills} label={content.video.label} locale={locale} class="md:hidden" />
+  <VideoLoop minWidth="48rem" class="hidden md:block" poster={poster} webm="/media/coach-demo.webm" mp4="/media/coach-demo.mp4" alt={content.video.label}
     locale={locale} toggle="below" track={{ src: "/media/coach-demo.en.vtt", srclang: "en", label: "English" }}
     frame="app" sizes="(min-width: 1200px) 1152px, calc(100vw - 2rem)">
     <details class="group">
