@@ -37,9 +37,9 @@ export const coach: CoachContent = {
       ],
     },
     steps: [
-      { title: "Build the plan", text: "Blocks, weeks, sets and cues. Start from one of your templates or from scratch, with over 1,200 library exercises and your own." },
-      { title: "Invite the client", text: "Send them a code. They enter it in the MuscleQuest app, agree to share, and choose from when." },
-      { title: "Watch the data come in", text: "Every set they log shows up in your client view, with how the session felt. Change the plan, and the change is on their phone at the next sync." },
+      { stat: "You set 102.5 kg", title: "Build the plan", text: "Blocks, weeks, sets and cues. Start from one of your templates or from scratch, with over 1,200 library exercises and your own." },
+      { stat: "Jamie enters your code", title: "Invite the client", text: "Send them a code. They enter it in the MuscleQuest app, agree to share, and choose from when." },
+      { stat: "You see the set", title: "Watch the data come in", text: "Every set they log shows up in your client view, with how the session felt. Change the plan, and the change is on their phone at the next sync." },
     ],
     stills: [
       { shot: "builder", caption: "You set 102.5 kg", alt: "The plan builder in MuscleQuest Coach: the Upper workout with the barbell bench press at 3 sets of 6 to 8 at 102.5 kg" },

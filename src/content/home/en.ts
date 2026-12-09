@@ -11,6 +11,7 @@ export const home: HomeContent = {
     lede: "Your training stays on your phone and works offline in any gym, with every feature free.",
     platformNote: "Android today. iPhone is planned.",
     screenshotAlt: "MuscleQuest home screen: three of four training days done this week, today's Lower 2 workout with a Start button, and Your lifts with their gains",
+    stat: { value: "3 of 4", label: "this week", done: 3, total: 4 },
   },
   features: {
     intro: { title: "Built for the set you're about to do", text: "Fast logging, progress you can see, and your data on your phone." },
@@ -36,6 +37,7 @@ export const home: HomeContent = {
   privacy: {
     title: "Your data stays yours",
     statement: "No ads, no advertising ID, no account needed. Your training lives on your phone, and you can export it any time.",
+    stats: [{ value: "0", label: "ads" }, { value: "0", label: "advertising IDs" }, { value: "0", label: "accounts needed" }],
     items: [
       { title: "Works offline", text: "Everything is stored on your phone and works without a connection." },
       { title: "Backups you control", text: "Sign in only if you want cloud backups, and restore when you switch phones." },
@@ -49,7 +51,7 @@ export const home: HomeContent = {
     link: "Every update since 2024",
   },
   more: {
-    title: "And everything else",
+    title: "More in the app",
     tiles: [
       {
         id: "plans",
@@ -65,15 +67,12 @@ export const home: HomeContent = {
       { id: "measurements", title: "Track more than the bar", text: "Body weight, body fat, circumferences or your own metrics, each with its chart.", size: "large", screenshot: "measurements", screenshotAlt: "Measurements screen with a body weight chart over 90 days falling from 84.6 to 82.5 kg, and the log entry form for body weight, body fat, waist and hips" },
       { id: "friends", title: "Train with friends", text: "See what friends share, and copy a plan you like into your own library. You choose what you share.", size: "large", screenshot: "friendProfile", screenshotAlt: "A friend's profile showing 23 PRs, 45 workouts and 1 shared item, with a list of their recent strength PRs" },
       { id: "coaching", link: { label: "Are you a trainer? See MuscleQuest Coach", href: "/coach/?src=home" }, title: "Train with your trainer", text: "Enter your trainer's code and their plan arrives in the app, with their cues under each exercise. Your sessions reach them once you agree.", size: "large", screenshot: "coachPlan", screenshotAlt: "A plan from a trainer: Strength Block, week 1 of 4, marked managed by your trainer, with the Upper and Lower workouts and a Start Upper button" },
+      { id: "gym-floor", title: "Made for the gym floor", text: "It works without a signal, in a basement gym, a garage or a park. One tap logs a set, and the rest countdown sits on your lock screen.", size: "wide" },
       { id: "exercises", title: "Over 1,200 exercises", text: "Animated demos, and search that understands RDL, OHP and typos.", size: "small" },
       { id: "reminders", title: "Workout reminders", text: "On your plan's training days, named for the day's workout.", size: "small" },
-      { id: "languages", title: "Four languages", text: "English, Deutsch, Español and Français, and kg or lbs.", size: "small" },
-      { id: "accessible", title: "Accessible", text: "TalkBack, large text, spoken chart summaries and reduced motion.", size: "small" },
+      { id: "languages", title: "Four languages", text: "English, Deutsch, Español and Français, and kg or lbs.", size: "wide" },
+      { id: "accessible", title: "Accessible", text: "TalkBack, large text, spoken chart summaries and reduced motion.", size: "wide" },
     ],
-  },
-  photo: {
-    title: "Made for the gym floor",
-    text: "It works without a signal, in a basement gym, a garage or a park. One tap logs a set, and the rest countdown sits on your lock screen.",
   },
   faq: {
     title: "Questions",

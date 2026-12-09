@@ -1,0 +1,28 @@
+---
+// The app's progress marks as the site's one ornament (plan 161): a row of dots joined by a thin
+// line, like the week strip on the app's home screen. Done dots are gold (`chain`), the rest are
+// the raised surface (`chain-empty`) with a muted ring, so an empty dot still reads at 3:1 on any
+// background (WCAG 1.4.11). Decorative: the adjacent text says what the chain means. It never
+// animates.
+interface Props {
+  /** How many steps, 3 to 7. */
+  total: number;
+  /** How many are done, from the left; clamped to 0..total. */
+  filled: number;
+  size?: "sm" | "md";
+  class?: string;
+}
+const { total, filled, size = "md", class: cls = "" } = Astro.props;
+if (!Number.isInteger(total) || total < 3 || total > 7) throw new Error(`ProgressChain: total must be 3 to 7, got ${total}`);
+const done = Math.max(0, Math.min(total, Math.round(filled)));
+const dot = size === "sm" ? "size-2.5" : "size-3.5";
+const link = size === "sm" ? "w-2.5" : "w-5";
+---
+<span aria-hidden="true" class:list={["inline-flex items-center", cls]}>
+  {Array.from({ length: total }, (_, i) => (
+    <>
+      {i > 0 && <span class:list={["h-0.5 shrink-0", link, i < done ? "bg-chain" : "bg-chain-empty"]}></span>}
+      <span class:list={["shrink-0 rounded-full", dot, i < done ? "bg-chain" : "bg-chain-empty ring-[1.5px] ring-muted ring-inset"]}></span>
+    </>
+  ))}
+</span>

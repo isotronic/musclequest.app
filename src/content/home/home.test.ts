@@ -50,9 +50,9 @@ describe("home content", () => {
   test("the closing card's title is CPY-H5's", () => {
     expect(en.download.title).toBe("Your next PR starts here");
   });
-  test("the bento has the five features and four small things", () => {
+  test("the bento has the five features and five small things (the gym floor joined in plan 161)", () => {
     expect(en.more.tiles.slice(0, 5).map((t) => t.id)).toEqual(["plans", "stats", "measurements", "friends", "coaching"]);
-    expect(en.more.tiles).toHaveLength(9);
+    expect(en.more.tiles).toHaveLength(10);
   });
   test("every tile with a screenshot has its alt text", () => {
     for (const c of [en, de]) for (const t of c.more.tiles) if (t.screenshot) expect(t.screenshotAlt).toBeTruthy();
@@ -95,5 +95,30 @@ describe("home content", () => {
     const n = allPlans().length;
     expect(en.more.tiles.find((x) => x.id === "plans")!.cta).toContain(`${n} plans`);
     expect(de.more.tiles.find((x) => x.id === "plans")!.cta).toContain(`${n} Pläne`);
+  });
+});
+
+describe("identity numbers (plan 161)", () => {
+  test("the hero stat is the week the home screenshot shows (3 of 4)", () => {
+    expect(en.hero.stat).toEqual({ value: "3 of 4", label: "this week", done: 3, total: 4 });
+    expect(de.hero.stat).toEqual({ value: "3 von 4", label: "diese Woche", done: 3, total: 4 });
+  });
+  test("the privacy band's zeros are literally true", () => {
+    expect(en.privacy.stats).toEqual([{ value: "0", label: "ads" }, { value: "0", label: "advertising IDs" }, { value: "0", label: "accounts needed" }]);
+    expect(de.privacy.stats).toEqual([{ value: "0", label: "Werbung" }, { value: "0", label: "Werbe-IDs" }, { value: "0", label: "Konten nötig" }]);
+  });
+  test("the bento is titled More in the app", () => {
+    expect(en.more.title).toBe("More in the app");
+    expect(de.more.title).toBe("Mehr in der App");
+  });
+});
+
+describe("the photo band is gone (plan 161)", () => {
+  test("no photo key; its point is a wide gym-floor tile in both languages", () => {
+    expect("photo" in en).toBe(false);
+    expect("photo" in de).toBe(false);
+    const tile = (c: typeof en) => c.more.tiles.find((x) => x.id === "gym-floor");
+    expect(tile(en)).toMatchObject({ title: "Made for the gym floor", size: "wide" });
+    expect(tile(de)).toMatchObject({ title: "Gemacht für den Kraftraum", size: "wide" });
   });
 });

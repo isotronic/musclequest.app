@@ -22,7 +22,7 @@ const facts = [
 const others = allPlans().filter((p) => p.slug !== plan.slug).slice(0, 3);
 const cols = [t(locale, "plans.col.exercise"), t(locale, "plans.col.sets"), t(locale, "plans.col.warmup"), t(locale, "plans.col.rest")];
 ---
-<BaseLayout locale={locale} title={title} description={description} path={planPath("en", plan.slug)}
+<BaseLayout locale={locale} title={title} description={description} path={planPath("en", plan.slug)} og={{ plan: plan.slug }}
   pagePaths={{ en: planPath("en", plan.slug), de: planPath("de", plan.slug) }}
   jsonLd={[
     webPageJsonLd({ name: title, description, path, inLanguage: htmlLang(locale) }),

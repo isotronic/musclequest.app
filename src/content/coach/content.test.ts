@@ -105,6 +105,13 @@ describe("coach content", () => {
     }
   });
 
+  test("the steps carry a line each, with the stills' real number (plan 161)", () => {
+    expect(en.how.steps.map((s) => s.stat)).toEqual(["You set 102.5 kg", "Jamie enters your code", "You see the set"]);
+    expect(de.how.steps.map((s) => s.stat)).toEqual(["Sie setzen 102,5 kg", "Jamie gibt Ihren Code ein", "Sie sehen den Satz"]);
+    expect(en.how.steps[0]!.stat).toBe(en.how.stills[0]!.caption);
+    expect(de.how.steps[0]!.stat).toBe(de.how.stills[0]!.caption);
+  });
+
   test("each transcript is its cut's caption file, line for line", () => {
     for (const [content, file] of [[en, "coach-demo.v3.en.vtt"], [de, "de/coach-demo.v3.de.vtt"]] as const) {
       const vtt = readFileSync(new URL(`../../../public/media/${file}`, import.meta.url), "utf8");

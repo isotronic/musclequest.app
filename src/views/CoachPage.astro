@@ -28,7 +28,7 @@ const coach = coachContent(locale);
 const spots = coach.early.spots.replace("{n}", String(PILOT_SPOTS ?? ""));
 ---
 <BaseLayout locale={locale} variant="coach" title={coach.meta.title} description={coach.meta.description} path="/coach/"
-  ogImage="/og-coach.png" jsonLd={[softwareApplicationJsonLd(), faqJsonLd(coach.faq.items)]}>
+  og="coach" jsonLd={[softwareApplicationJsonLd(), faqJsonLd(coach.faq.items)]}>
   <CoachHero content={coach.hero} spots={spots} locale={locale} />
   <Steps content={coach.how} locale={locale} />
   <FoundingOffer early={coach.early} spots={spots} locale={locale} />

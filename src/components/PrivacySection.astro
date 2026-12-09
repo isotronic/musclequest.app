@@ -11,6 +11,12 @@ const { content, locale } = Astro.props as { content: HomeContent["privacy"]; lo
   <span id="benefits"></span><!-- legacy anchor from the old site -->
   <h2 id="privacy-title" class="text-lg font-semibold text-accent-text">{content.title}</h2>
   <p class="mt-4 max-w-4xl text-2xl sm:text-3xl font-bold tracking-tight text-balance md:text-5xl md:leading-[1.08]">{content.statement}</p>
+  <!-- The zeros as display numbers (plan 161): each is literally true, the statement above says them in words. -->
+  <ul class="mt-8 flex flex-wrap gap-x-8 gap-y-3 md:mt-12 md:gap-x-12">
+    {content.stats.map((s) => (
+      <li class="flex items-baseline gap-2"><span class="stat">{s.value}</span><span class="font-semibold text-muted">{s.label}</span></li>
+    ))}
+  </ul>
   <ul class="mt-10 grid grid-cols-2 gap-x-5 gap-y-6 sm:gap-x-10 md:mt-16 lg:grid-cols-4">
     {content.items.map((i) => (
       <li class="border-l-2 border-accent pl-3 sm:pl-5">

@@ -37,7 +37,8 @@ export type CoachContent = {
       /** What the video shows, one line per caption (the burned-in captions, in the page's language). */
       transcript: string[];
     };
-    steps: { title: string; text: string }[];
+    /** `stat`: the step's moment as a short line with the stills' real numbers (plan 161). */
+    steps: { title: string; text: string; stat: string }[];
     /** Below md the video's three moments as stills (UI-C9): a crop or a phone screenshot, with an HTML caption. */
     stills: { shot: CoachCropId | ScreenshotId; alt: string; caption: string }[];
   };

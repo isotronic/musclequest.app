@@ -39,6 +39,22 @@
   --text-hero--letter-spacing: -0.035em;
   /* Vertical rhythm between sections (py-section): 4rem on a phone up to 7rem. */
   --spacing-section: clamp(4rem, 2.75rem + 5vw, 7rem);
+  /* Real numbers as display type (plan 161): the `stat` utility below. */
+  --text-stat: clamp(2.5rem, 2rem + 2vw, 3.5rem);
+  --text-stat--line-height: 1;
+  /* The progress chain (ProgressChain.astro), the app's week strip: gold for done, the raised
+     surface for to do (an empty dot also gets a muted ring, since surface-2 alone is under 3:1). */
+  --color-chain: var(--color-accent);
+  --color-chain-empty: var(--color-surface-2);
+}
+
+/* A real number set as display type: tabular figures, so numbers that sit together line up. */
+@utility stat {
+  font-size: var(--text-stat);
+  line-height: var(--text-stat--line-height);
+  letter-spacing: -0.03em;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
 }
 
 /* The coach page: a light neutral canvas with gold accents (plan 157, D1). */
