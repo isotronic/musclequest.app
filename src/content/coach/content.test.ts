@@ -151,7 +151,7 @@ describe("coach content", () => {
     expect(en.how.steps[1]!.text).toBe("Send them a code. They enter it in the MuscleQuest app, agree to share, and choose from when.");
     expect(de.how.steps[1]!.text).toBe("Schicken Sie einen Code. Ihr Klient gibt ihn in der MuscleQuest-App ein, stimmt dem Teilen zu und wählt, ab wann.");
     expect(en.early.spots).toBe("Pilot limited to {n} trainers");
-    expect(de.early.spots).toBe("Pilotphase für {n} Trainer");
+    expect(de.early.spots).toBe("Pilotphase auf {n} Trainer begrenzt");
     expect(en.closing.text).toBe("Free until launch, set up with you on a call.");
     expect(de.closing.text).toBe("Kostenlos bis zum Start, eingerichtet mit Ihnen in einem Gespräch.");
     expect(en.closing.button).toBe("Request access");

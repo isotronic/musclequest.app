@@ -1,6 +1,7 @@
 import type { SiteLocale } from "../../i18n/ui";
 
-// The coach plans and their launch prices (spec 17). Monthly prices include VAT; yearly is ten
+// The coach plans and their launch prices (spec 17). Monthly prices are what the trainer pays, tax included
+// once billing starts (the copy says "the full amount you pay", not "including VAT", until VAT registration is settled); yearly is ten
 // months, and the founding price (pilot trainers, pilot terms v2) is half of either.
 
 export type PlanId = "free" | "coach15" | "coach30" | "coach60";

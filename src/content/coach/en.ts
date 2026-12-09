@@ -120,13 +120,13 @@ export const coach: CoachContent = {
   },
   pricing: {
     title: "Pricing",
-    intro: "Prices from launch, including VAT. Pilot trainers coach free until then.",
+    intro: "Prices from launch, the full amount you pay. Pilot trainers coach free until then.",
     plans: { free: "Free", coach15: "Coach 15", coach30: "Coach 30", coach60: "Coach 60" },
     clients: "Up to {n} clients",
     perMonth: "{price} a month",
     perYear: "or {price} a year, 2 months free",
     founding: "Founding price: {price} a month or {yearly} a year",
-    freeNote: "For every trainer, for good.",
+    freeNote: "Free for every trainer after launch.",
     larger: { text: "More than 60 clients?", link: "Get in touch." },
   },
   early: {
