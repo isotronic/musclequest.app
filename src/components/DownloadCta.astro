@@ -6,9 +6,9 @@ import recapEn from "../assets/media/recap-share.webp";
 import recapDe from "../assets/media/de/recap-share.webp";
 import type { HomeContent } from "../content/home/types";
 import type { Locale } from "../i18n/ui";
+import type { Placement } from "../lib/seo";
 // The closing card: the PR moment (the weekly recap share image, UI-H4) beside the last Play badge.
 // The app icon has a gold ring so it doesn't sink into the card (UI-H5).
-import type { Placement } from "../lib/seo";
 const { content, locale, placement = "cta" } = Astro.props as { content: HomeContent["download"]; locale: Locale; placement?: Placement };
 const recap = locale === "de" ? recapDe : recapEn;
 ---

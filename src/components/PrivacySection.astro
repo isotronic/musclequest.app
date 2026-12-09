@@ -2,10 +2,10 @@
 import Band from "./Band.astro";
 import PlayBadge from "./PlayBadge.astro";
 import type { Locale } from "../i18n/ui";
+import type { Placement } from "../lib/seo";
 import type { HomeContent } from "../content/home/types";
 // The home page's third big feature, said big on the warm band: the privacy promise (CPY-H3), and
 // an install badge at its foot for a phone visitor convinced by it (MKT-09).
-import type { Placement } from "../lib/seo";
 const { content, locale, placement = "privacy" } = Astro.props as { content: HomeContent["privacy"]; locale: Locale; placement?: Placement };
 ---
 <Band tone="warm" id="privacy" labelledby="privacy-title">

@@ -1,6 +1,9 @@
 import { describe, expect, test } from "vitest";
 import { freeTracker as en } from "./en";
 import { freeTracker as de } from "./de";
+import { readFileSync } from "node:fs";
+import { join } from "node:path";
+import { FREE_TRACKER_PATHS } from "./index";
 
 const shape = (v: unknown): unknown =>
   Array.isArray(v)
@@ -40,5 +43,11 @@ describe("free tracker landing", () => {
       expect(c.meta.description.length).toBeGreaterThanOrEqual(70);
       expect(c.meta.description.length).toBeLessThanOrEqual(160);
     }
+  });
+  test("the sitemap pairs the two paths, and every badge on the page is tagged free-tracker", () => {
+    const config = readFileSync(join(process.cwd(), "astro.config.mjs"), "utf8");
+    expect(config).toContain(`["https://musclequest.app${FREE_TRACKER_PATHS.en}", "https://musclequest.app${FREE_TRACKER_PATHS.de}"]`);
+    const view = readFileSync(join(process.cwd(), "src/views/FreeTrackerPage.astro"), "utf8");
+    expect(view.match(/placement=("free-tracker"|\{)/g)).toEqual(['placement="free-tracker"', 'placement="free-tracker"', 'placement="free-tracker"']);
   });
 });

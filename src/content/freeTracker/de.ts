@@ -9,12 +9,12 @@ export const freeTracker: FreeTrackerContent = {
       "MuscleQuest ist ein kostenloser Trainingstracker für Android: alle Funktionen gratis, ohne Werbung, Abo oder Konto. Dein Training bleibt auf deinem Handy.",
   },
   hero: {
-    title: "Ein kostenloser Trainings­tracker ohne Werbung und ohne Konto",
+    title: "Ein kostenloser Trainingstracker ohne Werbung und ohne Konto",
     lede: "MuscleQuest erfasst deine Sätze, führt dich durch deinen Plan und zeigt deinen Fortschritt. Alle Funktionen sind kostenlos, es gibt keine Werbung, und du kannst ohne Registrierung loslegen.",
     platformNote: "Heute für Android. iPhone ist geplant.",
   },
   free: {
-    title: "Was kostenlos hier heißt",
+    title: "Was bei uns „kostenlos“ heißt",
     points: [
       {
         title: "Alle Funktionen",
@@ -46,7 +46,7 @@ export const freeTracker: FreeTrackerContent = {
       },
       {
         title: "Statistiken, die du selbst anordnest",
-        text: "Rekorde, dein geschätztes Maximalgewicht (1RM), Volumen, Sätze pro Muskel und ein Wochenrückblick.",
+        text: "Rekorde, dein geschätztes 1RM, Volumen, Sätze pro Muskel und ein Wochenrückblick.",
       },
       {
         title: "Funktioniert offline",
@@ -71,7 +71,7 @@ export const freeTracker: FreeTrackerContent = {
       {
         question: "Funktioniert die App offline?",
         answer:
-          "Ja. Deine Pläne, Trainings und Statistiken liegen auf deinem Handy, deshalb funktioniert alles ohne Verbindung. Internet brauchst du nur zum Anmelden, Sichern und Wiederherstellen, für Freunde und zum Teilen mit deinem Trainer.",
+          "Ja. Deine Pläne, Trainings und Statistiken liegen auf deinem Handy, deshalb funktioniert alles ohne Verbindung. Internet brauchst du nur zum Anmelden, Sichern und Wiederherstellen, für Freunde und zum Teilen mit deinem Trainer. Übungsanimationen werden beim ersten Öffnen geladen, außer du tippst unter Du, Einstellungen, Daten und Sicherung auf Alle Übungsanimationen herunterladen.",
       },
       { question: "Gibt es die App fürs iPhone?", answer: "Heute für Android. iPhone ist geplant." },
       {

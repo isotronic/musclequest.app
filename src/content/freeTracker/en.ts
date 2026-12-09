@@ -74,7 +74,7 @@ export const freeTracker: FreeTrackerContent = {
       {
         question: "Does it work offline?",
         answer:
-          "Yes. Your plans, workouts and stats are stored on your phone, so everything works without a connection. You only need the internet to sign in, back up, restore, use friends or share with your trainer.",
+          "Yes. Your plans, workouts and stats are stored on your phone, so everything works without a connection. You only need the internet to sign in, back up, restore, use friends or share with your trainer. Exercise animations download the first time you open them, unless you tap Download all exercise animations in You, Settings, Data and backup.",
       },
       { question: "Is it on iPhone?", answer: "Android today. iPhone is planned." },
       {
