@@ -1,10 +1,12 @@
 ---
-import { t, type Locale } from "../i18n/ui";
-const { locale = "en" } = Astro.props as { locale?: Locale };
+import { t, type Locale, type UiKey } from "../i18n/ui";
+// Opens a [data-lightbox-src] trigger's image full size: a screenshot, or a plan page's exercise animation. A trigger
+// can be a link to the image, so it still opens without JavaScript.
+const { locale = "en", closeKey = "lightbox.close" } = Astro.props as { locale?: Locale; closeKey?: UiKey };
 ---
 <dialog id="lightbox" class="m-auto max-h-[92dvh] max-w-[92vw] bg-transparent p-0 backdrop:bg-black/85">
   <button type="button" id="lightbox-close" class="absolute right-2 top-2 grid size-11 place-items-center rounded-full bg-bg/90 text-text hover:text-accent-text">
-    <span class="sr-only">{t(locale, "lightbox.close")}</span>
+    <span class="sr-only">{t(locale, closeKey)}</span>
     <svg aria-hidden="true" viewBox="0 0 24 24" class="size-6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18" /></svg>
   </button>
   <img id="lightbox-img" alt="" class="max-h-[92dvh] w-auto rounded-2xl" />
@@ -13,8 +15,11 @@ const { locale = "en" } = Astro.props as { locale?: Locale };
 <script>
   const dialog = document.getElementById("lightbox") as HTMLDialogElement;
   const img = document.getElementById("lightbox-img") as HTMLImageElement;
-  document.querySelectorAll<HTMLButtonElement>("[data-lightbox-src]").forEach((btn) =>
-    btn.addEventListener("click", () => {
+  document.querySelectorAll<HTMLElement>("[data-lightbox-src]").forEach((btn) =>
+    btn.addEventListener("click", (e) => {
+      // A link opened in a new tab with a modifier key goes there as usual.
+      if (btn instanceof HTMLAnchorElement && (e.ctrlKey || e.metaKey || e.shiftKey)) return;
+      e.preventDefault();
       // A coach crop has a dark full-window shot too; it opens when the page is dark.
       const dark = document.documentElement.dataset.theme === "dark" ? btn.dataset.lightboxSrcDark : undefined;
       img.src = dark ?? btn.dataset.lightboxSrc!;
@@ -22,6 +27,8 @@ const { locale = "en" } = Astro.props as { locale?: Locale };
       dialog.showModal();
     }),
   );
+  // Clear the image on close, so an animation stops and the next one never flashes the last.
+  dialog.addEventListener("close", () => img.removeAttribute("src"));
   document.getElementById("lightbox-close")!.addEventListener("click", () => dialog.close());
   dialog.addEventListener("click", (e) => {
     if (e.target === dialog) dialog.close();

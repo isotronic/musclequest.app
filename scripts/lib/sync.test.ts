@@ -100,7 +100,14 @@ describe("premade plans", () => {
 
   test("writes working sets, warm-up count, a rep range, and the most common rest", () => {
     const bench = buildContent(FIXTURE).plans.plans[1]!.workouts[0]!.exercises[0]!;
-    expect(bench).toEqual({ name: { en: "Barbell Bench Press", de: "Langhantel-Bankdrücken" }, warmupSets: 2, workingSets: 3, reps: "6–8", restSeconds: 150 });
+    expect(bench).toEqual({
+      name: { en: "Barbell Bench Press", de: "Langhantel-Bankdrücken" },
+      warmupSets: 2,
+      workingSets: 3,
+      reps: "6–8",
+      restSeconds: 150,
+      animation: "/exercise-webp/barbell_bench_press.webp",
+    });
     const squat = buildContent(FIXTURE).plans.plans[0]!.workouts[0]!.exercises[0]!;
     expect(squat).toMatchObject({ warmupSets: 0, workingSets: 5, reps: "5", restSeconds: 180 });
   });
@@ -112,6 +119,13 @@ describe("premade plans", () => {
       { en: "Pull-up (library name)", de: "Pull-up (library name)" },
     ]);
     expect(buildContent(FIXTURE).germanNameMisses).toEqual([12]);
+  });
+
+  test("the animation path comes from the library's animated_url, and an exercise without one has none", () => {
+    const split = buildContent(FIXTURE).plans.plans[1]!;
+    const [bench, pullup] = split.workouts[0]!.exercises;
+    expect(bench!.animation).toBe("/exercise-webp/barbell_bench_press.webp");
+    expect(pullup).not.toHaveProperty("animation");
   });
 
   test("fails on an exercise id the library does not have", () => {

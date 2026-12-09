@@ -27,7 +27,8 @@
               "warmupSets": 3,
               "workingSets": 3,
               "reps": "8–10",
-              "restSeconds": 150
+              "restSeconds": 150,
+              "animation": "/exercise-webp/barbell_full_squat.webp"
             },
             {
               "name": {
@@ -37,7 +38,8 @@
               "warmupSets": 2,
               "workingSets": 3,
               "reps": "8–10",
-              "restSeconds": 120
+              "restSeconds": 120,
+              "animation": "/exercise-webp/barbell_bench_press.webp"
             },
             {
               "name": {
@@ -47,7 +49,8 @@
               "warmupSets": 1,
               "workingSets": 3,
               "reps": "8–10",
-              "restSeconds": 120
+              "restSeconds": 120,
+              "animation": "/exercise-webp/barbell_bent_over_row.webp"
             },
             {
               "name": {
@@ -57,7 +60,8 @@
               "warmupSets": 1,
               "workingSets": 3,
               "reps": "10–12",
-              "restSeconds": 120
+              "restSeconds": 120,
+              "animation": "/exercise-webp/barbell_straight_leg_deadlift.webp"
             }
           ]
         },
@@ -75,7 +79,8 @@
               "warmupSets": 3,
               "workingSets": 3,
               "reps": "6–8",
-              "restSeconds": 180
+              "restSeconds": 180,
+              "animation": "/exercise-webp/barbell_deadlift.webp"
             },
             {
               "name": {
@@ -85,7 +90,8 @@
               "warmupSets": 2,
               "workingSets": 3,
               "reps": "8–10",
-              "restSeconds": 120
+              "restSeconds": 120,
+              "animation": "/exercise-webp/barbell_standing_close_grip_military_press.webp"
             },
             {
               "name": {
@@ -95,7 +101,8 @@
               "warmupSets": 0,
               "workingSets": 3,
               "reps": "6–10",
-              "restSeconds": 120
+              "restSeconds": 120,
+              "animation": "/exercise-webp/pull_up.webp"
             },
             {
               "name": {
@@ -105,7 +112,8 @@
               "warmupSets": 1,
               "workingSets": 3,
               "reps": "8–10",
-              "restSeconds": 120
+              "restSeconds": 120,
+              "animation": "/exercise-webp/barbell_incline_bench_press.webp"
             }
           ]
         },
@@ -123,7 +131,8 @@
               "warmupSets": 2,
               "workingSets": 3,
               "reps": "10–12",
-              "restSeconds": 150
+              "restSeconds": 150,
+              "animation": "/exercise-webp/barbell_full_squat.webp"
             },
             {
               "name": {
@@ -133,7 +142,8 @@
               "warmupSets": 1,
               "workingSets": 3,
               "reps": "10–12",
-              "restSeconds": 120
+              "restSeconds": 120,
+              "animation": "/exercise-webp/barbell_incline_bench_press.webp"
             },
             {
               "name": {
@@ -143,7 +153,8 @@
               "warmupSets": 0,
               "workingSets": 3,
               "reps": "6–10",
-              "restSeconds": 120
+              "restSeconds": 120,
+              "animation": "/exercise-webp/pull_up.webp"
             },
             {
               "name": {
@@ -153,7 +164,8 @@
               "warmupSets": 1,
               "workingSets": 3,
               "reps": "10–12",
-              "restSeconds": 120
+              "restSeconds": 120,
+              "animation": "/exercise-webp/barbell_bent_over_row.webp"
             },
             {
               "name": {
@@ -163,7 +175,8 @@
               "warmupSets": 1,
               "workingSets": 2,
               "reps": "10–12",
-              "restSeconds": 90
+              "restSeconds": 90,
+              "animation": "/exercise-webp/barbell_standing_close_grip_military_press.webp"
             }
           ]
         }
@@ -196,7 +209,8 @@
               "warmupSets": 3,
               "workingSets": 5,
               "reps": "5",
-              "restSeconds": 180
+              "restSeconds": 180,
+              "animation": "/exercise-webp/barbell_full_squat.webp"
             },
             {
               "name": {
@@ -206,7 +220,8 @@
               "warmupSets": 2,
               "workingSets": 5,
               "reps": "5",
-              "restSeconds": 180
+              "restSeconds": 180,
+              "animation": "/exercise-webp/barbell_bench_press.webp"
             },
             {
               "name": {
@@ -216,7 +231,8 @@
               "warmupSets": 2,
               "workingSets": 5,
               "reps": "5",
-              "restSeconds": 180
+              "restSeconds": 180,
+              "animation": "/exercise-webp/barbell_bent_over_row.webp"
             }
           ]
         },
@@ -234,7 +250,8 @@
               "warmupSets": 3,
               "workingSets": 5,
               "reps": "5",
-              "restSeconds": 180
+              "restSeconds": 180,
+              "animation": "/exercise-webp/barbell_full_squat.webp"
             },
             {
               "name": {
@@ -244,7 +261,8 @@
               "warmupSets": 2,
               "workingSets": 5,
               "reps": "5",
-              "restSeconds": 180
+              "restSeconds": 180,
+              "animation": "/exercise-webp/barbell_standing_close_grip_military_press.webp"
             },
             {
               "name": {
@@ -254,7 +272,8 @@
               "warmupSets": 3,
               "workingSets": 1,
               "reps": "5",
-              "restSeconds": 180
+              "restSeconds": 180,
+              "animation": "/exercise-webp/barbell_deadlift.webp"
             }
           ]
         }
@@ -287,7 +306,8 @@
               "warmupSets": 0,
               "workingSets": 3,
               "reps": "8–12",
-              "restSeconds": 90
+              "restSeconds": 90,
+              "animation": "/exercise-webp/kneeling_push_up__male_.webp"
             },
             {
               "name": {
@@ -297,7 +317,8 @@
               "warmupSets": 0,
               "workingSets": 2,
               "reps": "8–12",
-              "restSeconds": 90
+              "restSeconds": 90,
+              "animation": "/exercise-webp/close_grip_push_up__on_knees_.webp"
             },
             {
               "name": {
@@ -307,7 +328,8 @@
               "warmupSets": 0,
               "workingSets": 2,
               "reps": "10–16",
-              "restSeconds": 60
+              "restSeconds": 60,
+              "animation": "/exercise-webp/kneeling_plank_tap_shoulder__male_.webp"
             },
             {
               "name": {
@@ -317,7 +339,8 @@
               "warmupSets": 0,
               "workingSets": 3,
               "reps": "8–10",
-              "restSeconds": 60
+              "restSeconds": 60,
+              "animation": "/exercise-webp/dead_bug.webp"
             }
           ]
         },
@@ -335,7 +358,8 @@
               "warmupSets": 0,
               "workingSets": 3,
               "reps": "10–15",
-              "restSeconds": 90
+              "restSeconds": 90,
+              "animation": "/exercise-webp/potty_squat.webp"
             },
             {
               "name": {
@@ -345,7 +369,8 @@
               "warmupSets": 0,
               "workingSets": 2,
               "reps": "8–10",
-              "restSeconds": 90
+              "restSeconds": 90,
+              "animation": "/exercise-webp/split_squats.webp"
             },
             {
               "name": {
@@ -355,7 +380,8 @@
               "warmupSets": 0,
               "workingSets": 3,
               "reps": "12–15",
-              "restSeconds": 60
+              "restSeconds": 60,
+              "animation": "/exercise-webp/rear_decline_bridge.webp"
             },
             {
               "name": {
@@ -365,7 +391,8 @@
               "warmupSets": 0,
               "workingSets": 2,
               "reps": "10–15",
-              "restSeconds": 60
+              "restSeconds": 60,
+              "animation": "/exercise-webp/one_leg_floor_calf_raise.webp"
             },
             {
               "name": {
@@ -375,7 +402,8 @@
               "warmupSets": 0,
               "workingSets": 2,
               "reps": "10–15",
-              "restSeconds": 60
+              "restSeconds": 60,
+              "animation": "/exercise-webp/crunch_floor.webp"
             }
           ]
         },
@@ -393,7 +421,8 @@
               "warmupSets": 0,
               "workingSets": 3,
               "reps": "6–10",
-              "restSeconds": 90
+              "restSeconds": 90,
+              "animation": "/exercise-webp/inverted_row_bent_knees.webp"
             },
             {
               "name": {
@@ -403,7 +432,8 @@
               "warmupSets": 0,
               "workingSets": 2,
               "reps": "12–15",
-              "restSeconds": 90
+              "restSeconds": 90,
+              "animation": "/exercise-webp/potty_squat.webp"
             },
             {
               "name": {
@@ -413,7 +443,8 @@
               "warmupSets": 0,
               "workingSets": 2,
               "reps": "8–12",
-              "restSeconds": 90
+              "restSeconds": 90,
+              "animation": "/exercise-webp/kneeling_push_up__male_.webp"
             },
             {
               "name": {
@@ -423,7 +454,8 @@
               "warmupSets": 0,
               "workingSets": 2,
               "reps": "12–15",
-              "restSeconds": 60
+              "restSeconds": 60,
+              "animation": "/exercise-webp/rear_decline_bridge.webp"
             },
             {
               "name": {
@@ -433,7 +465,8 @@
               "warmupSets": 0,
               "workingSets": 2,
               "reps": "8–10",
-              "restSeconds": 60
+              "restSeconds": 60,
+              "animation": "/exercise-webp/dead_bug.webp"
             }
           ]
         }
@@ -466,7 +499,8 @@
               "warmupSets": 3,
               "workingSets": 4,
               "reps": "6–8",
-              "restSeconds": 150
+              "restSeconds": 150,
+              "animation": "/exercise-webp/barbell_full_squat.webp"
             },
             {
               "name": {
@@ -476,7 +510,8 @@
               "warmupSets": 2,
               "workingSets": 4,
               "reps": "6–8",
-              "restSeconds": 150
+              "restSeconds": 150,
+              "animation": "/exercise-webp/barbell_bench_press.webp"
             },
             {
               "name": {
@@ -486,7 +521,8 @@
               "warmupSets": 1,
               "workingSets": 3,
               "reps": "8–10",
-              "restSeconds": 120
+              "restSeconds": 120,
+              "animation": "/exercise-webp/cable_bar_lateral_pulldown.webp"
             },
             {
               "name": {
@@ -496,7 +532,8 @@
               "warmupSets": 1,
               "workingSets": 3,
               "reps": "8–10",
-              "restSeconds": 120
+              "restSeconds": 120,
+              "animation": "/exercise-webp/barbell_romanian_deadlift.webp"
             },
             {
               "name": {
@@ -506,7 +543,8 @@
               "warmupSets": 0,
               "workingSets": 3,
               "reps": "12–15",
-              "restSeconds": 90
+              "restSeconds": 90,
+              "animation": "/exercise-webp/dumbbell_lateral_raise.webp"
             }
           ]
         },
@@ -524,7 +562,8 @@
               "warmupSets": 3,
               "workingSets": 3,
               "reps": "5–6",
-              "restSeconds": 180
+              "restSeconds": 180,
+              "animation": "/exercise-webp/barbell_deadlift.webp"
             },
             {
               "name": {
@@ -534,7 +573,8 @@
               "warmupSets": 1,
               "workingSets": 3,
               "reps": "8–10",
-              "restSeconds": 120
+              "restSeconds": 120,
+              "animation": "/exercise-webp/dumbbell_incline_bench_press.webp"
             },
             {
               "name": {
@@ -544,7 +584,8 @@
               "warmupSets": 1,
               "workingSets": 3,
               "reps": "8–10",
-              "restSeconds": 120
+              "restSeconds": 120,
+              "animation": "/exercise-webp/cable_seated_row.webp"
             },
             {
               "name": {
@@ -554,7 +595,8 @@
               "warmupSets": 1,
               "workingSets": 3,
               "reps": "10–12",
-              "restSeconds": 120
+              "restSeconds": 120,
+              "animation": "/exercise-webp/sled_45___leg_press.webp"
             },
             {
               "name": {
@@ -564,7 +606,8 @@
               "warmupSets": 1,
               "workingSets": 3,
               "reps": "8–10",
-              "restSeconds": 120
+              "restSeconds": 120,
+              "animation": "/exercise-webp/dumbbell_seated_shoulder_press.webp"
             },
             {
               "name": {
@@ -574,7 +617,8 @@
               "warmupSets": 0,
               "workingSets": 3,
               "reps": "10–12",
-              "restSeconds": 90
+              "restSeconds": 90,
+              "animation": "/exercise-webp/ez_barbell_curl.webp"
             }
           ]
         }
@@ -607,7 +651,8 @@
               "warmupSets": 3,
               "workingSets": 3,
               "reps": "6–8",
-              "restSeconds": 180
+              "restSeconds": 180,
+              "animation": "/exercise-webp/barbell_bench_press.webp"
             },
             {
               "name": {
@@ -617,7 +662,8 @@
               "warmupSets": 1,
               "workingSets": 3,
               "reps": "8–10",
-              "restSeconds": 120
+              "restSeconds": 120,
+              "animation": "/exercise-webp/assisted_pull_up.webp"
             },
             {
               "name": {
@@ -627,7 +673,8 @@
               "warmupSets": 3,
               "workingSets": 4,
               "reps": "6–8",
-              "restSeconds": 180
+              "restSeconds": 180,
+              "animation": "/exercise-webp/barbell_full_squat.webp"
             },
             {
               "name": {
@@ -637,7 +684,8 @@
               "warmupSets": 1,
               "workingSets": 3,
               "reps": "8–10",
-              "restSeconds": 120
+              "restSeconds": 120,
+              "animation": "/exercise-webp/dumbbell_seated_shoulder_press.webp"
             },
             {
               "name": {
@@ -647,7 +695,8 @@
               "warmupSets": 1,
               "workingSets": 3,
               "reps": "10–12",
-              "restSeconds": 120
+              "restSeconds": 120,
+              "animation": "/exercise-webp/ez_barbell_curl.webp"
             },
             {
               "name": {
@@ -657,7 +706,8 @@
               "warmupSets": 1,
               "workingSets": 3,
               "reps": "10–12",
-              "restSeconds": 120
+              "restSeconds": 120,
+              "animation": "/exercise-webp/cable_pushdown.webp"
             },
             {
               "name": {
@@ -667,7 +717,8 @@
               "warmupSets": 1,
               "workingSets": 3,
               "reps": "12–15",
-              "restSeconds": 90
+              "restSeconds": 90,
+              "animation": "/exercise-webp/lever_standing_calf_raise.webp"
             }
           ]
         },
@@ -685,7 +736,8 @@
               "warmupSets": 1,
               "workingSets": 3,
               "reps": "8–10",
-              "restSeconds": 120
+              "restSeconds": 120,
+              "animation": "/exercise-webp/dumbbell_incline_bench_press.webp"
             },
             {
               "name": {
@@ -695,7 +747,8 @@
               "warmupSets": 1,
               "workingSets": 3,
               "reps": "8–10",
-              "restSeconds": 120
+              "restSeconds": 120,
+              "animation": "/exercise-webp/barbell_bent_over_row.webp"
             },
             {
               "name": {
@@ -705,7 +758,8 @@
               "warmupSets": 3,
               "workingSets": 4,
               "reps": "4–6",
-              "restSeconds": 180
+              "restSeconds": 180,
+              "animation": "/exercise-webp/barbell_deadlift.webp"
             },
             {
               "name": {
@@ -715,7 +769,8 @@
               "warmupSets": 1,
               "workingSets": 3,
               "reps": "12–15",
-              "restSeconds": 90
+              "restSeconds": 90,
+              "animation": "/exercise-webp/dumbbell_lateral_raise.webp"
             },
             {
               "name": {
@@ -725,7 +780,8 @@
               "warmupSets": 1,
               "workingSets": 3,
               "reps": "12–15",
-              "restSeconds": 120
+              "restSeconds": 120,
+              "animation": "/exercise-webp/dumbbell_hammer_curl_v__2.webp"
             },
             {
               "name": {
@@ -735,7 +791,8 @@
               "warmupSets": 1,
               "workingSets": 3,
               "reps": "10–12",
-              "restSeconds": 120
+              "restSeconds": 120,
+              "animation": "/exercise-webp/cable_overhead_triceps_extension__rope_attachment_.webp"
             },
             {
               "name": {
@@ -745,7 +802,8 @@
               "warmupSets": 1,
               "workingSets": 3,
               "reps": "12–15",
-              "restSeconds": 90
+              "restSeconds": 90,
+              "animation": "/exercise-webp/lever_seated_calf_raise.webp"
             }
           ]
         },
@@ -763,7 +821,8 @@
               "warmupSets": 1,
               "workingSets": 3,
               "reps": "12–15",
-              "restSeconds": 120
+              "restSeconds": 120,
+              "animation": "/exercise-webp/cable_middle_fly.webp"
             },
             {
               "name": {
@@ -773,7 +832,8 @@
               "warmupSets": 1,
               "workingSets": 3,
               "reps": "8–10",
-              "restSeconds": 120
+              "restSeconds": 120,
+              "animation": "/exercise-webp/cable_bar_lateral_pulldown.webp"
             },
             {
               "name": {
@@ -783,7 +843,8 @@
               "warmupSets": 2,
               "workingSets": 4,
               "reps": "8–10",
-              "restSeconds": 120
+              "restSeconds": 120,
+              "animation": "/exercise-webp/sled_45___leg_press.webp"
             },
             {
               "name": {
@@ -793,7 +854,8 @@
               "warmupSets": 1,
               "workingSets": 3,
               "reps": "8–10",
-              "restSeconds": 120
+              "restSeconds": 120,
+              "animation": "/exercise-webp/dumbbell_arnold_press.webp"
             },
             {
               "name": {
@@ -803,7 +865,8 @@
               "warmupSets": 1,
               "workingSets": 3,
               "reps": "10–12",
-              "restSeconds": 120
+              "restSeconds": 120,
+              "animation": "/exercise-webp/cable_curl.webp"
             },
             {
               "name": {
@@ -813,7 +876,8 @@
               "warmupSets": 1,
               "workingSets": 3,
               "reps": "10–12",
-              "restSeconds": 120
+              "restSeconds": 120,
+              "animation": "/exercise-webp/assisted_triceps_dip__kneeling_.webp"
             },
             {
               "name": {
@@ -823,7 +887,8 @@
               "warmupSets": 1,
               "workingSets": 3,
               "reps": "12–15",
-              "restSeconds": 90
+              "restSeconds": 90,
+              "animation": "/exercise-webp/lever_seated_calf_raise.webp"
             }
           ]
         }
@@ -856,7 +921,8 @@
               "warmupSets": 1,
               "workingSets": 4,
               "reps": "10–15",
-              "restSeconds": 90
+              "restSeconds": 90,
+              "animation": "/exercise-webp/push_up.webp"
             },
             {
               "name": {
@@ -866,7 +932,8 @@
               "warmupSets": 0,
               "workingSets": 3,
               "reps": "10–15",
-              "restSeconds": 90
+              "restSeconds": 90,
+              "animation": "/exercise-webp/wide_hand_push_up.webp"
             },
             {
               "name": {
@@ -876,7 +943,8 @@
               "warmupSets": 0,
               "workingSets": 3,
               "reps": "10–12",
-              "restSeconds": 90
+              "restSeconds": 90,
+              "animation": "/exercise-webp/decline_push_up.webp"
             },
             {
               "name": {
@@ -886,7 +954,8 @@
               "warmupSets": 0,
               "workingSets": 3,
               "reps": "10–12",
-              "restSeconds": 90
+              "restSeconds": 90,
+              "animation": "/exercise-webp/diamond_push_up.webp"
             },
             {
               "name": {
@@ -896,7 +965,8 @@
               "warmupSets": 1,
               "workingSets": 3,
               "reps": "8–12",
-              "restSeconds": 120
+              "restSeconds": 120,
+              "animation": "/exercise-webp/chest_dip.webp"
             },
             {
               "name": {
@@ -906,7 +976,8 @@
               "warmupSets": 0,
               "workingSets": 3,
               "reps": "30",
-              "restSeconds": 30
+              "restSeconds": 30,
+              "animation": "/exercise-webp/power_point_plank.webp"
             },
             {
               "name": {
@@ -916,7 +987,8 @@
               "warmupSets": 0,
               "workingSets": 3,
               "reps": "20",
-              "restSeconds": 45
+              "restSeconds": 45,
+              "animation": "/exercise-webp/mountain_climber.webp"
             }
           ]
         },
@@ -934,7 +1006,8 @@
               "warmupSets": 0,
               "workingSets": 3,
               "reps": "15–20",
-              "restSeconds": 90
+              "restSeconds": 90,
+              "animation": "/exercise-webp/jump_squat.webp"
             },
             {
               "name": {
@@ -944,7 +1017,8 @@
               "warmupSets": 1,
               "workingSets": 4,
               "reps": "10–12",
-              "restSeconds": 120
+              "restSeconds": 120,
+              "animation": "/exercise-webp/split_squats.webp"
             },
             {
               "name": {
@@ -954,7 +1028,8 @@
               "warmupSets": 0,
               "workingSets": 3,
               "reps": "10–12",
-              "restSeconds": 90
+              "restSeconds": 90,
+              "animation": "/exercise-webp/forward_lunge.webp"
             },
             {
               "name": {
@@ -964,7 +1039,8 @@
               "warmupSets": 0,
               "workingSets": 3,
               "reps": "15–20",
-              "restSeconds": 60
+              "restSeconds": 60,
+              "animation": "/exercise-webp/low_glute_bridge_on_floor.webp"
             },
             {
               "name": {
@@ -974,7 +1050,8 @@
               "warmupSets": 0,
               "workingSets": 3,
               "reps": "15–20",
-              "restSeconds": 60
+              "restSeconds": 60,
+              "animation": "/exercise-webp/one_leg_floor_calf_raise.webp"
             },
             {
               "name": {
@@ -984,7 +1061,8 @@
               "warmupSets": 0,
               "workingSets": 3,
               "reps": "15–20",
-              "restSeconds": 30
+              "restSeconds": 30,
+              "animation": "/exercise-webp/crunch_floor.webp"
             }
           ]
         },
@@ -1002,7 +1080,8 @@
               "warmupSets": 1,
               "workingSets": 4,
               "reps": "5–8",
-              "restSeconds": 150
+              "restSeconds": 150,
+              "animation": "/exercise-webp/pull_up.webp"
             },
             {
               "name": {
@@ -1012,7 +1091,8 @@
               "warmupSets": 0,
               "workingSets": 3,
               "reps": "6–10",
-              "restSeconds": 120
+              "restSeconds": 120,
+              "animation": "/exercise-webp/chin_up.webp"
             },
             {
               "name": {
@@ -1022,7 +1102,8 @@
               "warmupSets": 0,
               "workingSets": 3,
               "reps": "10–12",
-              "restSeconds": 120
+              "restSeconds": 120,
+              "animation": "/exercise-webp/inverted_row.webp"
             },
             {
               "name": {
@@ -1032,7 +1113,8 @@
               "warmupSets": 0,
               "workingSets": 3,
               "reps": "10–15",
-              "restSeconds": 90
+              "restSeconds": 90,
+              "animation": "/exercise-webp/burpee.webp"
             },
             {
               "name": {
@@ -1042,7 +1124,8 @@
               "warmupSets": 0,
               "workingSets": 3,
               "reps": "30",
-              "restSeconds": 30
+              "restSeconds": 30,
+              "animation": "/exercise-webp/power_point_plank.webp"
             },
             {
               "name": {
@@ -1052,7 +1135,8 @@
               "warmupSets": 0,
               "workingSets": 3,
               "reps": "20",
-              "restSeconds": 45
+              "restSeconds": 45,
+              "animation": "/exercise-webp/mountain_climber.webp"
             }
           ]
         }
@@ -1085,7 +1169,8 @@
               "warmupSets": 3,
               "workingSets": 3,
               "reps": "6–8",
-              "restSeconds": 150
+              "restSeconds": 150,
+              "animation": "/exercise-webp/barbell_bench_press.webp"
             },
             {
               "name": {
@@ -1095,7 +1180,8 @@
               "warmupSets": 1,
               "workingSets": 3,
               "reps": "8–10",
-              "restSeconds": 120
+              "restSeconds": 120,
+              "animation": "/exercise-webp/dumbbell_incline_bench_press.webp"
             },
             {
               "name": {
@@ -1105,7 +1191,8 @@
               "warmupSets": 1,
               "workingSets": 3,
               "reps": "10–12",
-              "restSeconds": 120
+              "restSeconds": 120,
+              "animation": "/exercise-webp/dumbbell_seated_bench_extension.webp"
             },
             {
               "name": {
@@ -1115,7 +1202,8 @@
               "warmupSets": 1,
               "workingSets": 3,
               "reps": "6–8",
-              "restSeconds": 120
+              "restSeconds": 120,
+              "animation": "/exercise-webp/cable_bar_lateral_pulldown.webp"
             },
             {
               "name": {
@@ -1125,7 +1213,8 @@
               "warmupSets": 1,
               "workingSets": 4,
               "reps": "8–10",
-              "restSeconds": 120
+              "restSeconds": 120,
+              "animation": "/exercise-webp/barbell_bent_over_row.webp"
             },
             {
               "name": {
@@ -1135,7 +1224,8 @@
               "warmupSets": 1,
               "workingSets": 3,
               "reps": "10–12",
-              "restSeconds": 120
+              "restSeconds": 120,
+              "animation": "/exercise-webp/ez_barbell_curl.webp"
             },
             {
               "name": {
@@ -1145,7 +1235,8 @@
               "warmupSets": 1,
               "workingSets": 3,
               "reps": "8–10",
-              "restSeconds": 120
+              "restSeconds": 120,
+              "animation": "/exercise-webp/dumbbell_seated_shoulder_press.webp"
             }
           ]
         },
@@ -1163,7 +1254,8 @@
               "warmupSets": 3,
               "workingSets": 4,
               "reps": "6–8",
-              "restSeconds": 180
+              "restSeconds": 180,
+              "animation": "/exercise-webp/barbell_full_squat.webp"
             },
             {
               "name": {
@@ -1173,7 +1265,8 @@
               "warmupSets": 1,
               "workingSets": 3,
               "reps": "10–12",
-              "restSeconds": 120
+              "restSeconds": 120,
+              "animation": "/exercise-webp/lever_leg_extension.webp"
             },
             {
               "name": {
@@ -1183,7 +1276,8 @@
               "warmupSets": 1,
               "workingSets": 3,
               "reps": "8–10",
-              "restSeconds": 120
+              "restSeconds": 120,
+              "animation": "/exercise-webp/barbell_lying_lifting__on_hip_.webp"
             },
             {
               "name": {
@@ -1193,7 +1287,8 @@
               "warmupSets": 1,
               "workingSets": 3,
               "reps": "8–10",
-              "restSeconds": 120
+              "restSeconds": 120,
+              "animation": "/exercise-webp/lever_seated_leg_curl.webp"
             },
             {
               "name": {
@@ -1203,7 +1298,8 @@
               "warmupSets": 1,
               "workingSets": 4,
               "reps": "12–15",
-              "restSeconds": 90
+              "restSeconds": 90,
+              "animation": "/exercise-webp/lever_standing_calf_raise.webp"
             }
           ]
         },
@@ -1221,7 +1317,8 @@
               "warmupSets": 2,
               "workingSets": 3,
               "reps": "6–8",
-              "restSeconds": 150
+              "restSeconds": 150,
+              "animation": "/exercise-webp/barbell_standing_wide_military_press.webp"
             },
             {
               "name": {
@@ -1231,7 +1328,8 @@
               "warmupSets": 1,
               "workingSets": 3,
               "reps": "12–15",
-              "restSeconds": 90
+              "restSeconds": 90,
+              "animation": "/exercise-webp/cable_hammer_curl__with_rope_.webp"
             },
             {
               "name": {
@@ -1241,7 +1339,8 @@
               "warmupSets": 0,
               "workingSets": 3,
               "reps": "10–12",
-              "restSeconds": 90
+              "restSeconds": 90,
+              "animation": "/exercise-webp/cable_reverse_curl.webp"
             },
             {
               "name": {
@@ -1251,7 +1350,8 @@
               "warmupSets": 1,
               "workingSets": 3,
               "reps": "8–10",
-              "restSeconds": 120
+              "restSeconds": 120,
+              "animation": "/exercise-webp/assisted_pull_up.webp"
             },
             {
               "name": {
@@ -1261,7 +1361,8 @@
               "warmupSets": 1,
               "workingSets": 3,
               "reps": "10–12",
-              "restSeconds": 90
+              "restSeconds": 90,
+              "animation": "/exercise-webp/cable_overhead_triceps_extension__rope_attachment_.webp"
             },
             {
               "name": {
@@ -1271,7 +1372,8 @@
               "warmupSets": 0,
               "workingSets": 3,
               "reps": "12–15",
-              "restSeconds": 90
+              "restSeconds": 90,
+              "animation": "/exercise-webp/cable_pushdown.webp"
             },
             {
               "name": {
@@ -1281,7 +1383,8 @@
               "warmupSets": 1,
               "workingSets": 3,
               "reps": "12–15",
-              "restSeconds": 120
+              "restSeconds": 120,
+              "animation": "/exercise-webp/lever_seated_fly.webp"
             }
           ]
         },
@@ -1299,7 +1402,8 @@
               "warmupSets": 1,
               "workingSets": 3,
               "reps": "10–12",
-              "restSeconds": 120
+              "restSeconds": 120,
+              "animation": "/exercise-webp/lever_lying_leg_curl.webp"
             },
             {
               "name": {
@@ -1309,7 +1413,8 @@
               "warmupSets": 1,
               "workingSets": 3,
               "reps": "10–12",
-              "restSeconds": 120
+              "restSeconds": 120,
+              "animation": "/exercise-webp/lever_seated_hip_adduction.webp"
             },
             {
               "name": {
@@ -1319,7 +1424,8 @@
               "warmupSets": 1,
               "workingSets": 3,
               "reps": "8",
-              "restSeconds": 150
+              "restSeconds": 150,
+              "animation": "/exercise-webp/barbell_romanian_deadlift.webp"
             },
             {
               "name": {
@@ -1329,7 +1435,8 @@
               "warmupSets": 1,
               "workingSets": 3,
               "reps": "8–10",
-              "restSeconds": 150
+              "restSeconds": 150,
+              "animation": "/exercise-webp/sled_45___leg_press.webp"
             },
             {
               "name": {
@@ -1339,7 +1446,8 @@
               "warmupSets": 1,
               "workingSets": 4,
               "reps": "12–15",
-              "restSeconds": 90
+              "restSeconds": 90,
+              "animation": "/exercise-webp/lever_seated_calf_press.webp"
             }
           ]
         }
@@ -1372,7 +1480,8 @@
               "warmupSets": 1,
               "workingSets": 4,
               "reps": "8–10",
-              "restSeconds": 150
+              "restSeconds": 150,
+              "animation": "/exercise-webp/dumbbell_bench_press.webp"
             },
             {
               "name": {
@@ -1382,7 +1491,8 @@
               "warmupSets": 1,
               "workingSets": 3,
               "reps": "8–10",
-              "restSeconds": 120
+              "restSeconds": 120,
+              "animation": "/exercise-webp/dumbbell_incline_bench_press.webp"
             },
             {
               "name": {
@@ -1392,7 +1502,8 @@
               "warmupSets": 0,
               "workingSets": 3,
               "reps": "12–15",
-              "restSeconds": 90
+              "restSeconds": 90,
+              "animation": "/exercise-webp/dumbbell_fly.webp"
             },
             {
               "name": {
@@ -1402,7 +1513,8 @@
               "warmupSets": 0,
               "workingSets": 3,
               "reps": "12–15",
-              "restSeconds": 90
+              "restSeconds": 90,
+              "animation": "/exercise-webp/dumbbell_incline_fly.webp"
             },
             {
               "name": {
@@ -1412,7 +1524,8 @@
               "warmupSets": 1,
               "workingSets": 3,
               "reps": "10–12",
-              "restSeconds": 90
+              "restSeconds": 90,
+              "animation": "/exercise-webp/dumbbell_lying_triceps_extension.webp"
             },
             {
               "name": {
@@ -1422,7 +1535,8 @@
               "warmupSets": 0,
               "workingSets": 3,
               "reps": "10–12",
-              "restSeconds": 90
+              "restSeconds": 90,
+              "animation": "/exercise-webp/dumbbell_seated_bench_extension.webp"
             },
             {
               "name": {
@@ -1432,7 +1546,8 @@
               "warmupSets": 0,
               "workingSets": 3,
               "reps": "12–15",
-              "restSeconds": 60
+              "restSeconds": 60,
+              "animation": "/exercise-webp/dumbbell_kickback.webp"
             }
           ]
         },
@@ -1450,7 +1565,8 @@
               "warmupSets": 1,
               "workingSets": 4,
               "reps": "8–10",
-              "restSeconds": 120
+              "restSeconds": 120,
+              "animation": "/exercise-webp/dumbbell_one_arm_bent_over_row.webp"
             },
             {
               "name": {
@@ -1460,7 +1576,8 @@
               "warmupSets": 0,
               "workingSets": 3,
               "reps": "8–10",
-              "restSeconds": 120
+              "restSeconds": 120,
+              "animation": "/exercise-webp/dumbbell_bent_over_row.webp"
             },
             {
               "name": {
@@ -1470,7 +1587,8 @@
               "warmupSets": 0,
               "workingSets": 3,
               "reps": "12–15",
-              "restSeconds": 90
+              "restSeconds": 90,
+              "animation": "/exercise-webp/dumbbell_pullover.webp"
             },
             {
               "name": {
@@ -1480,7 +1598,8 @@
               "warmupSets": 1,
               "workingSets": 4,
               "reps": "10–12",
-              "restSeconds": 90
+              "restSeconds": 90,
+              "animation": "/exercise-webp/dumbbell_biceps_curl.webp"
             },
             {
               "name": {
@@ -1490,7 +1609,8 @@
               "warmupSets": 0,
               "workingSets": 3,
               "reps": "10–12",
-              "restSeconds": 90
+              "restSeconds": 90,
+              "animation": "/exercise-webp/dumbbell_hammer_curl_v__2.webp"
             },
             {
               "name": {
@@ -1500,7 +1620,8 @@
               "warmupSets": 0,
               "workingSets": 3,
               "reps": "12–15",
-              "restSeconds": 90
+              "restSeconds": 90,
+              "animation": "/exercise-webp/dumbbell_concentration_curl.webp"
             },
             {
               "name": {
@@ -1510,7 +1631,8 @@
               "warmupSets": 0,
               "workingSets": 3,
               "reps": "10–12",
-              "restSeconds": 90
+              "restSeconds": 90,
+              "animation": "/exercise-webp/dumbbell_incline_curl.webp"
             }
           ]
         },
@@ -1528,7 +1650,8 @@
               "warmupSets": 1,
               "workingSets": 4,
               "reps": "8–12",
-              "restSeconds": 120
+              "restSeconds": 120,
+              "animation": "/exercise-webp/dumbbell_goblet_squat.webp"
             },
             {
               "name": {
@@ -1538,7 +1661,8 @@
               "warmupSets": 1,
               "workingSets": 4,
               "reps": "8–10",
-              "restSeconds": 150
+              "restSeconds": 150,
+              "animation": "/exercise-webp/dumbbell_romanian_deadlift.webp"
             },
             {
               "name": {
@@ -1548,7 +1672,8 @@
               "warmupSets": 0,
               "workingSets": 3,
               "reps": "10–12",
-              "restSeconds": 90
+              "restSeconds": 90,
+              "animation": "/exercise-webp/dumbbell_lunge.webp"
             },
             {
               "name": {
@@ -1558,7 +1683,8 @@
               "warmupSets": 0,
               "workingSets": 3,
               "reps": "10–12",
-              "restSeconds": 90
+              "restSeconds": 90,
+              "animation": "/exercise-webp/dumbbell_step_up.webp"
             },
             {
               "name": {
@@ -1568,7 +1694,8 @@
               "warmupSets": 0,
               "workingSets": 3,
               "reps": "10–12",
-              "restSeconds": 120
+              "restSeconds": 120,
+              "animation": "/exercise-webp/dumbbell_single_leg_split_squat.webp"
             },
             {
               "name": {
@@ -1578,7 +1705,8 @@
               "warmupSets": 1,
               "workingSets": 3,
               "reps": "15–20",
-              "restSeconds": 60
+              "restSeconds": 60,
+              "animation": "/exercise-webp/dumbbell_standing_calf_raise.webp"
             }
           ]
         },
@@ -1596,7 +1724,8 @@
               "warmupSets": 1,
               "workingSets": 4,
               "reps": "10–12",
-              "restSeconds": 120
+              "restSeconds": 120,
+              "animation": "/exercise-webp/dumbbell_arnold_press.webp"
             },
             {
               "name": {
@@ -1606,7 +1735,8 @@
               "warmupSets": 1,
               "workingSets": 3,
               "reps": "10–12",
-              "restSeconds": 120
+              "restSeconds": 120,
+              "animation": "/exercise-webp/dumbbell_seated_shoulder_press.webp"
             },
             {
               "name": {
@@ -1616,7 +1746,8 @@
               "warmupSets": 0,
               "workingSets": 3,
               "reps": "12–15",
-              "restSeconds": 90
+              "restSeconds": 90,
+              "animation": "/exercise-webp/dumbbell_lateral_raise.webp"
             },
             {
               "name": {
@@ -1626,7 +1757,8 @@
               "warmupSets": 0,
               "workingSets": 3,
               "reps": "12–15",
-              "restSeconds": 90
+              "restSeconds": 90,
+              "animation": "/exercise-webp/dumbbell_front_raise.webp"
             },
             {
               "name": {
@@ -1636,7 +1768,8 @@
               "warmupSets": 0,
               "workingSets": 3,
               "reps": "12–15",
-              "restSeconds": 90
+              "restSeconds": 90,
+              "animation": "/exercise-webp/dumbbell_rear_delt_raise.webp"
             },
             {
               "name": {
@@ -1646,7 +1779,8 @@
               "warmupSets": 1,
               "workingSets": 4,
               "reps": "12–15",
-              "restSeconds": 90
+              "restSeconds": 90,
+              "animation": "/exercise-webp/dumbbell_shrug.webp"
             },
             {
               "name": {
@@ -1656,7 +1790,8 @@
               "warmupSets": 0,
               "workingSets": 3,
               "reps": "10–12",
-              "restSeconds": 90
+              "restSeconds": 90,
+              "animation": "/exercise-webp/dumbbell_biceps_curl.webp"
             },
             {
               "name": {
@@ -1666,7 +1801,8 @@
               "warmupSets": 0,
               "workingSets": 3,
               "reps": "10–12",
-              "restSeconds": 90
+              "restSeconds": 90,
+              "animation": "/exercise-webp/dumbbell_lying_triceps_extension.webp"
             }
           ]
         }
@@ -1699,7 +1835,8 @@
               "warmupSets": 3,
               "workingSets": 4,
               "reps": "6–8",
-              "restSeconds": 180
+              "restSeconds": 180,
+              "animation": "/exercise-webp/barbell_bench_press.webp"
             },
             {
               "name": {
@@ -1709,7 +1846,8 @@
               "warmupSets": 1,
               "workingSets": 3,
               "reps": "8–10",
-              "restSeconds": 150
+              "restSeconds": 150,
+              "animation": "/exercise-webp/barbell_incline_bench_press.webp"
             },
             {
               "name": {
@@ -1719,7 +1857,8 @@
               "warmupSets": 1,
               "workingSets": 3,
               "reps": "12–15",
-              "restSeconds": 90
+              "restSeconds": 90,
+              "animation": "/exercise-webp/lever_seated_fly.webp"
             },
             {
               "name": {
@@ -1729,7 +1868,8 @@
               "warmupSets": 0,
               "workingSets": 3,
               "reps": "12–15",
-              "restSeconds": 90
+              "restSeconds": 90,
+              "animation": "/exercise-webp/cable_middle_fly.webp"
             },
             {
               "name": {
@@ -1739,7 +1879,8 @@
               "warmupSets": 1,
               "workingSets": 3,
               "reps": "8–12",
-              "restSeconds": 120
+              "restSeconds": 120,
+              "animation": "/exercise-webp/assisted_triceps_dip__kneeling_.webp"
             }
           ]
         },
@@ -1757,7 +1898,8 @@
               "warmupSets": 3,
               "workingSets": 4,
               "reps": "4–6",
-              "restSeconds": 210
+              "restSeconds": 210,
+              "animation": "/exercise-webp/barbell_deadlift.webp"
             },
             {
               "name": {
@@ -1767,7 +1909,8 @@
               "warmupSets": 1,
               "workingSets": 4,
               "reps": "6–8",
-              "restSeconds": 150
+              "restSeconds": 150,
+              "animation": "/exercise-webp/barbell_bent_over_row.webp"
             },
             {
               "name": {
@@ -1777,7 +1920,8 @@
               "warmupSets": 1,
               "workingSets": 3,
               "reps": "8–10",
-              "restSeconds": 120
+              "restSeconds": 120,
+              "animation": "/exercise-webp/cable_bar_lateral_pulldown.webp"
             },
             {
               "name": {
@@ -1787,7 +1931,8 @@
               "warmupSets": 0,
               "workingSets": 3,
               "reps": "12–15",
-              "restSeconds": 90
+              "restSeconds": 90,
+              "animation": "/exercise-webp/cable_rear_delt_row__with_rope_.webp"
             },
             {
               "name": {
@@ -1797,7 +1942,8 @@
               "warmupSets": 1,
               "workingSets": 4,
               "reps": "10–12",
-              "restSeconds": 120
+              "restSeconds": 120,
+              "animation": "/exercise-webp/barbell_shrug.webp"
             }
           ]
         },
@@ -1815,7 +1961,8 @@
               "warmupSets": 2,
               "workingSets": 4,
               "reps": "6–8",
-              "restSeconds": 180
+              "restSeconds": 180,
+              "animation": "/exercise-webp/barbell_standing_wide_military_press.webp"
             },
             {
               "name": {
@@ -1825,7 +1972,8 @@
               "warmupSets": 1,
               "workingSets": 4,
               "reps": "12–15",
-              "restSeconds": 90
+              "restSeconds": 90,
+              "animation": "/exercise-webp/dumbbell_lateral_raise.webp"
             },
             {
               "name": {
@@ -1835,7 +1983,8 @@
               "warmupSets": 0,
               "workingSets": 3,
               "reps": "12–15",
-              "restSeconds": 90
+              "restSeconds": 90,
+              "animation": "/exercise-webp/dumbbell_front_raise.webp"
             },
             {
               "name": {
@@ -1845,7 +1994,8 @@
               "warmupSets": 0,
               "workingSets": 3,
               "reps": "12–15",
-              "restSeconds": 90
+              "restSeconds": 90,
+              "animation": "/exercise-webp/dumbbell_rear_delt_raise.webp"
             },
             {
               "name": {
@@ -1855,7 +2005,8 @@
               "warmupSets": 1,
               "workingSets": 4,
               "reps": "10–12",
-              "restSeconds": 120
+              "restSeconds": 120,
+              "animation": "/exercise-webp/dumbbell_shrug.webp"
             }
           ]
         },
@@ -1873,7 +2024,8 @@
               "warmupSets": 1,
               "workingSets": 4,
               "reps": "8–10",
-              "restSeconds": 120
+              "restSeconds": 120,
+              "animation": "/exercise-webp/barbell_curl.webp"
             },
             {
               "name": {
@@ -1883,7 +2035,8 @@
               "warmupSets": 0,
               "workingSets": 3,
               "reps": "10–12",
-              "restSeconds": 90
+              "restSeconds": 90,
+              "animation": "/exercise-webp/dumbbell_incline_curl.webp"
             },
             {
               "name": {
@@ -1893,7 +2046,8 @@
               "warmupSets": 0,
               "workingSets": 3,
               "reps": "12–15",
-              "restSeconds": 90
+              "restSeconds": 90,
+              "animation": "/exercise-webp/dumbbell_concentration_curl.webp"
             },
             {
               "name": {
@@ -1903,7 +2057,8 @@
               "warmupSets": 0,
               "workingSets": 3,
               "reps": "10–12",
-              "restSeconds": 90
+              "restSeconds": 90,
+              "animation": "/exercise-webp/barbell_preacher_curl.webp"
             },
             {
               "name": {
@@ -1913,7 +2068,8 @@
               "warmupSets": 1,
               "workingSets": 4,
               "reps": "10–12",
-              "restSeconds": 90
+              "restSeconds": 90,
+              "animation": "/exercise-webp/cable_pushdown.webp"
             },
             {
               "name": {
@@ -1923,7 +2079,8 @@
               "warmupSets": 0,
               "workingSets": 3,
               "reps": "10–12",
-              "restSeconds": 90
+              "restSeconds": 90,
+              "animation": "/exercise-webp/cable_overhead_triceps_extension__rope_attachment_.webp"
             },
             {
               "name": {
@@ -1933,7 +2090,8 @@
               "warmupSets": 0,
               "workingSets": 3,
               "reps": "10–12",
-              "restSeconds": 90
+              "restSeconds": 90,
+              "animation": "/exercise-webp/dumbbell_lying_triceps_extension.webp"
             }
           ]
         },
@@ -1951,7 +2109,8 @@
               "warmupSets": 3,
               "workingSets": 4,
               "reps": "6–8",
-              "restSeconds": 180
+              "restSeconds": 180,
+              "animation": "/exercise-webp/barbell_full_squat.webp"
             },
             {
               "name": {
@@ -1961,7 +2120,8 @@
               "warmupSets": 1,
               "workingSets": 4,
               "reps": "8–10",
-              "restSeconds": 150
+              "restSeconds": 150,
+              "animation": "/exercise-webp/sled_45___leg_press.webp"
             },
             {
               "name": {
@@ -1971,7 +2131,8 @@
               "warmupSets": 1,
               "workingSets": 3,
               "reps": "12–15",
-              "restSeconds": 90
+              "restSeconds": 90,
+              "animation": "/exercise-webp/lever_leg_extension.webp"
             },
             {
               "name": {
@@ -1981,7 +2142,8 @@
               "warmupSets": 1,
               "workingSets": 3,
               "reps": "8–10",
-              "restSeconds": 150
+              "restSeconds": 150,
+              "animation": "/exercise-webp/barbell_romanian_deadlift.webp"
             },
             {
               "name": {
@@ -1991,7 +2153,8 @@
               "warmupSets": 1,
               "workingSets": 3,
               "reps": "10–12",
-              "restSeconds": 90
+              "restSeconds": 90,
+              "animation": "/exercise-webp/lever_lying_leg_curl.webp"
             },
             {
               "name": {
@@ -2001,7 +2164,8 @@
               "warmupSets": 1,
               "workingSets": 4,
               "reps": "12–15",
-              "restSeconds": 90
+              "restSeconds": 90,
+              "animation": "/exercise-webp/lever_standing_calf_raise.webp"
             },
             {
               "name": {
@@ -2011,7 +2175,8 @@
               "warmupSets": 0,
               "workingSets": 3,
               "reps": "15–20",
-              "restSeconds": 90
+              "restSeconds": 90,
+              "animation": "/exercise-webp/lever_seated_calf_press.webp"
             }
           ]
         }
@@ -2044,7 +2209,8 @@
               "warmupSets": 2,
               "workingSets": 4,
               "reps": "6–8",
-              "restSeconds": 180
+              "restSeconds": 180,
+              "animation": "/exercise-webp/barbell_incline_bench_press.webp"
             },
             {
               "name": {
@@ -2054,7 +2220,8 @@
               "warmupSets": 1,
               "workingSets": 3,
               "reps": "8–10",
-              "restSeconds": 120
+              "restSeconds": 120,
+              "animation": "/exercise-webp/dumbbell_bench_press.webp"
             },
             {
               "name": {
@@ -2064,7 +2231,8 @@
               "warmupSets": 0,
               "workingSets": 3,
               "reps": "12–15",
-              "restSeconds": 90
+              "restSeconds": 90,
+              "animation": "/exercise-webp/cable_standing_fly.webp"
             },
             {
               "name": {
@@ -2074,7 +2242,8 @@
               "warmupSets": 1,
               "workingSets": 3,
               "reps": "8–10",
-              "restSeconds": 120
+              "restSeconds": 120,
+              "animation": "/exercise-webp/barbell_standing_wide_military_press.webp"
             },
             {
               "name": {
@@ -2084,7 +2253,8 @@
               "warmupSets": 0,
               "workingSets": 3,
               "reps": "12–15",
-              "restSeconds": 90
+              "restSeconds": 90,
+              "animation": "/exercise-webp/cable_lateral_raise.webp"
             },
             {
               "name": {
@@ -2094,7 +2264,8 @@
               "warmupSets": 1,
               "workingSets": 3,
               "reps": "10–12",
-              "restSeconds": 90
+              "restSeconds": 90,
+              "animation": "/exercise-webp/cable_pushdown.webp"
             },
             {
               "name": {
@@ -2104,7 +2275,8 @@
               "warmupSets": 0,
               "workingSets": 3,
               "reps": "10–12",
-              "restSeconds": 90
+              "restSeconds": 90,
+              "animation": "/exercise-webp/cable_overhead_triceps_extension__rope_attachment_.webp"
             }
           ]
         },
@@ -2122,7 +2294,8 @@
               "warmupSets": 3,
               "workingSets": 4,
               "reps": "4–6",
-              "restSeconds": 210
+              "restSeconds": 210,
+              "animation": "/exercise-webp/barbell_deadlift.webp"
             },
             {
               "name": {
@@ -2132,7 +2305,8 @@
               "warmupSets": 1,
               "workingSets": 4,
               "reps": "6–10",
-              "restSeconds": 150
+              "restSeconds": 150,
+              "animation": "/exercise-webp/assisted_pull_up.webp"
             },
             {
               "name": {
@@ -2142,7 +2316,8 @@
               "warmupSets": 1,
               "workingSets": 3,
               "reps": "8–10",
-              "restSeconds": 120
+              "restSeconds": 120,
+              "animation": "/exercise-webp/cable_seated_row.webp"
             },
             {
               "name": {
@@ -2152,7 +2327,8 @@
               "warmupSets": 0,
               "workingSets": 3,
               "reps": "12–15",
-              "restSeconds": 90
+              "restSeconds": 90,
+              "animation": "/exercise-webp/cable_rear_delt_row__with_rope_.webp"
             },
             {
               "name": {
@@ -2162,7 +2338,8 @@
               "warmupSets": 1,
               "workingSets": 3,
               "reps": "8–10",
-              "restSeconds": 90
+              "restSeconds": 90,
+              "animation": "/exercise-webp/barbell_curl.webp"
             },
             {
               "name": {
@@ -2172,7 +2349,8 @@
               "warmupSets": 0,
               "workingSets": 3,
               "reps": "10–12",
-              "restSeconds": 90
+              "restSeconds": 90,
+              "animation": "/exercise-webp/dumbbell_hammer_curl_v__2.webp"
             }
           ]
         },
@@ -2190,7 +2368,8 @@
               "warmupSets": 3,
               "workingSets": 4,
               "reps": "6–8",
-              "restSeconds": 180
+              "restSeconds": 180,
+              "animation": "/exercise-webp/barbell_full_squat.webp"
             },
             {
               "name": {
@@ -2200,7 +2379,8 @@
               "warmupSets": 1,
               "workingSets": 3,
               "reps": "8–10",
-              "restSeconds": 150
+              "restSeconds": 150,
+              "animation": "/exercise-webp/barbell_romanian_deadlift.webp"
             },
             {
               "name": {
@@ -2210,7 +2390,8 @@
               "warmupSets": 1,
               "workingSets": 3,
               "reps": "8–10",
-              "restSeconds": 150
+              "restSeconds": 150,
+              "animation": "/exercise-webp/sled_45___leg_press.webp"
             },
             {
               "name": {
@@ -2220,7 +2401,8 @@
               "warmupSets": 1,
               "workingSets": 3,
               "reps": "12–15",
-              "restSeconds": 90
+              "restSeconds": 90,
+              "animation": "/exercise-webp/lever_leg_extension.webp"
             },
             {
               "name": {
@@ -2230,7 +2412,8 @@
               "warmupSets": 1,
               "workingSets": 3,
               "reps": "10–12",
-              "restSeconds": 90
+              "restSeconds": 90,
+              "animation": "/exercise-webp/lever_lying_leg_curl.webp"
             },
             {
               "name": {
@@ -2240,7 +2423,8 @@
               "warmupSets": 1,
               "workingSets": 4,
               "reps": "12–15",
-              "restSeconds": 90
+              "restSeconds": 90,
+              "animation": "/exercise-webp/lever_standing_calf_raise.webp"
             }
           ]
         },
@@ -2258,7 +2442,8 @@
               "warmupSets": 1,
               "workingSets": 3,
               "reps": "8–10",
-              "restSeconds": 120
+              "restSeconds": 120,
+              "animation": "/exercise-webp/dumbbell_bench_press.webp"
             },
             {
               "name": {
@@ -2268,7 +2453,8 @@
               "warmupSets": 1,
               "workingSets": 3,
               "reps": "8–10",
-              "restSeconds": 120
+              "restSeconds": 120,
+              "animation": "/exercise-webp/dumbbell_incline_bench_press.webp"
             },
             {
               "name": {
@@ -2278,7 +2464,8 @@
               "warmupSets": 0,
               "workingSets": 3,
               "reps": "12–15",
-              "restSeconds": 90
+              "restSeconds": 90,
+              "animation": "/exercise-webp/lever_seated_fly.webp"
             },
             {
               "name": {
@@ -2288,7 +2475,8 @@
               "warmupSets": 1,
               "workingSets": 3,
               "reps": "10–12",
-              "restSeconds": 120
+              "restSeconds": 120,
+              "animation": "/exercise-webp/dumbbell_arnold_press.webp"
             },
             {
               "name": {
@@ -2298,7 +2486,8 @@
               "warmupSets": 0,
               "workingSets": 3,
               "reps": "12–15",
-              "restSeconds": 90
+              "restSeconds": 90,
+              "animation": "/exercise-webp/cable_lateral_raise.webp"
             },
             {
               "name": {
@@ -2308,7 +2497,8 @@
               "warmupSets": 1,
               "workingSets": 3,
               "reps": "10–12",
-              "restSeconds": 90
+              "restSeconds": 90,
+              "animation": "/exercise-webp/ez_barbell_curl.webp"
             },
             {
               "name": {
@@ -2318,7 +2508,8 @@
               "warmupSets": 0,
               "workingSets": 3,
               "reps": "10–12",
-              "restSeconds": 90
+              "restSeconds": 90,
+              "animation": "/exercise-webp/dumbbell_lying_triceps_extension.webp"
             }
           ]
         },
@@ -2336,7 +2527,8 @@
               "warmupSets": 1,
               "workingSets": 4,
               "reps": "8–10",
-              "restSeconds": 150
+              "restSeconds": 150,
+              "animation": "/exercise-webp/barbell_glute_bridge.webp"
             },
             {
               "name": {
@@ -2346,7 +2538,8 @@
               "warmupSets": 1,
               "workingSets": 3,
               "reps": "8–10",
-              "restSeconds": 150
+              "restSeconds": 150,
+              "animation": "/exercise-webp/barbell_single_leg_split_squat.webp"
             },
             {
               "name": {
@@ -2356,7 +2549,8 @@
               "warmupSets": 1,
               "workingSets": 4,
               "reps": "10–12",
-              "restSeconds": 120
+              "restSeconds": 120,
+              "animation": "/exercise-webp/sled_45___leg_press.webp"
             },
             {
               "name": {
@@ -2366,7 +2560,8 @@
               "warmupSets": 1,
               "workingSets": 3,
               "reps": "10–12",
-              "restSeconds": 90
+              "restSeconds": 90,
+              "animation": "/exercise-webp/lever_seated_leg_curl.webp"
             },
             {
               "name": {
@@ -2376,7 +2571,8 @@
               "warmupSets": 0,
               "workingSets": 3,
               "reps": "12–15",
-              "restSeconds": 90
+              "restSeconds": 90,
+              "animation": "/exercise-webp/lever_seated_hip_adduction.webp"
             },
             {
               "name": {
@@ -2386,7 +2582,8 @@
               "warmupSets": 1,
               "workingSets": 4,
               "reps": "12–15",
-              "restSeconds": 90
+              "restSeconds": 90,
+              "animation": "/exercise-webp/lever_seated_calf_press.webp"
             }
           ]
         }
@@ -2419,7 +2616,8 @@
               "warmupSets": 3,
               "workingSets": 4,
               "reps": "6–8",
-              "restSeconds": 180
+              "restSeconds": 180,
+              "animation": "/exercise-webp/barbell_bench_press.webp"
             },
             {
               "name": {
@@ -2429,7 +2627,8 @@
               "warmupSets": 1,
               "workingSets": 3,
               "reps": "8–10",
-              "restSeconds": 150
+              "restSeconds": 150,
+              "animation": "/exercise-webp/dumbbell_incline_bench_press.webp"
             },
             {
               "name": {
@@ -2439,7 +2638,8 @@
               "warmupSets": 0,
               "workingSets": 3,
               "reps": "12–15",
-              "restSeconds": 90
+              "restSeconds": 90,
+              "animation": "/exercise-webp/lever_seated_fly.webp"
             },
             {
               "name": {
@@ -2449,7 +2649,8 @@
               "warmupSets": 1,
               "workingSets": 3,
               "reps": "8–10",
-              "restSeconds": 150
+              "restSeconds": 150,
+              "animation": "/exercise-webp/barbell_standing_wide_military_press.webp"
             },
             {
               "name": {
@@ -2459,7 +2660,8 @@
               "warmupSets": 0,
               "workingSets": 3,
               "reps": "12–15",
-              "restSeconds": 90
+              "restSeconds": 90,
+              "animation": "/exercise-webp/dumbbell_lateral_raise.webp"
             },
             {
               "name": {
@@ -2469,7 +2671,8 @@
               "warmupSets": 1,
               "workingSets": 3,
               "reps": "10–12",
-              "restSeconds": 90
+              "restSeconds": 90,
+              "animation": "/exercise-webp/cable_pushdown.webp"
             }
           ]
         },
@@ -2487,7 +2690,8 @@
               "warmupSets": 3,
               "workingSets": 4,
               "reps": "4–6",
-              "restSeconds": 210
+              "restSeconds": 210,
+              "animation": "/exercise-webp/barbell_deadlift.webp"
             },
             {
               "name": {
@@ -2497,7 +2701,8 @@
               "warmupSets": 1,
               "workingSets": 4,
               "reps": "6–8",
-              "restSeconds": 150
+              "restSeconds": 150,
+              "animation": "/exercise-webp/barbell_bent_over_row.webp"
             },
             {
               "name": {
@@ -2507,7 +2712,8 @@
               "warmupSets": 1,
               "workingSets": 3,
               "reps": "8–10",
-              "restSeconds": 120
+              "restSeconds": 120,
+              "animation": "/exercise-webp/cable_bar_lateral_pulldown.webp"
             },
             {
               "name": {
@@ -2517,7 +2723,8 @@
               "warmupSets": 0,
               "workingSets": 3,
               "reps": "12–15",
-              "restSeconds": 90
+              "restSeconds": 90,
+              "animation": "/exercise-webp/cable_rear_delt_row__with_rope_.webp"
             },
             {
               "name": {
@@ -2527,7 +2734,8 @@
               "warmupSets": 1,
               "workingSets": 3,
               "reps": "8–10",
-              "restSeconds": 90
+              "restSeconds": 90,
+              "animation": "/exercise-webp/barbell_curl.webp"
             },
             {
               "name": {
@@ -2537,7 +2745,8 @@
               "warmupSets": 0,
               "workingSets": 3,
               "reps": "10–12",
-              "restSeconds": 90
+              "restSeconds": 90,
+              "animation": "/exercise-webp/dumbbell_hammer_curl_v__2.webp"
             }
           ]
         },
@@ -2555,7 +2764,8 @@
               "warmupSets": 3,
               "workingSets": 4,
               "reps": "6–8",
-              "restSeconds": 180
+              "restSeconds": 180,
+              "animation": "/exercise-webp/barbell_full_squat.webp"
             },
             {
               "name": {
@@ -2565,7 +2775,8 @@
               "warmupSets": 1,
               "workingSets": 4,
               "reps": "8–10",
-              "restSeconds": 150
+              "restSeconds": 150,
+              "animation": "/exercise-webp/sled_45___leg_press.webp"
             },
             {
               "name": {
@@ -2575,7 +2786,8 @@
               "warmupSets": 1,
               "workingSets": 3,
               "reps": "12–15",
-              "restSeconds": 90
+              "restSeconds": 90,
+              "animation": "/exercise-webp/lever_leg_extension.webp"
             },
             {
               "name": {
@@ -2585,7 +2797,8 @@
               "warmupSets": 1,
               "workingSets": 3,
               "reps": "8–10",
-              "restSeconds": 150
+              "restSeconds": 150,
+              "animation": "/exercise-webp/barbell_romanian_deadlift.webp"
             },
             {
               "name": {
@@ -2595,7 +2808,8 @@
               "warmupSets": 1,
               "workingSets": 4,
               "reps": "12–15",
-              "restSeconds": 90
+              "restSeconds": 90,
+              "animation": "/exercise-webp/lever_standing_calf_raise.webp"
             }
           ]
         },
@@ -2613,7 +2827,8 @@
               "warmupSets": 2,
               "workingSets": 3,
               "reps": "6–8",
-              "restSeconds": 150
+              "restSeconds": 150,
+              "animation": "/exercise-webp/barbell_incline_bench_press.webp"
             },
             {
               "name": {
@@ -2623,7 +2838,8 @@
               "warmupSets": 0,
               "workingSets": 3,
               "reps": "12–15",
-              "restSeconds": 90
+              "restSeconds": 90,
+              "animation": "/exercise-webp/dumbbell_fly.webp"
             },
             {
               "name": {
@@ -2633,7 +2849,8 @@
               "warmupSets": 1,
               "workingSets": 3,
               "reps": "10–12",
-              "restSeconds": 120
+              "restSeconds": 120,
+              "animation": "/exercise-webp/dumbbell_seated_shoulder_press.webp"
             },
             {
               "name": {
@@ -2643,7 +2860,8 @@
               "warmupSets": 0,
               "workingSets": 3,
               "reps": "12–15",
-              "restSeconds": 90
+              "restSeconds": 90,
+              "animation": "/exercise-webp/cable_lateral_raise.webp"
             },
             {
               "name": {
@@ -2653,7 +2871,8 @@
               "warmupSets": 0,
               "workingSets": 3,
               "reps": "10–12",
-              "restSeconds": 90
+              "restSeconds": 90,
+              "animation": "/exercise-webp/cable_overhead_triceps_extension__rope_attachment_.webp"
             },
             {
               "name": {
@@ -2663,7 +2882,8 @@
               "warmupSets": 0,
               "workingSets": 3,
               "reps": "10–12",
-              "restSeconds": 90
+              "restSeconds": 90,
+              "animation": "/exercise-webp/dumbbell_lying_triceps_extension.webp"
             }
           ]
         },
@@ -2681,7 +2901,8 @@
               "warmupSets": 1,
               "workingSets": 4,
               "reps": "6–10",
-              "restSeconds": 150
+              "restSeconds": 150,
+              "animation": "/exercise-webp/assisted_pull_up.webp"
             },
             {
               "name": {
@@ -2691,7 +2912,8 @@
               "warmupSets": 1,
               "workingSets": 3,
               "reps": "8–10",
-              "restSeconds": 120
+              "restSeconds": 120,
+              "animation": "/exercise-webp/cable_seated_row.webp"
             },
             {
               "name": {
@@ -2701,7 +2923,8 @@
               "warmupSets": 0,
               "workingSets": 3,
               "reps": "12–15",
-              "restSeconds": 90
+              "restSeconds": 90,
+              "animation": "/exercise-webp/cable_straight_arm_pulldown.webp"
             },
             {
               "name": {
@@ -2711,7 +2934,8 @@
               "warmupSets": 1,
               "workingSets": 3,
               "reps": "10–12",
-              "restSeconds": 90
+              "restSeconds": 90,
+              "animation": "/exercise-webp/ez_barbell_curl.webp"
             },
             {
               "name": {
@@ -2721,7 +2945,8 @@
               "warmupSets": 0,
               "workingSets": 3,
               "reps": "10–12",
-              "restSeconds": 90
+              "restSeconds": 90,
+              "animation": "/exercise-webp/cable_reverse_curl.webp"
             }
           ]
         },
@@ -2739,7 +2964,8 @@
               "warmupSets": 1,
               "workingSets": 4,
               "reps": "8–10",
-              "restSeconds": 150
+              "restSeconds": 150,
+              "animation": "/exercise-webp/barbell_glute_bridge.webp"
             },
             {
               "name": {
@@ -2749,7 +2975,8 @@
               "warmupSets": 1,
               "workingSets": 3,
               "reps": "8–10",
-              "restSeconds": 150
+              "restSeconds": 150,
+              "animation": "/exercise-webp/barbell_single_leg_split_squat.webp"
             },
             {
               "name": {
@@ -2759,7 +2986,8 @@
               "warmupSets": 1,
               "workingSets": 4,
               "reps": "10–12",
-              "restSeconds": 90
+              "restSeconds": 90,
+              "animation": "/exercise-webp/lever_lying_leg_curl.webp"
             },
             {
               "name": {
@@ -2769,7 +2997,8 @@
               "warmupSets": 0,
               "workingSets": 3,
               "reps": "12–15",
-              "restSeconds": 90
+              "restSeconds": 90,
+              "animation": "/exercise-webp/lever_seated_hip_adduction.webp"
             },
             {
               "name": {
@@ -2779,7 +3008,8 @@
               "warmupSets": 1,
               "workingSets": 4,
               "reps": "12–15",
-              "restSeconds": 90
+              "restSeconds": 90,
+              "animation": "/exercise-webp/lever_seated_calf_press.webp"
             }
           ]
         }

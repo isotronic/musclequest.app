@@ -1,10 +1,14 @@
 ---
 import BaseLayout from "../layouts/BaseLayout.astro";
 import PlayBadge from "../components/PlayBadge.astro";
-import { allPlans, equipmentLabel, formatRest, introFor, planMetaDescription, planMetaTitle, setsTimesReps, type PlanData } from "../lib/plans";
+import Lightbox from "../components/Lightbox.astro";
+import { allPlans, equipmentLabel, formatRest, guideFor, introFor, planBySlug, planMetaDescription, planMetaTitle, setsTimesReps, type PlanData } from "../lib/plans";
+import { weekWithWorkouts } from "../lib/planWeek";
+import { demoLinkFor } from "../lib/media";
 import { htmlLang, localePath, planPath, plansPath, t, type SiteLocale } from "../i18n/ui";
 import { breadcrumbJsonLd, playUrl, webPageJsonLd } from "../lib/seo";
-// One premade plan: who it is for, the facts, every workout as a table, and how to get it in the app (plan 157, Task 6).
+// One premade plan: who it is for, the facts, an example week, how to progress, every workout as a table with a demo
+// per exercise, how long to run it and barbell swaps, and how to get it in the app (plan 157 Task 6, plan 162).
 interface Props { locale: SiteLocale; plan: PlanData }
 const { locale, plan } = Astro.props;
 const name = plan.name[locale];
@@ -19,8 +23,14 @@ const facts = [
   { label: t(locale, "plans.fact.minutes"), value: t(locale, "plans.minutes").replace("{n}", String(plan.sessionMinutes)) },
   { label: t(locale, "plans.fact.equipment"), value: equipmentLabel(plan, locale) },
 ];
+const guide = guideFor(locale, plan.slug);
+const next = guide.next ? planBySlug(guide.next) : undefined;
+// Monday first; 2024-01-01 was a Monday.
+const weekdays = Array.from({ length: 7 }, (_, i) => new Intl.DateTimeFormat(htmlLang(locale), { weekday: "long", timeZone: "UTC" }).format(new Date(Date.UTC(2024, 0, 1 + i))));
+const week = weekWithWorkouts(plan.daysPerWeek, plan.workouts.map((w) => w.name[locale]));
 const others = allPlans().filter((p) => p.slug !== plan.slug).slice(0, 3);
 const cols = [t(locale, "plans.col.exercise"), t(locale, "plans.col.sets"), t(locale, "plans.col.warmup"), t(locale, "plans.col.rest")];
+const demoCol = t(locale, "plans.col.demo");
 ---
 <BaseLayout locale={locale} title={title} description={description} path={planPath("en", plan.slug)} og={{ plan: plan.slug }}
   pagePaths={{ en: planPath("en", plan.slug), de: planPath("de", plan.slug) }}
@@ -45,13 +55,31 @@ const cols = [t(locale, "plans.col.exercise"), t(locale, "plans.col.sets"), t(lo
     <dl class="mt-8 grid grid-cols-2 gap-3 sm:grid-cols-3 md:grid-cols-5">
       {facts.map((f) => (
         <div class="min-w-0 rounded-2xl border border-surface-2/70 bg-surface px-4 py-3 hyphens-auto">
-          <dt class="text-xs font-medium uppercase tracking-wide text-muted">{f.label}</dt>
+          <dt class="text-sm text-muted">{f.label}</dt>
           <dd class="mt-1 font-semibold text-pretty">{f.value}</dd>
         </div>
       ))}
     </dl>
     <p class="mt-4 text-sm text-muted">{t(locale, "plans.get.path").replace("{name}", name)}</p>
     <p class="mt-6"><a href={playUrl(`plan-${plan.slug}`)} rel="noopener" class="inline-block rounded-full bg-accent px-6 py-3 font-semibold text-on-accent hover:bg-accent-hover">{t(locale, "plans.get.cta")}</a></p>
+
+    <section aria-labelledby="week" class="mt-14 md:mt-20">
+      <h2 id="week" class="text-2xl font-bold tracking-tight md:text-3xl">{t(locale, "plans.week.title")}</h2>
+      <p class="mt-2 max-w-2xl text-muted text-pretty">{t(locale, "plans.week.note")}</p>
+      <ol class="mt-6 grid gap-2 md:grid-cols-7">
+        {week.map((workout, i) => (
+          <li class:list={["flex items-baseline gap-3 rounded-2xl border px-4 py-3 md:flex-col md:gap-1 md:px-3", workout ? "border-accent/60 bg-surface" : "border-surface-2/70"]}>
+            <span class="w-24 shrink-0 text-sm text-muted md:w-auto">{weekdays[i]}</span>
+            <span class:list={["min-w-0 text-pretty break-words hyphens-auto", workout ? "font-semibold" : "text-muted"]} lang={htmlLang(locale)}>{workout ?? t(locale, "plans.week.rest")}</span>
+          </li>
+        ))}
+      </ol>
+    </section>
+
+    <section aria-labelledby="progress" class="mt-14 md:mt-20">
+      <h2 id="progress" class="text-2xl font-bold tracking-tight md:text-3xl">{t(locale, "plans.progress.title")}</h2>
+      <p class="mt-3 max-w-2xl text-lg text-pretty">{guide.progress}</p>
+    </section>
 
     <section aria-labelledby="workouts" class="mt-14 md:mt-20">
       <h2 id="workouts" class="text-2xl font-bold tracking-tight md:text-3xl">{t(locale, "plans.workouts")}</h2>
@@ -61,11 +89,12 @@ const cols = [t(locale, "plans.col.exercise"), t(locale, "plans.col.sets"), t(lo
           <div>
             <h3 class="text-xl font-semibold text-pretty">{w.name[locale]}</h3>
             <table class="mt-3 w-full border-collapse text-left sm:table-fixed">
-              <colgroup class="max-sm:hidden"><col /><col class="w-28" /><col class="w-32" /><col class="w-36" /></colgroup>
+              <colgroup class="max-sm:hidden"><col /><col class="w-28" /><col class="w-32" /><col class="w-36" /><col class="w-24" /></colgroup>
               <caption class="sr-only">{w.name[locale]}</caption>
               <thead class="max-sm:sr-only">
                 <tr class="border-b border-surface-2 text-sm text-muted">
                   {cols.map((c) => <th scope="col" class="py-2 pr-4 font-medium">{c}</th>)}
+                  <th scope="col" class="py-2"><span class="sr-only">{demoCol}</span></th>
                 </tr>
               </thead>
               <tbody>
@@ -81,6 +110,13 @@ const cols = [t(locale, "plans.col.exercise"), t(locale, "plans.col.sets"), t(lo
                     <td class="py-3 tabular-nums max-sm:py-0" data-label={cols[3]}>
                       <span class="sm:hidden mb-0.5 block text-xs text-muted">{cols[3]}</span>{formatRest(e.restSeconds, locale)}
                     </td>
+                    <td class="py-3 text-right max-sm:col-span-3 max-sm:py-0 max-sm:pt-1 max-sm:text-left">
+                      {demoLinkFor(e) && (
+                        <a href={demoLinkFor(e)} data-lightbox-src={demoLinkFor(e)} data-lightbox-alt={t(locale, "plans.demo.alt").replace("{name}", e.name[locale])}
+                          aria-label={t(locale, "plans.demo.label").replace("{name}", e.name[locale])}
+                          class="inline-block py-1 text-sm whitespace-nowrap text-accent-text underline underline-offset-4 hover:no-underline">{t(locale, "plans.demo")}</a>
+                      )}
+                    </td>
                   </tr>
                 ))}
               </tbody>
@@ -89,6 +125,22 @@ const cols = [t(locale, "plans.col.exercise"), t(locale, "plans.col.sets"), t(lo
         ))}
       </div>
     </section>
+
+    <section aria-labelledby="duration" class="mt-14 md:mt-20">
+      <h2 id="duration" class="text-2xl font-bold tracking-tight md:text-3xl">{t(locale, "plans.duration.title")}</h2>
+      <p class="mt-3 max-w-2xl text-lg text-pretty">{guide.duration}</p>
+      {next && <p class="mt-4"><a href={planPath(locale, next.slug)} class="font-medium text-accent-text underline underline-offset-4 hover:no-underline">{t(locale, "plans.duration.next").replace("{name}", next.name[locale])}</a></p>}
+    </section>
+
+    {guide.swaps && (
+      <section aria-labelledby="swaps" class="mt-14 md:mt-20">
+        <h2 id="swaps" class="text-2xl font-bold tracking-tight md:text-3xl">{t(locale, "plans.swaps.title")}</h2>
+        <p class="mt-3 max-w-2xl text-muted text-pretty">{t(locale, "plans.swaps.intro")}</p>
+        <ul class="mt-3 max-w-2xl list-disc space-y-2 pl-5 text-lg text-pretty marker:text-accent-text">
+          {guide.swaps.map((s) => <li>{s}</li>)}
+        </ul>
+      </section>
+    )}
 
     <section aria-labelledby="get" class="mt-14 rounded-3xl border border-surface-2 bg-surface p-6 sm:p-8 md:mt-20">
       <h2 id="get" class="text-2xl font-bold tracking-tight">{t(locale, "plans.get.title")}</h2>
@@ -110,4 +162,5 @@ const cols = [t(locale, "plans.col.exercise"), t(locale, "plans.col.sets"), t(lo
       <p class="mt-6"><a href={plansPath(locale)} class="font-medium text-accent-text underline underline-offset-4 hover:no-underline">{t(locale, "plans.all")}</a></p>
     </section>
   </div>
+  <Lightbox locale={locale} closeKey="lightbox.closeDemo" />
 </BaseLayout>

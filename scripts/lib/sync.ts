@@ -104,7 +104,7 @@ type RawPlan = {
 
 // The exercise library the app copies from (APP_DATA_DB in utils/db/appDataFile.ts). The app shows the library's name for
 // an exercise id, not the plan file's `exercise_name`, which can be older, so the pages use the library's.
-function readLibraryNames(appDir: string): { names: Map<number, string>; german: Map<number, string> } {
+function readLibraryNames(appDir: string): { names: Map<number, string>; german: Map<number, string>; animations: Map<number, string> } {
   const fileName = /APP_DATA_DB\s*=\s*"([\w.-]+\.db)"/.exec(read(join(appDir, "utils", "db", "appDataFile.ts")))?.[1];
   if (!fileName) throw new SyncError("utils/db/appDataFile.ts: APP_DATA_DB not found");
   const path = join(appDir, "assets", "db", fileName);
@@ -112,9 +112,14 @@ function readLibraryNames(appDir: string): { names: Map<number, string>; german:
   const { DatabaseSync } = require("node:sqlite") as typeof import("node:sqlite");
   const db = new DatabaseSync(path, { readOnly: true });
   try {
-    const rows = db.prepare("SELECT exercise_id, name FROM exercises").all() as { exercise_id: number; name: string }[];
+    const rows = db.prepare("SELECT exercise_id, name, animated_url FROM exercises").all() as { exercise_id: number; name: string; animated_url: string | null }[];
     const de = db.prepare("SELECT exercise_id, name FROM exercise_translations WHERE locale = 'de'").all() as { exercise_id: number; name: string }[];
-    return { names: new Map(rows.map((r) => [r.exercise_id, r.name])), german: new Map(de.map((r) => [r.exercise_id, r.name])) };
+    return {
+      names: new Map(rows.map((r) => [r.exercise_id, r.name])),
+      german: new Map(de.map((r) => [r.exercise_id, r.name])),
+      // The app's demo animation path, served from the media bucket (constants/media.ts animationUrl).
+      animations: new Map(rows.filter((r) => r.animated_url?.startsWith("/")).map((r) => [r.exercise_id, r.animated_url!])),
+    };
   } finally {
     db.close();
   }
@@ -125,6 +130,7 @@ function planExercise(
   e: RawPlan["workouts"][number]["exercises"][number],
   libraryName: string | undefined,
   germanName: string | undefined,
+  animation: string | undefined,
   misses: number[],
 ): PlanExercise {
   if (!Array.isArray(e.sets)) throw new SyncError(`${plan}: exercise ${e.exercise_id} has no sets array`);
@@ -151,6 +157,7 @@ function planExercise(
     workingSets: working.length,
     reps: lo === hi ? String(lo) : `${lo}\u2013${hi}`,
     restSeconds,
+    ...(animation ? { animation } : {}),
   };
 }
 
@@ -200,7 +207,7 @@ function buildPlans(appDir: string, localize: (source: string) => Localized, exi
         .map((w) => {
           const wn = workoutNames.get(w.name);
           if (!wn) throw new SyncError(`${file}: workout name "${w.name}" is not in premadeWorkoutNames`);
-          return { name: both(wn), exercises: w.exercises.filter((e) => !e.is_deleted).map((e) => planExercise(p.name, e, library.names.get(e.exercise_id), library.german.get(e.exercise_id), misses)) };
+          return { name: both(wn), exercises: w.exercises.filter((e) => !e.is_deleted).map((e) => planExercise(p.name, e, library.names.get(e.exercise_id), library.german.get(e.exercise_id), library.animations.get(e.exercise_id), misses)) };
         });
       plans.push({
         appPlanId: p.app_plan_id,

@@ -2,7 +2,9 @@ import { z } from "zod";
 import plansJson from "../content/plans.json";
 import { intros as introsEn } from "../content/plans/intro.en";
 import { intros as introsDe } from "../content/plans/intro.de";
-import type { PlanIntro } from "../content/plans/types";
+import { guides as guidesEn } from "../content/plans/guide.en";
+import { guides as guidesDe } from "../content/plans/guide.de";
+import type { PlanGuide, PlanIntro } from "../content/plans/types";
 import { t, type SiteLocale } from "../i18n/ui";
 
 const localized = z.object({ en: z.string().min(1), de: z.string().min(1) });
@@ -27,6 +29,7 @@ const planSchema = z.object({
               workingSets: z.number().int().positive(),
               reps: z.string().regex(/^\d+(–\d+)?$/),
               restSeconds: z.number().int().min(0),
+              animation: z.string().startsWith("/").optional(),
             }),
           )
           .min(1),
@@ -65,6 +68,19 @@ export function introFor(locale: SiteLocale, slug: string): PlanIntro {
   const intro = INTROS[locale][slug];
   if (!intro) throw new Error(`No ${locale} intro for plan "${slug}" (src/content/plans/intro.${locale}.ts)`);
   return intro;
+}
+
+const GUIDES: Record<SiteLocale, Record<string, PlanGuide>> = { en: guidesEn, de: guidesDe };
+
+export function guideFor(locale: SiteLocale, slug: string): PlanGuide {
+  const guide = GUIDES[locale][slug];
+  if (!guide) throw new Error(`No ${locale} guide for plan "${slug}" (src/content/plans/guide.${locale}.ts)`);
+  return guide;
+}
+
+/** Whether any exercise in the plan is a barbell lift (the library names them "Barbell ..."). EZ-bar curls are not. */
+export function usesBarbell(plan: PlanData): boolean {
+  return plan.workouts.some((w) => w.exercises.some((e) => /\bBarbell\b/.test(e.name.en)));
 }
 
 /** "3 × 8–10" */

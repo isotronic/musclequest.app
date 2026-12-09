@@ -27,6 +27,8 @@ export type PlanExercise = {
   reps: string;
   /** The rest between working sets, in seconds (the most common one when sets differ). */
   restSeconds: number;
+  /** The library's animation path ("/exercise-webp/x.webp"); absent when the library has none. */
+  animation?: string;
 };
 export type PlanWorkout = { name: PlanLocalized; exercises: PlanExercise[] };
 export type PlanRecord = {
