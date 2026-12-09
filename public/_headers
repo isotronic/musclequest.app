@@ -1,8 +1,9 @@
 /_astro/*
   Cache-Control: public, max-age=31536000, immutable
 
+# Media files have versioned names (src/data/media.ts): a changed media file gets a new version in its name.
 /media/*
-  Cache-Control: public, max-age=86400
+  Cache-Control: public, max-age=31536000, immutable
 
 /*
   X-Content-Type-Options: nosniff

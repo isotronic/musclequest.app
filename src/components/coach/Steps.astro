@@ -3,6 +3,7 @@ import Section from "../Section.astro";
 import SectionHeading from "../SectionHeading.astro";
 import VideoLoop from "../VideoLoop.astro";
 import LoopSteps from "./LoopSteps.astro";
+import { COACH_DEMO } from "../../data/media";
 import poster from "../../assets/media/coach-demo-poster.jpg";
 import type { CoachContent } from "../../content/coach/types";
 import type { Locale } from "../../i18n/ui";
@@ -19,8 +20,8 @@ const { content, locale } = Astro.props;
 <Section id="how" rhythm>
   <SectionHeading title={content.title} intro={content.intro} />
   <LoopSteps stills={content.stills} label={content.video.label} locale={locale} class="md:hidden" />
-  <VideoLoop minWidth="48rem" class="hidden md:block" poster={poster} webm="/media/coach-demo.webm" mp4="/media/coach-demo.mp4" alt={content.video.label}
-    locale={locale} toggle="below" track={{ src: "/media/coach-demo.en.vtt", srclang: "en", label: "English" }}
+  <VideoLoop minWidth="48rem" class="hidden md:block" poster={poster} webm={COACH_DEMO.webm} mp4={COACH_DEMO.mp4} alt={content.video.label}
+    locale={locale} toggle="below" track={COACH_DEMO.track}
     frame="app" sizes="(min-width: 1200px) 1152px, calc(100vw - 2rem)">
     <details class="group">
       <summary class="flex min-h-11 cursor-pointer list-none items-center gap-2 whitespace-nowrap font-medium text-text [&::-webkit-details-marker]:hidden">

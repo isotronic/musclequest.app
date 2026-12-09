@@ -5,6 +5,8 @@
 # coach-phone (phone-1.mp4 .. phone-4.mp4, phone-summary.png), burns in the captions and writes
 #   <out-dir>/coach-demo.mp4 (H.264), coach-demo.webm (VP9), coach-demo.en.vtt
 # and a poster frame (coach-demo-poster.jpg) into the work dir.
+# Rename the output to the next version (coach-demo.v3.*) and change COACH_DEMO
+# in src/data/media.ts: /media/* is cached for a year (plan 160).
 # Needs ffmpeg with libx264, libvpx-vp9 and libass, and Inter (FONT_DIR).
 set -euo pipefail
 W=$1; O=$2; STILL=${3:-$W/phone-summary.png}

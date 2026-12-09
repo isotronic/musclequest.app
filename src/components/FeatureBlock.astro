@@ -7,6 +7,7 @@ import prChartPosterDe from "../assets/media/de/pr-chart-poster.jpg";
 import type { ImageMetadata } from "astro";
 import type { HomeContent, LoopId } from "../content/home/types";
 import type { Locale } from "../i18n/ui";
+import { loopMedia } from "../data/media";
 // One of the home page's big features: the text and its bullets beside a phone loop (plan 157).
 // German pages get the German captures (public/media/de/). The loop's text equivalent sits under it.
 interface Props { block: HomeContent["features"]["blocks"][number]; flip: boolean; locale: Locale }
@@ -16,7 +17,7 @@ const posters: Record<"en" | "de", Record<LoopId, ImageMetadata>> = {
   de: { "log-set": logSetPosterDe, "pr-chart": prChartPosterDe },
 };
 const lang = locale === "de" ? "de" : "en";
-const base = lang === "de" ? "/media/de" : "/media";
+const media = loopMedia(lang, block.loop);
 ---
 <!-- A phone: the title across, the text beside a small loop, the bullets under both (keeps the page
      short). From md: the text column beside a full-size loop, which swaps sides on `flip`. -->
@@ -35,7 +36,7 @@ const base = lang === "de" ? "/media/de" : "/media";
     ))}
   </ul>
   <div class="mt-5 self-start [grid-area:video] md:mt-0 md:self-center">
-    <VideoLoop poster={posters[lang][block.loop]} webm={`${base}/${block.loop}.webm`} mp4={`${base}/${block.loop}.mp4`}
+    <VideoLoop poster={posters[lang][block.loop]} webm={media.webm} mp4={media.mp4}
       locale={locale} frame="phone" sizes="(min-width: 1024px) 320px, (min-width: 768px) 288px, 152px" class="[&_figcaption]:mt-3 [&_figcaption]:text-xs md:[&_figcaption]:text-sm">
       {block.loopText}
     </VideoLoop>

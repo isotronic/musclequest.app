@@ -106,7 +106,7 @@ describe("coach content", () => {
   });
 
   test("the English transcript is the video's caption file, line for line", () => {
-    const vtt = readFileSync(new URL("../../../public/media/coach-demo.en.vtt", import.meta.url), "utf8");
+    const vtt = readFileSync(new URL("../../../public/media/coach-demo.v2.en.vtt", import.meta.url), "utf8");
     const cues = vtt.split(/\n\n+/).slice(1).map((cue) => cue.split("\n").slice(1).join(" ").trim()).filter(Boolean);
     expect(en.how.video.transcript).toEqual(cues);
   });
