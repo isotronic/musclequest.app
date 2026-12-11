@@ -77,7 +77,7 @@ On the Stats tab, the **Sets per muscle / week** widget shows the average number
 
 **Show target range** draws an outline at 10 to 20 sets a week by default, so you can see at a glance which muscles fall short and which are well over. You can change the target minimum and maximum to suit your own goal.
 
-If you log warm-up sets, turn on **Exclude warmup sets from stats** in Settings, under Stats, and the widget counts only your working sets. Exercises in a workout's warm-up and cool-down sections, and mobility work, are never counted.
+The widget counts only working sets: warm-up sets are always left out, so you can log them without inflating the count. Exercises in a workout's warm-up and cool-down sections, and mobility work, are never counted.
 
 You can also check a plan before you start it. A plan's overview shows its **Weekly sets per muscle**, worked out from the plan's schedule, with the same half-set rule and target outline (warm-up sets left out), so you can see which muscles a plan covers well and which it barely touches.
 
